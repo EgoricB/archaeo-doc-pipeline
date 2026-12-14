@@ -1,18 +1,14 @@
-from pathlib import Path
 import csv
 import subprocess
+from pathlib import Path
 
+from config import OCR_LANG, TESSDATA_DIR, TESSERACT_EXE
+from config import OCR_PSM as PSM
+from utils import ensure_dir
 
 INPUT_MANIFEST = Path("processed_pages_manifest.csv")
 OCR_TEXT_DIR = Path("ocr_text")
 OCR_MANIFEST_PATH = Path("ocr_manifest.csv")
-
-from config import TESSERACT_EXE, TESSDATA_DIR, OCR_LANG, OCR_PSM as PSM
-
-
-def ensure_dir(path: Path):
-    path.mkdir(parents=True, exist_ok=True)
-    return path
 
 
 def run_tesseract(image_path: Path, out_base: Path, lang: str = OCR_LANG, psm: str = PSM):
@@ -57,7 +53,12 @@ def run_tesseract(image_path: Path, out_base: Path, lang: str = OCR_LANG, psm: s
         with open(txt_path, "r", encoding="utf-8", errors="ignore") as f:
             text = f.read()
     except FileNotFoundError:
-        text = ""
+        return {
+            "ocr_available": False,
+            "text_path": None,
+            "ocr_text": "",
+            "ocr_error": f"Tesseract did not produce {txt_path}",
+        }
 
     return {
         "ocr_available": True,

@@ -1,9 +1,10 @@
-from pathlib import Path
 import csv
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
+from utils import read_text
 
 INPUT_MANIFEST = Path("ocr_reports_manifest.csv")
 REPORT_STATS_CSV = Path("report_stats.csv")
@@ -17,15 +18,10 @@ STOPWORDS = {
     "её", "они", "она", "оно", "мы", "вы", "ты", "так", "уже", "еще", "ещё",
     "был", "была", "были", "быть", "есть", "нет", "где", "все", "всё", "из",
     "на", "по", "от", "до", "за", "не", "ни", "но", "а", "и", "в", "во", "с",
-    "со", "к", "ко", "о", "об", "обо", "у", "то", "же", "ли", "их", "мы", "он",
-    "она", "они", "the", "and", "for", "with", "this", "that", "from", "are",
+    "со", "к", "ко", "о", "об", "обо", "у", "то", "же", "ли", "их", "он",
+    "the", "and", "for", "with", "this", "that", "from", "are",
     "was", "were", "into", "und", "der", "die", "das"
 }
-
-
-def read_text(path: Path) -> str:
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        return f.read()
 
 
 def tokenize(text: str):

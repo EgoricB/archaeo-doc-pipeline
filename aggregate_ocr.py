@@ -1,17 +1,13 @@
-from pathlib import Path
 import csv
 import re
 from collections import defaultdict
+from pathlib import Path
 
+from utils import ensure_dir, read_text
 
 INPUT_MANIFEST = Path("ocr_manifest.csv")
 OUTPUT_DIR = Path("ocr_reports")
 OUTPUT_MANIFEST = Path("ocr_reports_manifest.csv")
-
-
-def ensure_dir(path: Path):
-    path.mkdir(parents=True, exist_ok=True)
-    return path
 
 
 def extract_page_number(file_name: str) -> int:
@@ -19,11 +15,6 @@ def extract_page_number(file_name: str) -> int:
     if not m:
         return 10**9
     return int(m.group(1))
-
-
-def read_text(path: Path) -> str:
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        return f.read()
 
 
 def safe_word_count(text: str) -> int:

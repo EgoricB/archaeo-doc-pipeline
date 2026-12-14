@@ -1,22 +1,17 @@
-from pathlib import Path
 import csv
+from pathlib import Path
 
 from pdf2image import convert_from_path
 
+from config import POPPLER_PATH
+from utils import check_poppler, ensure_dir
 
 INPUT_DIR = Path("input_reports")
 PAGES_DIR = Path("pages")
 MANIFEST_PATH = Path("pages_manifest.csv")
 
-from config import POPPLER_PATH as POPLER_PATH
-
 DPI = 200
 FMT = "png"
-
-
-def ensure_dir(path: Path):
-    path.mkdir(parents=True, exist_ok=True)
-    return path
 
 
 def iter_pdfs():
@@ -36,26 +31,9 @@ def report_output_dir(report_id: str) -> Path:
     return PAGES_DIR / report_id
 
 
-def already_processed(report_id: str) -> bool:
-    out_dir = report_output_dir(report_id)
-    if not out_dir.exists():
-        return False
-
-    pngs = list(out_dir.glob("*.png"))
-    jpgs = list(out_dir.glob("*.jpg"))
-    jpegs = list(out_dir.glob("*.jpeg"))
-
-    return len(pngs) + len(jpgs) + len(jpegs) > 0
-
-
 def collect_existing_pages(report_id: str):
     out_dir = report_output_dir(report_id)
-
-    page_files = sorted(
-        list(out_dir.glob("*.png")) +
-        list(out_dir.glob("*.jpg")) +
-        list(out_dir.glob("*.jpeg"))
-    )
+    page_files = sorted(p for ext in ("*.png", "*.jpg", "*.jpeg") for p in out_dir.glob(ext))
 
     records = []
     for idx, page_path in enumerate(page_files, start=1):
@@ -76,7 +54,7 @@ def convert_pdf_to_pages(pdf_path: Path, report_id: str):
         dpi=DPI,
         fmt=FMT,
         thread_count=2,
-        poppler_path=POPLER_PATH,
+        poppler_path=POPPLER_PATH,
     )
 
     records = []
@@ -108,23 +86,9 @@ def write_manifest(records):
 def main():
     ensure_dir(PAGES_DIR)
 
-    poppler_dir = Path(POPLER_PATH)
-    pdftoppm_exe = poppler_dir / "pdftoppm.exe"
-    pdfinfo_exe = poppler_dir / "pdfinfo.exe"
+    check_poppler(POPPLER_PATH)
 
-    if not poppler_dir.exists():
-        print(f"ERROR: Poppler folder not found: {POPLER_PATH}")
-        return
-
-    if not pdftoppm_exe.exists():
-        print(f"ERROR: pdftoppm.exe not found: {pdftoppm_exe}")
-        return
-
-    if not pdfinfo_exe.exists():
-        print(f"ERROR: pdfinfo.exe not found: {pdfinfo_exe}")
-        return
-
-    print(f"Using Poppler: {POPLER_PATH}")
+    print(f"Using Poppler: {POPPLER_PATH}")
     print(f"Settings: dpi={DPI}, fmt={FMT}, thread_count=2")
 
     all_records = []
@@ -141,8 +105,8 @@ def main():
         total_pdfs += 1
         report_id = report_id_from_name(pdf_path)
 
-        if already_processed(report_id):
-            existing_records = collect_existing_pages(report_id)
+        existing_records = collect_existing_pages(report_id)
+        if existing_records:
             all_records.extend(existing_records)
             skipped += 1
             print(f"SKIP {pdf_path.name} -> already has {len(existing_records)} pages")

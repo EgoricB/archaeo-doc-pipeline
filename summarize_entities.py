@@ -1,7 +1,6 @@
-from pathlib import Path
 import csv
-from collections import Counter, defaultdict
-
+from collections import Counter
+from pathlib import Path
 
 INPUT_CSV = Path("entities.csv")
 ENTITY_FREQ_CSV = Path("entity_frequencies.csv")

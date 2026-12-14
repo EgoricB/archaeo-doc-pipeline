@@ -6,9 +6,8 @@ from skimage.filters import threshold_otsu
 def analyze_layout(image_path, debug_path=None):
     img = Image.open(image_path).convert('L')
     arr = np.array(img)
-    # Порог «чернил»: для бинарной картинки совпадает с прежним arr < 200,
-    # для серой отделяет текст от фона бумаги
-    ink = arr < min(200, threshold_otsu(arr))
+    # На чёрно-белом скане порог Оцу равен 0. Чёрные пиксели нужно учитывать.
+    ink = arr < max(1, min(200, threshold_otsu(arr)))
     h, w = arr.shape
 
     row_density = ink.mean(axis=1)

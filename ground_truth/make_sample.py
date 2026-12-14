@@ -112,7 +112,7 @@ def sample_reports():
 
 def page_count(pdf):
     out = subprocess.run([tool("pdfinfo"), str(pdf)], capture_output=True, text=True).stdout
-    return int(next(l.split()[-1] for l in out.splitlines() if l.startswith("Pages:")))
+    return int(next(line.split()[-1] for line in out.splitlines() if line.startswith("Pages:")))
 
 
 def used_pages():
@@ -143,7 +143,7 @@ def extract():
         stem = f"{pdf.stem[:4]}_p{page:03d}"
         info = subprocess.run([tool("pdfimages"), "-list", "-f", str(page), "-l", str(page), str(pdf)],
                               capture_output=True, text=True).stdout.splitlines()[2:]
-        big = max((l.split() for l in info), key=lambda r: int(r[3]) * int(r[4]))
+        big = max((line.split() for line in info), key=lambda r: int(r[3]) * int(r[4]))
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([tool("pdfimages"), "-all", "-f", str(page), "-l", str(page),
                             str(pdf), str(Path(tmp) / "x")], check=True)

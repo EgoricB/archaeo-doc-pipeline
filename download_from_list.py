@@ -19,7 +19,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlparse, unquote, quote
+from urllib.parse import quote, unquote, urlparse
 
 import requests
 
@@ -59,7 +59,7 @@ def filename_from_url(url: str, index: int) -> str:
 def read_urls():
     if not URLS_FILE.exists():
         return []
-    return [l.strip() for l in URLS_FILE.read_text(encoding="utf-8-sig").splitlines() if l.strip()]
+    return [line.strip() for line in URLS_FILE.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
 
 def fetch_catalog():

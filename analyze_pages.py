@@ -1,10 +1,9 @@
-from pathlib import Path
 import csv
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from skimage.measure import label, regionprops
-
 
 INPUT_MANIFEST = Path("processed_pages_manifest.csv")
 OUTPUT_CSV = Path("page_analysis.csv")

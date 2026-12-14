@@ -1,7 +1,7 @@
 from pathlib import Path
-import pandas as pd
-import matplotlib.pyplot as plt
 
+import matplotlib.pyplot as plt
+import pandas as pd
 
 FILE_CANDIDATES = {
     "page_analysis": ["page_analysis.csv", "page_analysis-3.csv"],

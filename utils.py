@@ -1,7 +1,5 @@
-from pathlib import Path
 import json
-import shutil
-import subprocess
+from pathlib import Path
 
 
 def ensure_dir(path):
@@ -10,12 +8,16 @@ def ensure_dir(path):
     return path
 
 
-def has_binary(name: str) -> bool:
-    return shutil.which(name) is not None
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="ignore")
 
 
-def run_cmd(cmd):
-    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+def check_poppler(directory):
+    """Check both tools used by pdf2image before rendering a batch."""
+    for name in ("pdftoppm.exe", "pdfinfo.exe"):
+        executable = Path(directory) / name
+        if not executable.is_file():
+            raise SystemExit(f"Poppler executable not found: {executable}")
 
 
 def save_json(obj, path):

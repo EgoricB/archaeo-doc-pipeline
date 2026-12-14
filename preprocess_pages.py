@@ -1,24 +1,19 @@
-from pathlib import Path
 import csv
+from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 from skimage.filters import threshold_otsu
 from skimage.transform import rotate
 
 from config import BINARIZE
-
+from utils import ensure_dir
 
 PAGES_DIR = Path("pages")
 PROCESSED_DIR = Path("processed_pages")
 MANIFEST_PATH = Path("processed_pages_manifest.csv")
 
 VALID_EXTS = {".png", ".jpg", ".jpeg"}
-
-
-def ensure_dir(path: Path):
-    path.mkdir(parents=True, exist_ok=True)
-    return path
 
 
 def iter_page_images():
@@ -65,6 +60,13 @@ def estimate_skew_angle(gray: Image.Image) -> float:
     return float(best_angle)
 
 
+def skew_angle(gray: Image.Image) -> float:
+    """Оцениваем наклон на уменьшенной копии, сохраняя исходный размер страницы."""
+    small = gray.copy()
+    small.thumbnail((1000, 1000))
+    return estimate_skew_angle(small)
+
+
 def preprocess_image(image_path, output_path: Path, binarize: bool = BINARIZE):
     """Оттенки серого, медианный фильтр, выравнивание наклона и (по желанию) бинаризация Оцу.
 
@@ -79,10 +81,7 @@ def preprocess_image(image_path, output_path: Path, binarize: bool = BINARIZE):
     gray = pil_to_gray(img)
     gray = gray.filter(ImageFilter.MedianFilter(size=3))
 
-    # Угол ищем на уменьшенной копии: результат тот же, а на 300 dpi это в разы быстрее
-    small = gray.copy()
-    small.thumbnail((1000, 1000))
-    angle = estimate_skew_angle(small)
+    angle = skew_angle(gray)
 
     deskewed = gray.rotate(
         angle,
