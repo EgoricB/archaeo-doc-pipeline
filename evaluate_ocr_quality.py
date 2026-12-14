@@ -21,12 +21,12 @@ evaluate_ocr_quality.py
 
 Запуск:
     pip install pymorphy3
-    python evaluate_ocr_quality.py --results results --report docs/ocr_quality.md
+    python evaluate_ocr_quality.py --results results --report results/ocr_quality.md
 
 Результаты:
     results/ocr_quality_pages.csv      — метрики по страницам
     results/ocr_quality_documents.csv  — метрики по документам
-    docs/ocr_quality.md                — сводный отчёт
+    results/ocr_quality.md                — сводный отчёт
 """
 
 import argparse
@@ -47,7 +47,7 @@ GOOD, FAIR = 0.85, 0.70
 WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё]+(?:-[A-Za-zА-Яа-яЁё]+)*")
 CYR_RE = re.compile(r"^[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*$")
 # Первые части сложных слов, которых нет в словаре как отдельных слов
-COMPOUND_PARTS = {"юго", "северо", "северо", "восточно", "западно", "южно",
+COMPOUND_PARTS = {"юго", "северо", "восточно", "западно", "южно",
                   "ново", "старо", "древне", "ранне", "поздне", "средне", "верхне", "нижне"}
 HAS_CYR = re.compile(r"[А-Яа-яЁё]")
 HAS_LAT = re.compile(r"[A-Za-z]")
@@ -211,7 +211,7 @@ def build_report(pages, docs, worst_words):
 def main():
     ap = argparse.ArgumentParser(description="Оценка качества OCR без эталона")
     ap.add_argument("--results", default="results", help="Папка с результатами run_pipeline.py")
-    ap.add_argument("--report", default="docs/ocr_quality.md", help="Куда записать сводный отчёт")
+    ap.add_argument("--report", default=None, help="Куда записать сводный отчёт")
     args = ap.parse_args()
 
     results = Path(args.results)
@@ -259,7 +259,7 @@ def main():
     write_csv(results / "ocr_quality_pages.csv", pages)
     write_csv(results / "ocr_quality_documents.csv", docs)
 
-    report = Path(args.report)
+    report = Path(args.report) if args.report else results / "ocr_quality.md"
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(build_report(pages, docs, unknown.most_common(40)), encoding="utf-8")
 

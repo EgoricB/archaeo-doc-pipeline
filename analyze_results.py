@@ -1,8 +1,9 @@
+import argparse
 from pathlib import Path
+
 import pandas as pd
 
-
-RESULTS_DIR = Path("results")
+from config import DEFAULT_OUTPUT
 
 
 def classify_document(row):
@@ -34,16 +35,35 @@ def safe_count_by_type(df, page_type_value):
     return int((df["page_type"] == page_type_value).sum())
 
 
+def summarize_ocr(pages, group):
+    return pages.groupby(group).agg(
+        pages=("page_id", "count"),
+        avg_chars_ocr=("num_chars_ocr", "mean"),
+        median_chars_ocr=("num_chars_ocr", "median"),
+        low_ocr_lt50=("num_chars_ocr", lambda s: (s < 50).sum()),
+        low_ocr_share_lt50=("num_chars_ocr", lambda s: (s < 50).mean()),
+        low_ocr_lt200=("num_chars_ocr", lambda s: (s < 200).sum()),
+        low_ocr_share_lt200=("num_chars_ocr", lambda s: (s < 200).mean()),
+        low_ocr_lt500=("num_chars_ocr", lambda s: (s < 500).sum()),
+        low_ocr_share_lt500=("num_chars_ocr", lambda s: (s < 500).mean()),
+        avg_text_density=("text_density", "mean"),
+        median_text_density=("text_density", "median"),
+    ).round(3)
+
+
 def main():
-    if not RESULTS_DIR.exists():
-        print(f"Папка не найдена: {RESULTS_DIR}")
+    parser = argparse.ArgumentParser(description="Сводки по документам и типам страниц")
+    parser.add_argument("--results", type=Path, default=DEFAULT_OUTPUT)
+    results_dir = parser.parse_args().results
+    if not results_dir.exists():
+        print(f"Папка не найдена: {results_dir}")
         return
 
     doc_rows = []
     page_frames = []
     errors = []
 
-    for csv_path in RESULTS_DIR.rglob("page_analysis.csv"):
+    for csv_path in results_dir.rglob("page_analysis.csv"):
         try:
             df = pd.read_csv(csv_path)
 
@@ -175,37 +195,13 @@ def main():
         validate="many_to_one",
     )
 
-    ocr_by_class = pages_with_class.groupby("document_class").agg(
-        pages=("page_id", "count"),
-        avg_chars_ocr=("num_chars_ocr", "mean"),
-        median_chars_ocr=("num_chars_ocr", "median"),
-        low_ocr_lt50=("num_chars_ocr", lambda s: (s < 50).sum()),
-        low_ocr_share_lt50=("num_chars_ocr", lambda s: (s < 50).mean()),
-        low_ocr_lt200=("num_chars_ocr", lambda s: (s < 200).sum()),
-        low_ocr_share_lt200=("num_chars_ocr", lambda s: (s < 200).mean()),
-        low_ocr_lt500=("num_chars_ocr", lambda s: (s < 500).sum()),
-        low_ocr_share_lt500=("num_chars_ocr", lambda s: (s < 500).mean()),
-        avg_text_density=("text_density", "mean"),
-        median_text_density=("text_density", "median"),
-    ).round(3)
+    ocr_by_class = summarize_ocr(pages_with_class, "document_class")
 
     print("\n=== 1. OCR по классам документов ===")
     print(ocr_by_class)
 
     # 2. OCR по типам страниц
-    ocr_by_page_type = all_pages_df.groupby("page_type").agg(
-        pages=("page_id", "count"),
-        avg_chars_ocr=("num_chars_ocr", "mean"),
-        median_chars_ocr=("num_chars_ocr", "median"),
-        low_ocr_lt50=("num_chars_ocr", lambda s: (s < 50).sum()),
-        low_ocr_share_lt50=("num_chars_ocr", lambda s: (s < 50).mean()),
-        low_ocr_lt200=("num_chars_ocr", lambda s: (s < 200).sum()),
-        low_ocr_share_lt200=("num_chars_ocr", lambda s: (s < 200).mean()),
-        low_ocr_lt500=("num_chars_ocr", lambda s: (s < 500).sum()),
-        low_ocr_share_lt500=("num_chars_ocr", lambda s: (s < 500).mean()),
-        avg_text_density=("text_density", "mean"),
-        median_text_density=("text_density", "median"),
-    ).round(3)
+    ocr_by_page_type = summarize_ocr(all_pages_df, "page_type")
 
     print("\n=== 2. OCR по типам страниц ===")
     print(ocr_by_page_type)

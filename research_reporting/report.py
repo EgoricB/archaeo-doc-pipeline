@@ -1,5 +1,6 @@
 """Reporting for saved OCR experiments. Python 3.10+, standard library only."""
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -8,6 +9,9 @@ import math
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+DEFAULT_DATA = Path(__file__).resolve().parents[1] / "experiments" / "ocr_tuning"
+INPUT_FILES = ("summary.csv", "significance.csv")
 
 STEPS = (
     ("gray200", "baseline", "Отказ от бинаризации · 200 dpi"),
@@ -154,8 +158,11 @@ class SvgFigures:
         path.write_text("\n".join(self.parts + ["</svg>"]), encoding="utf-8")
 
     def effects(self, tests, path):
-        self.begin("Что изменило словарную долю", "Сохранённые парные сравнения; 50 страниц. Точки — разницы, отрезки — 95% бутстреп-ДИ.")
-        scale = lambda v: 500 + (v + 3) / 23 * 620
+        pages = tests[STEPS[0][:2]]["pages"]
+        self.begin("Что изменило словарную долю", f"Страниц в парном сравнении — {pages}. Точки показывают разницы, отрезки — 95% доверительные интервалы.")
+        def scale(v):
+            return 500 + (v + 3) / 23 * 620
+
         for tick in (0, 5, 10, 15, 20):
             self.line(scale(tick), 120, scale(tick), 445, "#9ba8a2" if tick == 0 else "#e0e3df")
             self.text(scale(tick), 480, tick, 16, anchor="middle")
@@ -169,13 +176,17 @@ class SvgFigures:
             self.dot(scale(t["rate_diff_pp"]), y, c)
         self.text(810, 525, "Изменение словарной доли, п.п.", 17, anchor="middle")
         self.text(30, 585, "Словарная доля ≠ точность OCR. ДИ взяты из significance.csv, не пересчитаны.", 17)
-        self.text(30, 618, "5000 перевыборок страниц; без кластеризации по отчёту и поправки на множественные сравнения.", 15, "#666666")
+        self.text(30, 618, "Для исходной выборки использован бутстреп по страницам без поправки на множественные сравнения.", 15, "#666666")
         self.write(path)
 
     def tradeoff(self, variants, path):
-        self.begin("Время обработки и словарная доля", "Все 9 конфигураций на сохранённой выборке. Время — наблюдение этого запуска, не универсальный benchmark.")
-        sx = lambda v: 125 + (v - .9) / 2.4 * 970
-        sy = lambda v: 510 - (v - 45) / 23 * 350
+        self.begin("Время обработки и словарная доля", f"Конфигураций в выборке — {len(variants)}. Время измерено в рамках одного запуска.")
+        def sx(v):
+            return 125 + (v - .9) / 2.4 * 970
+
+        def sy(v):
+            return 510 - (v - 45) / 23 * 350
+
         for t in (1, 1.5, 2, 2.5, 3):
             self.line(sx(t), 130, sx(t), 510)
             self.text(sx(t), 540, t, 16, anchor="middle")
@@ -218,25 +229,29 @@ class EvidenceReport:
                 change[key] = round(change[key], 4)
         with (dest / "changes.csv").open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(changes[0]))
-            w.writeheader(); w.writerows(changes)
+            w.writeheader()
+            w.writerows(changes)
         self.figures.effects(tests, dest / "effects.svg")
         self.figures.tradeoff(variants, dest / "tradeoff.svg")
         info = {"cohort": self.repository.cohort, "variants": len(variants),
                 "pages_per_variant": sorted({v.pages for v in variants.values()}),
                 "saved_comparisons": len(tests), "intervals": "Imported; not recomputed",
                 "inputs": {name: hashlib.sha256((src / name).read_bytes()).hexdigest()
-                           for name in ("summary.csv", "significance.csv")}}
+                           for name in INPUT_FILES}}
         (dest / "manifest.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
         return info
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--data", type=Path, default=Path(__file__).parent / "data")
-    ap.add_argument("--cohort", default="ocr_tuning@b3768a7:saved-50-pages")
+    ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
+    ap.add_argument("--cohort", help="Identifier of the paired sample, required with custom data")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
-    report = EvidenceReport(ExperimentRepository(args.data, args.cohort), SvgFigures())
+    if not args.cohort and args.data.resolve() != DEFAULT_DATA:
+        ap.error("Specify --cohort when using another dataset")
+    cohort = args.cohort or "ocr_tuning"
+    report = EvidenceReport(ExperimentRepository(args.data, cohort), SvgFigures())
     print(json.dumps(report.build(args.out), ensure_ascii=False, indent=2))
 
 

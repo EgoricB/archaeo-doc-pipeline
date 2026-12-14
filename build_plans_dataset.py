@@ -16,10 +16,9 @@ build_plans_dataset.py
 import argparse
 import csv
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
 
 import pandas as pd
-
 
 PLAN_KEYWORDS = [
     "план", "разрез", "секция", "профиль", "схема", "карта",

@@ -1,7 +1,8 @@
-from pathlib import Path
 import csv
 import re
+from pathlib import Path
 
+from utils import read_text
 
 INPUT_MANIFEST = Path("ocr_reports_manifest.csv")
 OUTPUT_CSV = Path("entities.csv")
@@ -57,11 +58,6 @@ TOPONYM_STOPWORDS = {
     "Страница", "Институт", "Экспедиция", "Фото", "Архив", "Район", "Область",
     "Республика", "России", "СССР", "РФ", "Федерации"
 }
-
-
-def read_text(path: Path) -> str:
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        return f.read()
 
 
 def extract_years(text: str):

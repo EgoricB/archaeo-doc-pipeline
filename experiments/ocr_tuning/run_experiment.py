@@ -35,7 +35,7 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageFilter
 from skimage.filters import threshold_otsu, threshold_sauvola
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
 from evaluate_ocr_quality import page_metrics  # noqa: E402
-from preprocess_pages import estimate_skew_angle  # noqa: E402
+from preprocess_pages import skew_angle  # noqa: E402
 
 try:
     import pymorphy3
@@ -51,7 +51,6 @@ except ImportError:
     raise SystemExit("Нужен pymorphy3: pip install pymorphy3")
 
 from pdf2image import convert_from_path  # noqa: E402
-
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE / "work"
@@ -128,12 +127,6 @@ def render(doc, pdf, page_id, dpi):
                                 grayscale=True, poppler_path=poppler_path())[0]
         img.save(out)
     return Image.open(out).convert("L")
-
-
-def skew_angle(gray):
-    small = gray.copy()
-    small.thumbnail((1000, 1000))
-    return estimate_skew_angle(small)
 
 
 def preprocess(gray, mode, angle, dpi):
@@ -345,7 +338,7 @@ def write_md(summary, path, n_pages, n_docs, tests=None, best_known=None):
              [t for t in tests if t["b"] == "baseline"]),
             ("Вклад отдельных изменений", "Каждое изменение сравнивается с ближайшим вариантом без него.",
              [t for t in tests if t["b"] != "baseline" and t["a"] != best_known]),
-            (f"Лучший вариант против остальных", f"Отличается ли `{best_known}` от остальных вариантов.",
+            ("Лучший вариант против остальных", f"Отличается ли `{best_known}` от остальных вариантов.",
              [t for t in tests if t["a"] == best_known and t["b"] != "baseline"]),
         ]
         for title, intro, ts in groups:
