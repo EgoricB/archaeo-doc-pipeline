@@ -1,6 +1,6 @@
 # Файлы проекта
 
-Все пути указаны относительно корня репозитория. [Установка и команды запуска](../README.md).
+Все пути указаны относительно корня репозитория. [Установка и команды запуска](usage.md).
 
 ## Техническая задача
 
@@ -15,12 +15,12 @@
 |---|---|
 | `run_pipeline.py` | Запуск конвейера по папке с PDF |
 | `config.py` | Настройки OCR, пути к внешним программам, словари терминов |
-| `preprocess_pages.py` | Предобработка изображения страницы |
-| `layout.py` | Типизация страницы |
-| `run_ocr.py` | Обёртка над Tesseract |
+| `pipeline/preprocess_pages.py` | Предобработка изображения страницы |
+| `pipeline/layout.py` | Типизация страницы |
+| `pipeline/run_ocr.py` | Обёртка над Tesseract |
 | `linguistics.py` | Извлечение сущностей, статистика корпуса и повторная выгрузка из готового OCR через `python -m linguistics` |
-| `reporting.py` | Сохранение результатов |
-| `utils.py` | Вспомогательные функции |
+| `pipeline/reporting.py` | Сохранение результатов |
+| `pipeline/utils.py` | Вспомогательные функции |
 | `analyze_results.py` | Сводка по всем документам и классификация документов |
 
 ## Оценка качества и эксперименты
@@ -47,26 +47,27 @@
 Скрипт запуска эксперимента перезаписывает таблицы в своей папке, в том числе в режиме
 `--analyze-only`. Для новых измерений используйте отдельную копию проекта.
 
-## Данные
+## Каталог и сайт
 
-| Файл | Назначение |
-|---|---|
-| `report_urls.txt` | Ссылки на PDF-отчёты в архиве ИА РАН |
-| `reports_catalog.csv` | Каталог архива: шифр, автор, название, год, экспедиция, число страниц (из [index.xml](https://archaeolog.ru/media/reports/index.xml)) |
-| `download_from_list.py` | Скачивание отчётов в `input_reports/`; `--update-list` дописывает новые отчёты из каталога |
+[Описание источников и полей](../data/README.md) объясняет, как `catalog/build.py`
+связывает записи архива с файлами, пилотом и выборкой для проверки.
+Сайт `dar-site/` загружает [общую таблицу](../dar-site/data/reports.csv).
+[Сводка](catalog.md) пересчитывается той же командой, что и таблица.
 
-## Пилотная версия и датасет планов
+## Пилотная версия и набор планов
 
-Первая версия конвейера, отработанная на 12 отчётах (404 страницы): отдельные скрипты для каждого шага.
+Скрипты первой версии хранятся в [pilot/](../pilot/). Запускайте их из корня проекта
+как модули, например `python -m pilot.pdf_to_pages`. Последовательность модулей следующая.
 
-`pdf_to_pages.py` → `preprocess_pages.py` → `analyze_pages.py` → `run_ocr.py` → `aggregate_ocr.py` → `analyze_corpus.py` → `extract_entities.py` → `summarize_entities.py` → `show_visualizations.py`
+`pilot.pdf_to_pages` → `pipeline.preprocess_pages` → `pilot.analyze_pages` → `pipeline.run_ocr` → `pilot.aggregate_ocr` → `pilot.analyze_corpus` → `pilot.extract_entities` → `pilot.summarize_entities` → `pilot.show_visualizations`
 
-На её основе `build_plans_dataset.py` и `enrich_plans_dataset.py` собирают датасет страниц с планами, схемами и разрезами для будущей CV/ML-классификации. `dar-site/` — статическая страница со сводной статистикой по пилотному корпусу.
-
-Сводка по 12 документам сохранена в [pilot_stats.json](../dar-site/data/pilot_stats.json).
-В [corpus_stats.json](../dar-site/data/corpus_stats.json) осталась отдельная сводка токенов
+[Старый сайт](../pilot/index.html) и [сводка](../pilot/data/pilot_stats.json) относятся к 12 документам
+и 404 страницам. В [corpus_stats.json](../pilot/data/corpus_stats.json) хранится отдельная сводка токенов
 с другим составом данных. При повторном запуске пилотный скрипт создаёт локальный
-файл corpus_stats.json в корне.
+файл `corpus_stats.json` в корне.
+
+Модули `plans.build_plans_dataset` и `plans.enrich_plans_dataset` собирают набор
+страниц с планами, схемами и разрезами для последующей классификации.
 
 ## Рабочие материалы
 

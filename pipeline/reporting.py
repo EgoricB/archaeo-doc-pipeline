@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from utils import save_json
+from pipeline.utils import save_json
 
 
 def save_outputs(output_dir, manifest_rows, page_rows, entity_rows, corpus_stats_obj):

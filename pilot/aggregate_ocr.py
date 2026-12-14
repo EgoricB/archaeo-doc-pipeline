@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from utils import ensure_dir, read_text
+from pipeline.utils import ensure_dir, read_text
 
 INPUT_MANIFEST = Path("ocr_manifest.csv")
 OUTPUT_DIR = Path("ocr_reports")

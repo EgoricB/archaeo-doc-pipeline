@@ -2,7 +2,7 @@ import csv
 import re
 from pathlib import Path
 
-from utils import read_text
+from pipeline.utils import read_text
 
 INPUT_MANIFEST = Path("ocr_reports_manifest.csv")
 OUTPUT_CSV = Path("entities.csv")
