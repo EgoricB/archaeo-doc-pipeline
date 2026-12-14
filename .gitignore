@@ -25,18 +25,14 @@ ocr_reports/
 *.jpg
 *.jpeg
 /corpus_stats.json
-/research_report/
-/research_report_*/
 
 # Промежуточные таблицы (пересоздаются скриптами)
 *.csv
 !reports_catalog.csv
 !dar-site/data/*.csv
-!experiments/*/*.csv
 !ground_truth/*.csv
 
-# Эксперименты: промежуточные файлы (картинки, тексты OCR, модели) и повторные прогоны
-experiments/*/work/
+# Дополнительные папки с результатами обработки
 results_*/
 
 # Отладка

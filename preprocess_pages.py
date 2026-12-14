@@ -73,7 +73,7 @@ def preprocess_image(image_path, output_path: Path, binarize: bool = BINARIZE):
     image_path — путь к файлу или уже открытая картинка PIL (чтобы не сохранять рендер на диск).
 
     По умолчанию бинаризация выключена: на бледной машинописи она стирает
-    тонкие штрихи и ухудшает OCR (см. experiments/ocr_tuning).
+    тонкие штрихи и ухудшает OCR.
     """
     img = image_path if isinstance(image_path, Image.Image) else Image.open(image_path)
     img = ImageOps.exif_transpose(img).convert("RGB")
