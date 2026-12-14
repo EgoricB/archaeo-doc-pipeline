@@ -5,9 +5,8 @@
   1. Отчёты: стратифицированная случайная выборка по каталогу архива
      (reports_catalog.csv), слои — год работ; 30 основных и по 2 запасных
      на слой, seed 2026. Размер слоя пропорционален числу отчётов в нём.
-  2. Кандидаты: до 8 случайных страниц каждого отчёта (seed 7).
-     Текущий список строится по всем страницам PDF. Итоговый набор из 30 страниц
-     закреплён в PICKS и используется при --extract независимо от списка кандидатов.
+  2. Кандидаты: по 8 случайных страниц из каждого отчёта (seed 7), без страниц,
+     уже использованных в experiments/ocr_tuning.
   3. Выбор страницы (вручную, по миниатюрам; см. PICKS): из кандидатов берётся
      страница с текстом нужного типа. Если среди кандидатов текста нет, просмотрен
      весь отчёт. Если в отчёте текста нет вообще (альбом из фотографий
@@ -22,7 +21,6 @@
 
 import argparse
 import csv
-import os
 import random
 import shutil
 import subprocess
@@ -33,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 INPUT = ROOT / "input_reports"
-POPPLER = Path(os.environ.get("POPPLER_PATH", ROOT / "tools" / "poppler-26.02.0" / "Library" / "bin"))
+POPPLER = ROOT / "tools" / "poppler-26.02.0" / "Library" / "bin"
 
 N_REPORTS, RESERVE, SEED_REPORTS = 30, 2, 2026
 N_CAND, SEED_PAGES = 8, 7
@@ -117,12 +115,20 @@ def page_count(pdf):
     return int(next(line.split()[-1] for line in out.splitlines() if line.startswith("Pages:")))
 
 
+def used_pages():
+    path = ROOT / "experiments" / "ocr_tuning" / "pages.csv"
+    if not path.exists():
+        return set()
+    with open(path, encoding="utf-8-sig") as f:
+        return {(r["document"], int(r["page_id"])) for r in csv.DictReader(f)}
+
+
 def candidates(chosen):
-    rng = random.Random(SEED_PAGES)
-    rows = []
+    used, rng, rows = used_pages(), random.Random(SEED_PAGES), []
     for s, reserve, filename in chosen:
         pdf = pdf_for(filename)
-        pool = range(1, page_count(pdf) + 1)
+        doc = pdf.stem.replace(" ", "_")
+        pool = [p for p in range(1, page_count(pdf) + 1) if (doc, p) not in used]
         for p in sorted(rng.sample(pool, min(N_CAND, len(pool)))):
             rows.append((s, reserve, filename, p))
     return rows

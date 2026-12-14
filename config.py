@@ -15,7 +15,9 @@ TESSERACT_EXE = Path(os.environ.get(
     r'C:\Program Files\Tesseract-OCR\tesseract.exe',
 ))
 
-# По умолчанию распознаём страницы в оттенках серого.
+# Настройки распознавания. Выбраны по эксперименту experiments/ocr_tuning:
+# без бинаризации и с моделью tessdata_best правильных слов на 44 % больше,
+# чем в исходном варианте (200 dpi, бинаризация Оцу, установленная модель).
 RENDER_DPI = 300
 BINARIZE = False
 # Что сохранять кроме обработанных страниц (processed_pages) и текстов OCR.
