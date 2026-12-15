@@ -84,12 +84,22 @@ async function loadDAR(paths){
  async function worker(){
   while(next<paths.length){
    const i=next++;
-   const response=await fetch(paths[i]);
-   if(!response.ok)throw Error(paths[i]+' '+response.status);
-   chunks[i]=await response.arrayBuffer()
+   for(let attempt=0;attempt<3;attempt++){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+    try{
+     const response=await fetch(paths[i],{signal:controller.signal,cache:attempt?'reload':'default'});
+     if(!response.ok)throw Error(paths[i]+' '+response.status);
+     const bytes=await response.arrayBuffer();
+     if(!bytes.byteLength)throw Error(paths[i]);
+     chunks[i]=bytes;break
+    }catch(error){
+     if(attempt===2)throw error;
+     await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))
+    }finally{clearTimeout(timer)}
+   }
   }
  }
- await Promise.all(Array.from({length:6},worker));
+ await Promise.all(Array.from({length:4},worker));
  return new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).json()
 }
 async function start(){
