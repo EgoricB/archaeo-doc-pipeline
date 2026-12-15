@@ -1,1 +1,0 @@
-"""Catalog preparation and analysis."""
