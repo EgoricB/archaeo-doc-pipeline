@@ -119,6 +119,7 @@ function details(r) {
   pageReader.card(r, values);
   for (const [key, value] of values) list.append(el("dt", key), el("dd", value || "Нет сведений"));
   $("pdf").href = r.pdf_url;
+  $("biblioFile").href = "bibliography/index.html#reports/dar/" + r.serial;
   $("detail").showModal();
   $("detail").scrollTop = 0;
 }
@@ -272,7 +273,8 @@ function render() {
 }
 async function init() {
   contours();
-  if (window.offlineRows) rows = window.offlineRows;
+  if (window.darCSV) rows = parseCSV(window.darCSV);
+  else if (window.offlineRows) rows = window.offlineRows;
   else {
     const response = await fetch("data/reports.csv");
     if (!response.ok) throw Error("CSV");

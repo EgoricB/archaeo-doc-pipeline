@@ -1,0 +1,639 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Библиография · DAR</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5% 80px;max-width:1130px;background:#f8f6ef;color:#1c3e38;font:16px/1.55 system-ui}h1,h2{font:normal clamp(30px,5vw,51px)/1.12 Georgia;margin:14px 0 24px}h2{font-size:28px;margin:32px 0 8px}small,.tag{font-size:13px;color:#8a4826;letter-spacing:.03em}nav{display:flex;gap:22px;border-bottom:1px solid #bec9bf}a{color:#18554c;text-underline-offset:3px;overflow-wrap:anywhere}nav a{text-decoration:none;padding:10px 0;font-weight:600}nav a[aria-current]{border-bottom:3px solid #984b26;color:#873f20}input,select,button{padding:10px 12px;border:1px solid #bbc9c1;border-radius:6px;background:white;color:inherit;font:inherit;max-width:100%}button,summary{cursor:pointer}button:hover,button:focus{background:#1c5048;color:white}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tools input{flex:1;min-width:220px}article,details{padding:15px 0;border-top:1px solid #ced5cc}article p{margin:6px 0;overflow-wrap:anywhere}article a{font-size:14px;margin-right:12px}summary{font-weight:600}.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #dedfd7;flex-wrap:wrap}.line span{flex:1;min-width:145px}.line button{padding:5px 10px;font-size:14px}#count{margin-bottom:14px}.note{border-left:3px solid #a95026;background:#f1ece0;padding:14px 18px}.note p{margin:6px 0}#clear{margin-bottom:12px}header{position:sticky;top:0;padding:1px 0;background:#f8f6ef}a:focus-visible,button:focus-visible{outline:3px solid #bc7839}@media(max-width:680px){body{padding:20px 4%}header{position:static}.tools input{width:100%;flex:auto}select{flex:1}article a{display:block}.line span{width:100%;flex:auto}}
+nav{flex-wrap:wrap;gap:6px 20px}#book{width:100%}#jump,#pg{min-width:120px;max-width:180px}#gap{max-height:180px;overflow:auto}#src{max-width:280px}#catalog button{margin:4px}article button{font-size:14px;padding:5px 10px}#entries button,article button{margin:3px;padding:5px 9px}#entries .line button{max-width:100%;overflow-wrap:anywhere}#stock{max-height:430px;overflow:auto}#profile{margin:15px 0}article details{padding:7px 0}header{position:static}.facts,.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin:18px 0}.facts>div{background:#e8ede5;padding:14px;border-radius:8px}.facts b{display:block;font:normal 29px Georgia;color:#193e37}.facts span{font-size:14px}.twin{grid-template-columns:1fr 1.3fr;gap:24px}.scrollList{max-height:390px;overflow:auto;margin:8px 0}.score{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid #d5dad3;background:none;width:100%;text-align:left;padding:7px}.score strong{margin-left:auto}.score span{overflow-wrap:anywhere}.score i{height:6px;border-radius:4px;background:#a8552b}#analytics input[type=number]{width:105px}.trend{display:flex;align-items:stretch;gap:3px;overflow:auto;padding:8px 0 12px}.trend button{flex:1 0 39px;padding:4px 1px;border:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;color:#23483f;background:transparent;font-size:12px;font-variant-numeric:tabular-nums}.trend button:disabled{opacity:.55;cursor:default}.trend button:hover,.trend button:focus{background:#e7e2d2}.trend i{display:block;width:75%;max-width:48px;border-radius:3px 3px 0 0;background:#357361}.trend button:hover i,.trend .peak i{background:#a25229}.trend span{font-weight:bold}.chips button,#scope button,#profile button{margin:3px;padding:5px 9px;font-size:14px}.chips{margin-bottom:10px}#profile{border-top:2px solid #a55025;padding-top:12px}#profile:empty{border:0}#profile h2{margin-top:5px}#profile h3,#analytics h3{margin:16px 0 7px}.subtle{font-size:14px;color:#53645c}#slice{scroll-margin-top:12px}@media(max-width:680px){.twin{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts b{font-size:23px}}.darbar{display:flex;align-items:center;gap:8px 25px;flex-wrap:wrap;border-bottom:1px solid #bec9bf;padding:0 0 16px;margin-bottom:24px}.darbar a{font:600 15px Arial;text-decoration:none}.darbar a:hover{color:#994528}body{font-family:Arial,sans-serif;color:#153e39;max-width:1250px}#darNotice:empty{display:none}</style>
+<div class="darbar"><a href="../index.html#catalog" style="font: bold 26px Arial">DAR</a><a href="../index.html#catalog">Полевые отчёты</a><a href="../index.html#pages">Страницы</a><a href="../index.html#analytics">Аналитика DAR</a><a href="../ocr/index.html">OCR</a></div>
+<small>БИБЛИОГРАФИЯ · β　 /　 СВОДНЫЙ УКАЗАТЕЛЬ　 /　 ИА РАН · ИНИОН РАН · ИИМК РАН</small>
+<h1>Археологическая литература</h1>
+<nav aria-label="Разделы"><a href="#search">Литература</a><a href="#catalog">Библиографические указатели</a><a href="#reports">Отчёты</a><a href="#directory">Справочники</a><a href="#analytics">Аналитика</a><a href="#sources">Источники</a></nav>
+<section id="catalog" hidden>
+<h2>Библиографические указатели</h2>
+<select id="book" aria-label="Том"></select>
+<p id="origin"></p><div id="audit"></div>
+<div class="tools"><select id="part" aria-label="Раздел"></select><input id="jump" type="number" min="1" placeholder="№ записи" aria-label="Номер записи"><input id="pg" type="number" min="1" placeholder="Страница PDF" aria-label="Страница PDF"><button id="whole">Весь том</button></div>
+<div class="tools"><input type="search" id="bq" placeholder="Искать внутри тома…" aria-label="Поиск внутри тома"><button id="paired">С отчётами</button></div>
+<div id="bt"></div><div id="cards"></div><button id="nextB">Ещё 30</button></section>
+<section id="reports" hidden>
+<h2>Полевые отчёты ИА РАН</h2><div id="darNotice" class="note"></div>
+<p>53 859 карточек · 1945–2025 · Год составления отчёта может отличаться от года работ.</p>
+<div class="tools"><input type="search" id="rq" placeholder="Автор, экспедиция, место или памятник…" aria-label="Поиск отчётов">
+<input id="rn" type="search" placeholder="Архивный №, например 255" aria-label="Архивный номер"></div>
+<div class="tools"><select id="rm" aria-label="Коллекция"><option value="all">Электронный каталог</option><option value="pdf">С привязанным PDF</option><option value="print">С печатным описанием</option><option value="files">Все 372 файла и приложения</option><option value="books">Печатные описания · Р-1</option></select>
+<select id="ry" aria-label="Год составления"><option value="">Все годы</option></select>
+<button id="resetR">Сбросить</button></div>
+<details id="directories"><summary>Указатели авторов и памятников</summary>
+<p>Фамилии и инициалы сохранены по каталогу. Названия памятников выделены автоматически из заглавий и могут быть неполными. Выберите вариант для поиска по фразе.</p>
+<div class="tools"><select id="dirtype" aria-label="Вид указателя"><option>Авторы</option><option>Памятники</option></select><input id="dirq" type="search" aria-label="Фильтр указателя" placeholder="Начните вводить название или фамилию"></div>
+<div id="dirlist" class="tools"></div></details>
+<p id="rcount" aria-live="polite"></p><div id="rlist"></div><button id="rmore">Ещё 30</button></section>
+<section id="search"><header><div class="tools"><input type="search" id="q" placeholder="Автор, памятник, тема, шифр…" aria-label="Запрос">
+<select id="src" aria-label="Источник"><option value="">Все источники</option><option value="i">ИНИОН</option><option value="m">ИИМК</option></select>
+<select id="geo" aria-label="География"><option value="">Вся география</option><option value="1">Россия · ИНИОН</option></select>
+<select id="yr" aria-label="Год по источнику"><option value="">Все годы</option></select></div>
+<div class="tools"><select id="quality" aria-label="Отбор"><option value="">Все работы</option><option value="duplicates">Несколько описаний</option><option value="review">Требуют сверки</option><option value="doi">С DOI из Crossref</option></select><button id="zero">Сбросить</button></div><button id="clear" hidden></button><div id="count" aria-live="polite"></div></header>
+<main></main><button id="more">Показать ещё</button></section>
+<section id="analytics" hidden>
+<h2>Аналитика</h2>
+<p>Выберите период и нажмите на столбец, чтобы перейти от десятилетия к годам, а затем к записям. Имя в списке открывает карточку.</p>
+<div class="tools"><select id="measure" aria-label="Что считать"><option value="lit">Публикации</option><option value="rep">Отчёты ИА РАН</option></select>
+<label>С <input type="number" id="startYear" min="1500" max="2026" placeholder="года"></label><label>по <input type="number" id="endYear" min="1500" max="2026" placeholder="год"></label>
+<button id="applyRange">Показать</button><button id="resetRange">Все годы</button></div>
+<div id="scope"></div><div id="metrics" aria-live="polite"></div><div id="timePlot"></div>
+<div class="twin"><div><h3>По годам</h3><div id="yearsTable" class="scrollList"></div></div>
+<div><h3>По авторам</h3><input id="findAuthor" type="search" placeholder="Поиск по фамилии" aria-label="Найти автора"><div id="authorTable" class="scrollList"></div></div></div>
+<details><summary>Как читать показатели</summary><p>Публикации подсчитаны по группам сводного поиска. Год взят из описания публикации, а для электронных отчётов — из каталога ИА РАН. Семь печатных томов отчётов показываются отдельно в карточках.</p><p>Каждому распознанному автору работа засчитывается один раз. Сумма по авторам может превышать число работ. Имена с одинаковыми инициалами могут относиться к разным людям. Записи без года входят в общий итог при пустых границах периода.</p><p>Пробелы в охвате источников и ошибки распознавания влияют на показатели. График отражает состав указателя.</p></details>
+<div id="slice"></div></section>
+<section id="directory" hidden>
+<h2>Справочники</h2>
+<p>Имена сгруппированы по фамилии и инициалам. Возможны однофамильцы и разные написания. Памятники и места выделены автоматически. Отдельно доступны авторы с ORCID из Crossref.</p>
+<div class="tools"><select id="kind" aria-label="Справочник"><option value="person">Авторы</option><option value="orcid">Авторы с ORCID</option><option value="site">Памятники</option><option value="geo">География</option></select>
+<input type="search" id="term" placeholder="Например, Янин или Сунгирь" aria-label="Поиск по справочнику"><button id="allNames">К списку</button></div>
+<div class="chips" id="samples"></div><div id="profile"></div><div id="entries"></div><button id="nextName">Ещё 30</button></section>
+<section id="sources" hidden>
+<h2>Состав базы</h2><p id="stat"></p>
+<details><summary>Инвентаризация по источникам</summary><p>Указаны описания, группы внутри выборки, записи без года и записи для сверки. Один труд может входить в несколько источников. Печатные и электронные отчёты считаются отдельно.</p><div id="stock"></div></details>
+<h2>Статьи с DOI · Crossref</h2><p>Доступные метаданные журналов с 2000 года. Пропуски возможны. Язык описания соответствует записи издателя.</p><div id="journals"></div>
+<h2>Архив ИА РАН</h2>
+<p><a href="#reports">Открыть отчёты</a> · <a target="_blank" rel="noopener" href="https://archaeolog.ru/archive/">Электронный каталог ↗</a>. Снимок от 15 декабря 2026 года. Сохранены 53 859 записей с 539 страниц. Архивные номера относятся к единицам хранения. Один отчёт может включать несколько номеров.</p>
+<p>Дополнения из семи печатных томов и <a href="https://archaeolog.ru/media/reports/index.xml" target="_blank" rel="noopener">описи оцифрованных материалов</a> сопоставлены автоматически по номеру и фамилии. Ссылки на тома открывают страницы указателя, ссылки на файлы ведут к оцифрованным документам. Материалы без совпадений доступны в отдельных режимах вкладки «Отчёты».</p>
+<h2>Литература</h2>
+<p>Для ИНИОН и выставок ИИМК фильтр использует год выпуска или начала выставки. Для книг и БАН используется предполагаемый год публикации. Для Crossref взят год публикации из метаданных. На сверку отобраны записи без года, короткие строки, фрагменты с ошибками разбора и номера вне диапазона. Карточки без даты видны при выборе всех лет. Между коллекциями возможны повторы.</p>
+<h2>Научная библиотека ИИМК РАН</h2>
+<p>6 314 позиций из 167 выставок новых поступлений за 2014–2023 годы. Включены книги, периодика и смежные дисциплины. Извлечены строки с распознанными шифрами. Полнота списков различается.</p>
+<div id="exhibits"></div>
+<h2>ИНИОН РАН</h2>
+<p><a target="_blank" rel="noopener" href="https://inion.ru/ru/publishing/prochie-izdaniia/bibliograficheskie-ukazateli-inion-ran/istoriia-arkheologiia-etnologiia/">История, археология, этнология ↗</a> · 72 выпуска, 14 198 упоминаний. Раздел «Археология» и его подрубрики. Фильтр «Россия» использует географический заголовок ИНИОН.</p>
+<div id="issues"></div>
+<h2>База БАН при ИИМК</h2>
+<div class="note"><strong>Археологическая литература стран СНГ · восстановлена частично</strong>
+<p>По <a href="https://www.archeo.ru/library/funds" target="_blank" rel="noopener">данным библиотеки ИИМК</a>, на 1 января 2014 года база содержала 42 000 названий. Отдельно сохранилась <a href="https://web.archive.org/web/20250328204710/http://oldresources.rasl.ru/Arxeologia/index.html" target="_blank" rel="noopener">архивная страница указателя за 1998–2004 годы</a>. Доступ к полному массиву карточек не подтверждён.</p></div>
+<h2>Печатные указатели и ранние серии</h2>
+<p>Во вкладке <a href="#catalog">«Библиографические указатели»</a> доступны 27 томов, архив БАН и три серии ИАК. <a id="iak" target="_blank" rel="noopener">Библиография изданий ИАК ↗</a>. Возможны ошибки распознавания.</p>
+<details><summary>Печатные указатели · 27 томов</summary><div id="vol"></div></details>
+</section>
+<p id="loading" role="status">Загружаю указатель…</p>
+<script>
+async function unpack(encoded){
+ const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+async function loadDAR(paths){
+ const chunks=[];
+ let next=0;
+ async function worker(){
+  while(next<paths.length){
+   const i=next++;
+   const response=await fetch(paths[i]);
+   if(!response.ok)throw Error(paths[i]+' '+response.status);
+   chunks[i]=await response.arrayBuffer()
+  }
+ }
+ await Promise.all(Array.from({length:6},worker));
+ return new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+async function start(){
+const [rows,issues,sources,volumes]=await loadDAR(["ba6ef480efdaddcea-00.bin", "ba6ef480efdaddcea-01.bin", "ba6ef480efdaddcea-02.bin", "ba6ef480efdaddcea-03.bin", "ba6ef480efdaddcea-04.bin", "ba6ef480efdaddcea-05.bin", "ba6ef480efdaddcea-06.bin"]);
+let darFile=null;
+let arcReady=false,focusReport=null,drawReports;
+async function initArchive(){
+ if(arcReady){if(drawReports)drawReports();return}
+ arcReady=true;
+ el('#rcount').textContent='Загружаю каталог отчётов…';
+ try {
+ const [reports,supp,links,authors,places]=await loadDAR(["ba15b5dd908dcad0c-00.bin", "ba15b5dd908dcad0c-01.bin", "ba15b5dd908dcad0c-02.bin", "ba15b5dd908dcad0c-03.bin", "ba15b5dd908dcad0c-04.bin", "ba15b5dd908dcad0c-05.bin", "ba15b5dd908dcad0c-06.bin", "ba15b5dd908dcad0c-07.bin", "ba15b5dd908dcad0c-08.bin", "ba15b5dd908dcad0c-09.bin", "ba15b5dd908dcad0c-10.bin", "ba15b5dd908dcad0c-11.bin"]);
+ const extra=new Map(supp.map(a=>[a[0],a])),related=new Map();
+ for(let [id,sid,basis] of links){
+  if(!related.has(id))related.set(id,[]);
+  related.get(id).push([extra.get(sid),basis==='number+author'])
+ }
+ const text=s=>norm(String(s||'')).replace(/&#x0D;?/gi,'').replace(/\s+/g,' ').trim();
+ const num=s=>text(s).replace(/^№\s*/,'').replaceAll('a','а');
+ const nums=s=>text(s).split(/[,; ]+/).map(num);
+ const valid=id=>(related.get(id)||[]).filter(pair=>pair[1]).map(pair=>pair[0]);
+ const primary=reports.map(([id,title,year,author,numbers,page])=>{
+  const joined=valid(id);
+  return {id,title,author,year,numbers:text(numbers),codes:nums(numbers),page,
+    pdf:joined.some(v=>v[1]==='pdf'),print:joined.some(v=>v[1]==='print'),
+    body:text([title,author,numbers,...joined.map(v=>v[6])].join(' '))}
+ });
+ const secondary=supp.map(a=>({a,codes:[num(a[2])],body:text(a.slice(2).join(' '))}));
+ const mode=el('#rm'),year=el('#ry'),query=el('#rq'),number=el('#rn'),list=el('#rlist');
+ for(let y of [...new Set(reports.map(a=>a[2]))].sort((a,b)=>b-a))add(year,'option',y);
+ let hits=[],limitR=30;
+ function appendix(parent,v,matched=true){
+  const [,type,code,author,title,url,details,label]=v;
+  let p=add(parent,'p','');
+  link(p,label+' ↗',url);
+  if(type==='pdf')link(p,'Страницы DAR','../index.html#pages/'+v[0].slice(1));
+  if(type==='print')add(p,'span',' · № '+code);
+  if(!matched)add(p,'strong',' · Проверить совпадение номера');
+  add(parent,'div',[author,title].filter(Boolean).join(' · '));
+  if(details)add(parent,'small',details)
+ }
+ function renderReports(reset=true){
+  const m=mode.value,other=['files','books'].includes(m);year.disabled=other;
+  if(reset){
+   let words=text(query.value).split(' '),no=num(number.value);
+   limitR=30;
+   hits=focusReport?primary.filter(x=>x.id===focusReport):(other?secondary:primary).filter(x=>(other?x.a[1]===(m==='files'?'pdf':'print'):
+     ((!year.value||x.year===Number(year.value))&&(m==='all'||x[m])))&&
+     (!no||x.codes.includes(no))&&words.every(w=>x.body.includes(w)))
+  }
+  el('#rcount').textContent='Найдено · '+fmt(hits.length)+(other?'　/　Дополнительные материалы':'　/　Электронный каталог ИА РАН');
+  list.replaceChildren();
+  for(let x of hits.slice(0,limitR)){
+   let a=add(list,'article','');
+   if(x.a){appendix(a,x.a);continue}
+   for(let v of valid(x.id))if(v[1]==='pdf')link(a,'Страницы DAR · № '+v[2],'../index.html#pages/'+v[0].slice(1));
+   add(a,'small',x.year+' · Архивный № '+x.numbers);
+   add(a,'p',x.title||'Без заглавия');
+   add(a,'strong',x.author||'Автор не указан');tagsFor(a,reportMap.get(x.id)||[]);
+   let p=add(a,'p','');
+   link(p,'ИА РАН · запись '+x.id+' ↗','https://archaeolog.ru/archive/?page='+x.page+'&page_size=100');
+   for(let [row,why] of reverse.get(x.id)||[]){
+    let d=add(a,'details','');add(d,'summary','Возможная публикация · '+why);add(d,'p',row[4]);go(d,row)
+   }
+   let pairs=related.get(x.id)||[];
+   if(pairs.length){
+    let d=add(a,'details','');
+    add(d,'summary',[x.pdf?'PDF документа':'',x.print?'Печатный каталог':'',pairs.some(v=>!v[1])?'Требует сверки':''].filter(Boolean).join(' · '));
+    add(d,'small','Автоматическое сопоставление по архивному номеру и фамилии. Сверьте описание перед цитированием.');
+    for(let [v,matched] of pairs)appendix(d,v,matched)
+   }
+  }
+  el('#rmore').hidden=limitR>=hits.length
+ }
+ function showDAR(){
+  const notice=el('#darNotice');notice.replaceChildren();
+  if(!darFile)return;
+  const sid='D'+darFile,v=extra.get(sid);
+  if(!v){add(notice,'p','Документ не найден');return}
+  add(notice,'strong','DAR · '+v[7]);appendix(notice,v);
+  const related=links.filter(row=>row[1]===sid);
+  if(!related.length)add(notice,'p','Совпадение в электронном каталоге не установлено.');
+  for(let [id,,basis] of related){
+    add(notice,'button',(basis==='number+author'?'Номер и фамилия':'Сверить номер')+' · запись '+id).onclick=()=>{focusReport=id;reset(true)}
+  }
+  mode.value='files';query.value=year.value='';number.value=v[2];focusReport=null;
+  renderReports()
+ }
+ drawReports=()=>{if(darFile)showDAR();else{el('#darNotice').replaceChildren();if(focusReport)reset(true)}};
+ function reset(keep){if(keep!==true)focusReport=null;mode.value='all';query.value=number.value=year.value='';renderReports()}
+ let timer;
+ for(let e of [mode,year,query,number])e.oninput=()=>{focusReport=null;clearTimeout(timer);timer=setTimeout(()=>renderReports(),100)};
+ el('#rmore').onclick=()=>{limitR+=30;renderReports(false)};
+ el('#resetR').onclick=reset;
+ function directory(){
+  let idx=el('#dirtype').selectedIndex===0?authors:places,txt=text(el('#dirq').value),container=el('#dirlist');
+  container.replaceChildren();
+  let selected=idx.filter(r=>text(r[0]).includes(txt));
+  add(container,'small','Вариантов · '+fmt(selected.length)+'　/　Первые 30');
+  for(let [name,n] of selected.slice(0,30)){
+   add(container,'button',name+' · '+n).onclick=()=>{mode.value='all';number.value=year.value='';focusReport=null;query.value=name;el('#directories').open=false;renderReports()}
+  }
+ }
+ el('#dirtype').onchange=directory;el('#dirq').oninput=directory;directory();if(darFile)showDAR();else renderReports()
+ }catch(e){arcReady=false;el('#rcount').textContent='Ошибка открытия каталога. '+e.message}
+}
+;
+const el=s=>document.querySelector(s), norm=s=>s.toLowerCase().replaceAll('ё','е'), fmt=n=>n.toLocaleString('ru-RU');
+const q=el('#q'),src=el('#src'),geo=el('#geo'),yr=el('#yr'),counts={},index=rows.map(r=>{counts[r[2]]=(counts[r[2]]||0)+1;return norm([r[1],...r.slice(5)].join(' '))});
+const [items,audits,nav,extraBooks,pairs]=await loadDAR(["b1aa402eb0dcb9019-00.bin", "b1aa402eb0dcb9019-01.bin", "b1aa402eb0dcb9019-02.bin", "b1aa402eb0dcb9019-03.bin", "b1aa402eb0dcb9019-04.bin", "b1aa402eb0dcb9019-05.bin", "b1aa402eb0dcb9019-06.bin", "b1aa402eb0dcb9019-07.bin", "b1aa402eb0dcb9019-08.bin", "b1aa402eb0dcb9019-09.bin", "b1aa402eb0dcb9019-10.bin", "b1aa402eb0dcb9019-11.bin", "b1aa402eb0dcb9019-12.bin", "b1aa402eb0dcb9019-13.bin", "b1aa402eb0dcb9019-14.bin", "b1aa402eb0dcb9019-15.bin", "b1aa402eb0dcb9019-16.bin", "b1aa402eb0dcb9019-17.bin", "b1aa402eb0dcb9019-18.bin", "b1aa402eb0dcb9019-19.bin", "b1aa402eb0dcb9019-20.bin", "b1aa402eb0dcb9019-21.bin", "b1aa402eb0dcb9019-22.bin", "b1aa402eb0dcb9019-23.bin", "b1aa402eb0dcb9019-24.bin", "b1aa402eb0dcb9019-25.bin", "b1aa402eb0dcb9019-26.bin", "b1aa402eb0dcb9019-27.bin", "b1aa402eb0dcb9019-28.bin", "b1aa402eb0dcb9019-29.bin", "b1aa402eb0dcb9019-30.bin", "b1aa402eb0dcb9019-31.bin", "b1aa402eb0dcb9019-32.bin", "b1aa402eb0dcb9019-33.bin", "b1aa402eb0dcb9019-34.bin", "b1aa402eb0dcb9019-35.bin", "b1aa402eb0dcb9019-36.bin", "b1aa402eb0dcb9019-37.bin", "b1aa402eb0dcb9019-38.bin", "b1aa402eb0dcb9019-39.bin", "b1aa402eb0dcb9019-40.bin"]);
+const book=el('#book'),part=el('#part'),jump=el('#jump'),pg=el('#pg'),bq=el('#bq');
+const books=new Map(),byId=new Map(),reverse=new Map(),forward=new Map();
+const printed=i=>i>=15&&i<=21;
+function push(map,k,v){if(!map.has(k))map.set(k,[]);map.get(k).push(v)}
+const ix=items.map(r=>{if(r[3])byId.set(r[3],r);return norm(r[4]+' '+r[5]+' '+r[1])});
+for(let pair of pairs){
+ let [id,num,why]=pair;
+ push(reverse,num,[byId.get(id),why]);push(forward,id,pair)
+}
+el('#iak').href=extraBooks[1][4];
+function option(s,label,value){add(s,'option',label).value=String(value)}
+for(let [i,title,period,url,pdf] of [...volumes,...extraBooks]){
+ let label=title+' · '+period,rows=items.filter(r=>r[0]===i);
+ books.set(i,{label,pdf,url,rows});
+ option(book,label+' · '+fmt(rows.length),i);
+ if(!printed(i))option(src,label,i)
+}
+function go(a,r){
+ add(a,'button','Открыть в указателе').onclick=()=>{
+  book.value=r[0];choose();jump.value=r[1];browse();location.hash='catalog';window.scrollTo(0,0)
+ }
+}
+function card(a,r,fromSearch){
+ let [i,n,page,id,body,h,y,url]=r,v=books.get(i);
+ add(a,'small',[fromSearch?v.label:'',h,(i===32?'За ':'№ ')+(i===29?String(n).padStart(6,'0'):n),page?'PDF · с. '+page:'',!id?'Требует сверки':''].filter(Boolean).join('　/　'));
+ add(a,'p',body);
+ link(a,url?'БАН · архив ↗':'Оригинал ↗',url||v.pdf+'#page='+page);
+ if(fromSearch)go(a,r);
+ for(let [,serial,why,title,authors,year,numbers,p] of forward.get(id)||[]){
+  let d=add(a,'details','');add(d,'summary','Возможный отчёт · '+year+' · № '+numbers);
+  add(d,'p',authors+' · '+title);add(d,'small','Совпадение автора, близких дат и слов · '+why);
+  let line=add(d,'p','');link(line,'ИА РАН · запись '+serial+' ↗','https://archaeolog.ru/archive/?page='+p+'&page_size=100')
+ }
+}
+let only=false,shown,hitsB;
+function browse(reset=true){
+ let v=books.get(+book.value);
+ if(reset){
+  shown=30;let w=norm(bq.value.trim()).split(/\s+/);
+  hitsB=v.rows.filter(r=>(!part.value||r[5]===part.value)&&(!jump.value||r[1]===+jump.value)&&(!pg.value||r[2]===+pg.value)&&(!only||forward.has(r[3]))&&w.every(t=>norm(r[4]).includes(t)));
+ }
+ let info=el('#bt');info.textContent='Найдено '+fmt(hitsB.length)+' из '+fmt(v.rows.length)+'　';
+ if(!hitsB.length&&v.pdf){
+  let near=v.rows.find(r=>r[1]>=+jump.value)||v.rows.at(-1);
+  link(info,pg.value?'Сверить страницу ↗':'Ближайшая запись в PDF ↗',v.pdf+'#page='+(pg.value||near[2]))
+ }
+ if(pg.value){
+  for(let delta of [-1,1]){
+   let page=+pg.value+delta;
+   if(page>0&&page<=v.rows.at(-1)[2])add(info,'button',(delta<0?'← ':'→ ')+page).onclick=()=>{pg.value=page;browse()}
+  }
+ }
+ let box=el('#cards');box.replaceChildren();
+ for(let r of hitsB.slice(0,shown))card(add(box,'article',''),r,false);
+ el('#nextB').hidden=shown>=hitsB.length
+}
+function whole(){
+ part.value=jump.value=pg.value=bq.value='';only=false;el('#paired').textContent='С отчётами';browse()
+}
+function choose(){
+ let i=+book.value,v=books.get(i),top=el('#origin'),audit=el('#audit');
+ top.replaceChildren();audit.replaceChildren();part.replaceChildren();
+ link(top,'Источник ↗',v.url);
+ if(v.pdf)link(top,'　PDF ↗',v.pdf);
+ if(nav[i]?.[0])link(top,'　Оглавление оригинала ↗',v.pdf+'#page='+nav[i][0]);
+ option(part,'Все разделы','');
+ for(let h of new Set(v.rows.map(r=>r[5])))if(h)option(part,h,h);
+ part.hidden=part.options.length===1;
+ pg.hidden=i===29;jump.placeholder=i===32?'Первый год':'№ записи';
+ el('#paired').hidden=!v.rows.some(r=>forward.has(r[3]));
+ if(nav[i]){
+  let [,changes,contents,headers]=nav[i];
+  if(contents.length){
+   let d=add(audit,'details','');add(d,'summary','Оглавление · текст из PDF');
+   for(let [j,t] of contents.entries()){
+    link(d,'Страница PDF '+(nav[i][0]+j)+' ↗',v.pdf+'#page='+(nav[i][0]+j));
+    add(d,'pre',t).style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:inherit'
+   }
+  }
+  let d=add(audit,'details','');add(d,'summary','Навигация по страницам и заголовкам');
+  let box=add(d,'div','');box.style.cssText='max-height:300px;overflow:auto';
+  let prev='';
+  for(let r of v.rows){
+   if(r[2]===prev)continue;
+   prev=r[2];
+   let button=add(box,'button',prev+' · '+(headers[prev]||r[5])+' · № '+r[1]);
+   button.onclick=()=>{whole();pg.value=r[2];browse();d.open=false}
+  }
+ }
+ let auditRow=audits.find(x=>x[0]===i);
+ if(auditRow){
+  let [,start,end,list,dup,out]=auditRow,gaps=JSON.parse(list);
+  let d=add(audit,'details','');
+  add(d,'summary','Нумерация '+start+'–'+end+' · пропусков '+fmt(gaps.length)+' · на сверку '+v.rows.filter(r=>!r[3]).length);
+  add(d,'p','Повторных номеров '+dup+' · вне диапазона '+out+'. Проверены целые номера до последнего найденного. Пропуски возможны из-за распознавания или особенностей нумерации. Разделы восстановлены приближённо по заголовкам и оглавлениям.');
+  add(d,'div',gaps.join(', ')).id='gap';
+  if(i===11||i===12)add(audit,'p',i===11?'Неполный PDF. Запись № 12881 обрывается.':'Неполный PDF. Последняя доступная запись № 14506.').className='note'
+ }else add(audit,'p',i===29?'Архивная выборка. Номера БАН и доступные предметные рубрики сохранены.':'Библиография ИАК · выборка по серии. Указаны страницы файла PDF.');
+ whole()
+}
+book.value='1';book.onchange=choose;el('#whole').onclick=whole;
+el('#paired').onclick=()=>{only=!only;el('#paired').textContent=only?'С отчётами ✓':'С отчётами';browse()};
+el('#nextB').onclick=()=>{shown+=30;browse(false)};
+for(let input of [pg,jump,bq,part])input.oninput=()=>{if(input===pg)jump.value='';if(input===jump)pg.value='';browse()};
+choose();
+
+let key='',found,limit;
+function add(p,tag,t){let a=document.createElement(tag);a.textContent=t;p.append(a);return a}
+function link(p,t,url){let a=add(p,'a',t);a.href=url;a.target='_blank';a.rel='noopener'}
+const [modern,headings,meta,reportTags,stock,journals,ident,reportDetails]=await loadDAR(["bb02884784ecb32a6-00.bin", "bb02884784ecb32a6-01.bin", "bb02884784ecb32a6-02.bin", "bb02884784ecb32a6-03.bin", "bb02884784ecb32a6-04.bin", "bb02884784ecb32a6-05.bin", "bb02884784ecb32a6-06.bin", "bb02884784ecb32a6-07.bin"]);
+const reportMap=new Map(reportTags),aliases=new Map(ident),quality=el('#quality');
+const offset=rows.length,end=offset+items.length,data=[...rows,...items,...modern];
+const groups=new Map(),refs=headings.map(()=>[]),rrefs=headings.map(()=>[]);
+for(let j=0;j<meta.length;j++){
+ let [id,tags]=meta[j];if(j!==id){if(!groups.has(id))groups.set(id,[id]);groups.get(id).push(j)}
+ for(let h of tags)refs[h].push(j)
+}
+for(let [n,hs] of reportTags)for(let h of hs)rrefs[h].push(n);
+let titles=new Map(sources.map(([k,u,y,z])=>['m'+k,'ИИМК · '+y+'–'+z+' · '+k]));
+for(let [k,label] of Object.entries(journals)){
+ option(src,label,k);
+ let p=add(el('#journals'),'p',''),a=modern.filter(r=>r[1]===k);
+ link(p,label+' · '+fmt(a.length)+' · '+a.at(-1)[3]+'–'+a[0][3]+' ↗','https://api.crossref.org/journals/'+k+'/works')
+}
+for(let [s,n,w,y,rev] of stock){
+ let label=journals[s]||books.get(+s)?.label||titles.get(s)||(s==='r'?'Архив ИА РАН':'ИНИОН · '+s.slice(1));
+ let p=add(el('#stock'),'div','');p.className='line';add(p,'span',label);
+ add(p,'small',fmt(n)+' описаний · '+fmt(w)+' групп · без года '+fmt(y)+' · сверить '+fmt(rev))
+}
+el('#stat').textContent=fmt(stock.reduce((a,r)=>a+r[1],0))+' исходных описаний, включая отчёты · '+stock.length+' источников и выпусков. Совпадения проверяйте по оригиналам.';
+let kind=el('#kind'),term=el('#term'),entries=el('#entries'),profile=el('#profile'),selected=0,maxNames=30;
+const rank=headings.map((h,j)=>j).slice(1).sort((a,b)=>refs[b].length+rrefs[b].length-refs[a].length-rrefs[a].length);
+function openName(h){
+ kind.value=headings[h][0];term.value='';selected=h;resetCard(h);maxNames=30;directoryList();location.hash='directory';window.scrollTo(0,0)
+}
+function tagsFor(a,hs){
+ if(!hs.length)return;
+ let p=add(a,'div','');
+ for(let h of new Set(hs))add(p,'button',headings[h][1]).onclick=()=>openName(h)
+}
+function description(j){
+ let r=data[j];return j<offset?r[1]:j<end?r[4]:r[2]
+}
+function normalized(t){
+ return t.replace(/^\d{1,6}\.\s*/,'').replace(/\s+/g,' ').replace(/ \./g,'.').replace(/ ,/g,',').replace(/(?<!:)\s*\/\/\s*/g,' // ').replace(/\.\s*[-–—]\s+/g,'. – ').replace(/([А-ЯЁA-Z][а-яёА-ЯЁa-zA-Z-]{2,}),?\s+([А-ЯЁA-Z])\.\s*([А-ЯЁA-Z])\./g,'$1 $2.$3.')
+}
+function paint(parent,id){
+ let list=groups.get(id)||[id],a=add(parent,'article',''),r=data[id];
+ let label=id<offset?(r[9]?'ИИМК · '+r[7]:['ИНИОН',r[7],r[5],r[6]].filter(Boolean).join(' · ')):id<end?books.get(r[0]).label:journals[r[1]];
+ add(a,'small',label+(meta[id][2]?' · '+meta[id][2]:'')+(list.some(j=>meta[j][3])?' · На сверку':''));
+ add(a,'p',normalized(description(id)));tagsFor(a,list.flatMap(j=>meta[j][1]));
+ if(id>=offset&&id<end)go(a,r);
+ for(let j of list)if(j>=end)link(a,'DOI ↗','https://doi.org/'+data[j][0]);
+ let d=add(a,'details','');add(d,'summary',list.length===1?'Исходное описание и ссылка':'Объединено автоматически · описаний '+list.length);
+ for(let j of list){
+  let x=data[j],why={source:'Исходный идентификатор',text:'Текст',title_pages:'Авторы, заглавие, год и страницы',doi:'DOI'}[meta[j][4]];
+  if(why)add(d,'strong','Совпадение · '+why);
+  if(j>=offset&&j<end){card(d,x,true);continue}
+  add(d,'p',description(j));
+  if(j>=end)link(d,'DOI · '+x[0]+' ↗','https://doi.org/'+x[0]);
+  else link(d,x[9]?'ИИМК '+x[9]+' · шифр '+x[8]+' · № '+x[3]+' ↗':'ИНИОН '+x[2]+' · запись № '+x[3]+' ↗',x[4])
+ }
+}
+const reportInfo=new Map(reportDetails.map(([id,y,num])=>[id,[y,num]]));
+const hName=h=>headings[h][1],hType=h=>headings[h][0];
+const isPrint=id=>id>=offset&&id<end&&printed(data[id][0]);
+const mentions=id=>groups.get(id)||[id];
+const workYear=id=>meta[id][2]||groups.get(id)?.map(j=>meta[j][2]).find(Boolean)||0;
+const workTags=id=>groups.has(id)?[...new Set(groups.get(id).flatMap(j=>meta[j][1]))]:meta[id][1];
+const pubIds=[];
+for(let j=0;j<meta.length;j++)if(meta[j][0]===j&&!isPrint(j))pubIds.push(j);
+const archiveIds=[...reportInfo.keys()];
+const increment=(map,key)=>map.set(key,(map.get(key)||0)+1);
+const sortedCounts=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+const profileKind={person:'Авторская карточка',orcid:'Исследователь · ORCID',site:'Археологический памятник',geo:'Географическое название'};
+let combined=new Set(),cardYear=null,cardMode='lit';
+const byLabel=new Map(rank.map(h=>[hName(h),h]));
+const personOrcid=new Map();
+for(let h of rank)if(hType(h)==='orcid'){
+ let code=hName(h).split(' · ').at(-1);
+ for(let form of (aliases.get(code)||'').split(',')){
+  let [family,...parts]=form.trim().split(/\s+/);
+  let initials=parts.join(' ').match(/[A-Za-zА-Яа-яЁё]+/g)||[];
+  let name=family+' '+initials.map(t=>t[0].toUpperCase()+'.').join('');
+  let id=byLabel.get(name);
+  if(id&&hType(id)==='person'&&refs[id].some(j=>meta[j][1].includes(h))){
+   if(!personOrcid.has(id))personOrcid.set(id,new Set());
+   personOrcid.get(id).add(h)
+  }
+ }
+}
+for(let name of ['Янин В.Л.','Седов В.В.','Стоянка Сунгирь','Городище Старая Рязань']){
+ let id=byLabel.get(name);if(id)action(el('#samples'),name,()=>openName(id))
+}
+function resetCard(h){combined=new Set([h]);cardYear=null;cardMode='lit'}
+function facts(p,values){
+ let box=add(p,'div','');box.className='facts';
+ for(let [value,label] of values){let cell=add(box,'div','');add(cell,'b',typeof value==='number'?fmt(value):value);add(cell,'span',label)}
+}
+function note(p,t){add(p,'p',t).className='subtle'}
+function action(p,t,fn){let btn=add(p,'button',t);btn.onclick=fn;return btn}
+function times(ids,year){
+ let result=new Map();for(let id of ids)increment(result,year(id)||0);return result
+}
+function yearSpan(m){
+ let years=[...m.keys()].filter(Boolean).sort((a,b)=>a-b);
+ return years.length?(years[0]===years.at(-1)?String(years[0]):years[0]+'–'+years.at(-1)):'Без дат'
+}
+function plot(p,m,pick){
+ let years=[...m.keys()].filter(Boolean).sort((a,b)=>a-b);
+ if(!years.length){note(p,'Нет датированных записей');return}
+ let step=years.at(-1)-years[0]>=35?10:1,first=Math.floor(years[0]/step)*step,last=years.at(-1);
+ let series=[];
+ for(let i=first;i<=last;i+=step){
+  let n=0;for(let j=i;j<i+step;j++)n+=m.get(j)||0;
+  series.push([i,n])
+ }
+ let peak=Math.max(...series.map(x=>x[1]));
+ let best=series.find(x=>x[1]===peak);
+ note(p,(step===1?'По годам':'По десятилетиям, подпись обозначает первый год')+' · максимум '+fmt(peak)+' ('+best[0]+(step>1?'–'+Math.min(best[0]+9,last):'')+')');
+ let box=add(p,'div','');box.className='trend';
+ for(let [y,n] of series){
+  let a=action(box,'',()=>pick(Math.max(y,years[0]),Math.min(y+step-1,last)));
+  a.disabled=!n;a.title=y+(step>1?'–'+(y+step-1):'')+' · '+fmt(n);if(n===peak)a.className='peak';
+  add(a,'span',n?fmt(n):'–');add(a,'i','').style.height=n?Math.max(3,Math.round(110*n/peak))+'px':'1px';
+  add(a,'div',y)
+ }
+ box.scrollLeft=box.scrollWidth;
+ if(series.length>12)note(p,'Прокручивайте график по горизонтали для просмотра других лет.')
+}
+function reportButton(p,id){
+ let [year,num]=reportInfo.get(id);
+ action(p,(year||'Без года')+' · '+(num?'№ '+num:'Запись '+id),()=>{focusReport=id;location.hash='reports'})
+}
+function relatedTitles(p,counts,type,title){
+ let top=sortedCounts(counts).filter(([h])=>hType(h)===type&&!combined.has(h)).slice(0,8);
+ if(!top.length)return;
+ let line=add(p,'div','');line.className='chips';add(line,'strong',title+'　');
+ for(let [h,n] of top)action(line,hName(h)+' · '+fmt(n),()=>openName(h))
+}
+function siteBase(name){
+ return norm(name).replace(/[«»"']/g,'').replace(/[-\s]+/g,' ').replace(/(ов|ев|ин)[оаеуы]$/,'$1').trim()
+}
+function siteVariants(h){
+ let base=siteBase(hName(h)),tail=base.split(' ').slice(1).join(' ');
+ if(tail.length<4)return [];
+ return rank.filter(k=>k!==h&&hType(k)==='site'&&siteBase(hName(k)).split(' ').slice(1).join(' ')===tail)
+}
+function bio(h){
+ let p=profile,type=hType(h),all=[...new Set([...combined].flatMap(k=>refs[k]).map(j=>meta[j][0]))];
+ let pub=all.filter(id=>!isPrint(id)),print=all.filter(isPrint),rep=[...new Set([...combined].flatMap(k=>rrefs[k]))];
+ let counts=new Map(),orig=new Map(),yMap=times(pub,workYear);
+ for(let id of pub){
+  for(let k of workTags(id))increment(counts,k);
+  for(let j of mentions(id))increment(orig,j<offset?(data[j][9]?'Выставки ИИМК':'ИНИОН'):j<end?books.get(data[j][0]).label:journals[data[j][1]])
+ }
+ add(p,'small',profileKind[type]);add(p,'h2',[...combined].map(hName).join(' + '));
+ if(type==='person')note(p,'Группа по фамилии и инициалам. Возможны однофамильцы.');
+ if(type==='site')note(p,'Название выделено автоматически. Проверьте местоположение по описаниям.');
+ if(type==='orcid'){
+  let code=hName(h).split(' · ').at(-1);link(p,'ORCID ↗','https://orcid.org/'+code);note(p,aliases.get(code))
+ }
+ if(type==='person'&&personOrcid.has(h)){
+  note(p,'Такое написание имени встречается в записях с ORCID. Привязка относится только к этим публикациям.');
+  tagsFor(p,[...personOrcid.get(h)])
+ }
+ if(type==='site'){
+  let alternatives=siteVariants(h);
+  if(alternatives.length){
+   let box=add(p,'div','');note(box,'Сходные названия. Выберите для совместного просмотра. Идентичность памятников требует проверки.');
+   for(let id of alternatives)action(box,(combined.has(id)?'✓ ':'+ ')+hName(id),()=>{
+    if(combined.has(id))combined.delete(id);else combined.add(id);
+    cardYear=null;maxNames=30;directoryList()
+   })
+  }
+ }
+ facts(p,[[pub.length,'Публикации'],[yearSpan(yMap),'Годы публикаций'],[rep.length,'Электронные отчёты'],[print.length,'Печатные описания отчётов']]);
+ if(pub.length){
+  action(p,'Аналитика по карточке',()=>startScope([...combined],'lit'));
+  let unknown=yMap.get(0)||0;note(p,'По сведениям из публикаций · без года '+fmt(unknown));
+  relatedTitles(p,counts,'person',type==='person'?'Соавторы по описаниям':'Авторы');
+  relatedTitles(p,counts,'site','Памятники');relatedTitles(p,counts,'geo','География');
+  let sourcesBox=add(p,'details','');add(sourcesBox,'summary','Источники описаний · '+orig.size);
+  for(let [label,n] of sortedCounts(orig))add(sourcesBox,'div',label+' · '+fmt(n))
+ }
+ if(rep.length){
+  action(p,'Аналитика отчётов',()=>startScope([...combined],'rep'));
+  let linked=new Map();for(let id of rep)for(let k of reportMap.get(id)||[])increment(linked,k);
+  relatedTitles(p,linked,type==='person'?'site':'person',type==='person'?'Памятники в отчётах':'Авторы отчётов');
+  relatedTitles(p,linked,'geo','География отчётов')
+ }
+ let collections={lit:pub,rep,print};
+ if(!collections[cardMode].length){cardMode=pub.length?'lit':rep.length?'rep':'print';cardYear=null}
+ let tools=add(p,'div','');tools.className='tools';
+ for(let [k,label] of [['lit','Публикации'],['rep','Отчёты'],['print','Печатный каталог']])if(collections[k].length)
+  action(tools,(k===cardMode?'✓ ':'')+label,()=>{cardMode=k;cardYear=null;maxNames=30;directoryList()});
+ let isRep=cardMode==='rep',year=isRep?id=>reportInfo.get(id)[0]:workYear,list=collections[cardMode];
+ if(cardMode!=='print'){
+  let years=times(list,year),select=add(tools,'select','');select.setAttribute('aria-label','Год в карточке');
+  option(select,'Все годы','');for(let y of [...years.keys()].sort((a,b)=>b-a))option(select,(y||'Без года')+' · '+years.get(y),y);
+  select.value=cardYear===null?'':String(cardYear);
+  select.onchange=()=>{cardYear=select.value===''?null:+select.value;maxNames=30;directoryList()};
+  plot(p,years,(lo,hi)=>{if(lo!==hi)startScope([...combined],cardMode,lo,hi);else{cardYear=lo;maxNames=30;directoryList()}})
+  if(cardYear!==null)list=list.filter(id=>(year(id)||0)===cardYear)
+ }
+ list.sort((a,b)=>(year(b)||0)-(year(a)||0));
+ add(p,'h3',(cardYear===null?'Все записи':cardYear||'Без года')+' · '+fmt(list.length));
+ for(let id of list.slice(0,maxNames))if(isRep)reportButton(entries,id);else paint(entries,id);
+ return list.length
+}
+
+let scopeTags=[],lastStats=null,authorLimit=25;
+const measure=el('#measure'),fromYear=el('#startYear'),toYear=el('#endYear'),findAuthor=el('#findAuthor');
+function startScope(tags,mode,lo='',hi=''){
+ scopeTags=tags;measure.value=mode;fromYear.value=lo;toYear.value=hi;findAuthor.value='';
+ updateStats();location.hash='analytics';window.scrollTo(0,0)
+}
+function score(p,label,n,max,fn){
+ let row=action(p,'',fn);row.className='score';add(row,'span',label);
+ add(row,'strong',fmt(n));let bar=add(row,'i','');bar.style.width=Math.max(1,Math.round(24*n/max))+'%';
+}
+function showAuthors(){
+ let box=el('#authorTable');box.replaceChildren();
+ let query=norm(findAuthor.value.trim()),hits=lastStats.authors.filter(([id])=>norm(hName(id)).includes(query));
+ note(box,fmt(hits.length)+' авторских имён');
+ for(let [id,n] of hits.slice(0,authorLimit))score(box,hName(id),n,hits[0][1],()=>openName(id));
+ if(hits.length>authorLimit)action(box,'Ещё 50',()=>{authorLimit+=50;let pos=box.scrollTop;showAuthors();box.scrollTop=pos})
+}
+function showSlice(y){
+ let p=el('#slice');p.replaceChildren();let {ids,year,rep}=lastStats;
+ let arr=ids.filter(id=>(year(id)||0)===y),pos=0;
+ add(p,'h3',(y||'Без года')+' · '+fmt(arr.length));
+ function more(){
+  for(let id of arr.slice(pos,pos+25))if(rep)reportButton(p,id);else paint(p,id);
+  pos+=25;
+  if(pos<arr.length){let b=action(p,'Ещё 25',()=>{b.remove();more()})}
+ }
+ more();p.scrollIntoView?.({block:'start'})
+}
+function updateStats(){
+ let rep=measure.value==='rep',lo=+fromYear.value,hi=+toYear.value;
+ let metric=el('#metrics'),scope=el('#scope'),graph=el('#timePlot'),table=el('#yearsTable');
+ for(let box of [metric,scope,graph,table,el('#authorTable'),el('#slice')])box.replaceChildren();
+ lastStats=null;
+ if((lo&&hi&&lo>hi)||[lo,hi].some(y=>y&&(!Number.isInteger(y)||y<1500||y>2026))){
+  add(metric,'p','Проверьте границы периода. Допустимы годы с 1500 по 2026.').className='note';return
+ }
+ if(scopeTags.length){
+  add(scope,'strong',scopeTags.map(hName).join(' + '));action(scope,'Снять ограничение ×',()=>{scopeTags=[];updateStats()})
+ }
+ let year=rep?id=>reportInfo.get(id)[0]:workYear;
+ let candidates=scopeTags.length?[...new Set(scopeTags.flatMap(h=>rep?rrefs[h]:refs[h].map(j=>meta[j][0]).filter(id=>!isPrint(id))))]:(rep?archiveIds:pubIds);
+ let ids=[],counts=new Map(),years=new Map(),known=0;
+ for(let id of candidates){
+  let y=year(id)||0;if((lo||hi)&&(!y||(lo&&y<lo)||(hi&&y>hi)))continue;
+  ids.push(id);increment(years,y);
+  let credited=false;
+  for(let h of rep?(reportMap.get(id)||[]):workTags(id))if(hType(h)==='person'){increment(counts,h);credited=true}
+  if(credited)known++
+ }
+ lastStats={ids,year,rep,authors:sortedCounts(counts),years};
+ facts(metric,[[ids.length,rep?'Отчёты':'Публикации'],[counts.size,'Авторские имена'],[ids.length-known,'Без распознанного автора'],[years.get(0)||0,'Без года']]);
+ if(!ids.length){note(metric,'В этой выборке записей нет. Измените период или раздел.');return}
+ note(metric,'Подсчёт по сводному указателю. Покрытие по годам неодинаково.'+((lo||hi)?' Записи без года исключены при выборе периода.':''));
+ if(scopeTags.length)for(let h of scopeTags)action(scope,'Карточка · '+hName(h),()=>openName(h));
+ plot(graph,years,(a,b)=>{if(a===b)showSlice(a);else{fromYear.value=a;toYear.value=b;updateStats()}});
+ let max=Math.max(...years.values());
+ for(let [y,n] of [...years].sort((a,b)=>b[0]-a[0]))score(table,y||'Без года',n,max,()=>showSlice(y));
+ authorLimit=25;showAuthors()
+}
+findAuthor.oninput=()=>{authorLimit=25;if(lastStats)showAuthors()};
+el('#applyRange').onclick=measure.onchange=updateStats;
+el('#resetRange').onclick=()=>{fromYear.value=toYear.value=findAuthor.value='';updateStats()};
+for(let node of [fromYear,toYear])node.onkeydown=e=>{if(e.key==='Enter')updateStats()};
+
+function directoryList(){
+ entries.replaceChildren();profile.replaceChildren();el('#samples').hidden=!!selected;let total;
+ if(selected){
+  total=bio(selected)
+ }else{
+  let word=norm(term.value.trim()),list=rank.filter(h=>headings[h][0]===kind.value&&norm(headings[h][1]+' '+(aliases.get(headings[h][1].split(' · ').at(-1))||'')).includes(word));
+  total=list.length;profile.textContent='Найдено · '+fmt(total);
+  for(let h of list.slice(0,maxNames)){
+   let p=add(entries,'div','');p.className='line';add(p,'button',headings[h][1]).onclick=()=>openName(h);
+   add(p,'small','Упоминаний · '+fmt(refs[h].length+rrefs[h].length))
+  }
+ }
+ el('#nextName').hidden=total<=maxNames
+}
+kind.value='person';term.oninput=kind.onchange=el('#allNames').onclick=()=>{selected=0;maxNames=30;directoryList()};
+el('#nextName').onclick=()=>{maxNames+=30;directoryList()};directoryList();
+const mx=modern.map(r=>norm(r.join(' ')));
+function show(reset=true){
+ if(reset){
+  found=new Set();limit=30;
+  let words=norm(q.value.trim()).split(/\s+/).flatMap(w=>/^[а-яa-z]\.[а-яa-z]\.$/.test(w)?[w.slice(0,2),w.slice(2)]:[w]),s=src.value,y=+yr.value,filter=quality.value;
+  for(let j=0;j<data.length;j++){
+   let r=data[j],m=meta[j],body;
+   if(j<offset){
+    if((key&&key!==r[2])||(s&&s!==(r[9]?'m':'i'))||(y&&y!==+(r[9]||r[2].slice(0,4)))||(geo.value&&!r[5]?.includes('РОССИЯ')))continue;
+    body=index[j]
+   }else{
+    if(geo.value||key||(y&&y!==m[2]))continue;
+    if(j<end){if(printed(r[0])||(s&&+s!==r[0]))continue;body=ix[j-offset]}
+    else{if(s&&s!==r[1])continue;body=mx[j-end]}
+   }
+   if((filter==='duplicates'&&!groups.has(m[0]))||(filter==='review'&&!m[3])||(filter==='doi'&&j<end))continue;
+   if(words.every(w=>body.includes(w)||m[1].some(h=>norm(headings[h][1]).includes(w))))found.add(m[0])
+  }
+ }
+ el('#count').textContent='Работ и описаний · '+fmt(found.size);
+ let main=el('main');main.replaceChildren();let n=0;
+ for(let id of found){if(n++>=limit)break;paint(main,id)}
+ el('#more').hidden=found.size<=limit
+}
+quality.onchange=()=>show();el('#zero').onclick=()=>{clearKey();q.value=yr.value=geo.value=src.value=quality.value='';show()}
+
+function clearKey(){key='';el('#clear').hidden=true}
+function line(parent,k,url,label){
+ let b=add(parent,'div','');b.className='line';add(b,'span',label+' · позиций '+fmt(counts[k]));
+ link(b,k.includes('-')?url.split('.').pop().toUpperCase()+' ↗':'Список ↗',url);
+ add(b,'button','В поиск').onclick=()=>{key=k;quality.value='';q.value=yr.value=geo.value='';src.value=k.includes('-')?'i':'m';el('#clear').textContent=label+' ×';el('#clear').hidden=false;show();location.hash='search'}}
+for(let y of [...new Set([2026,2025,2024,2023,...items.map(x=>x[6]).filter(y=>y>=1700&&y<=2026),...Array.from({length:10},(_,i)=>2014+i)])].sort((a,b)=>b-a))add(yr,'option',y);
+for(let [k,u,y,z,n] of sources)line(el('#exhibits'),k,u,(y===z?y:y+'–'+z)+' · выставок '+n);
+for(let y=2022;y>=2017;y--){let d=add(el('#issues'),'details','');add(d,'summary',y+' · 12 выпусков');for(let [k,u] of issues.filter(r=>r[0].startsWith(y)).reverse())line(d,k,u,y+' · выпуск № '+Number(k.slice(-2)))}
+for(let [,name,years,url,pdf] of volumes){let p=add(el('#vol'),'p','');link(p,name+' · '+years+' ↗',url);link(p,'　PDF',pdf)}
+function tab(){
+ const match=location.hash.match(/^#reports[/]dar[/]([0-9]+)$/);
+ darFile=match?Number(match[1]):null;
+ const route=match?'reports':location.hash.slice(1);
+ let tabs=['sources','search','reports','catalog','directory','analytics'],t=tabs.includes(route)?route:'search';for(let name of tabs){el('#'+name).hidden=name!==t;let a=el('nav a[href="#'+name+'"]');if(name===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(t==='reports')initArchive();if(t==='analytics'&&!lastStats)updateStats();window.scrollTo(0,0)}
+window.onhashchange=tab;el('#clear').onclick=()=>{clearKey();src.value='';show()};el('#more').onclick=()=>{limit+=30;show(false)};
+let delay;q.oninput=()=>{clearTimeout(delay);delay=setTimeout(()=>show(),160)};src.onchange=()=>{clearKey();if(src.value!=='i')geo.value='';show()};yr.onchange=()=>{clearKey();show()};geo.onchange=()=>{if(geo.value){clearKey();src.value='i'}show()};tab();show()
+document.getElementById('loading').hidden=true
+}
+start().catch(e=>{document.getElementById('loading').textContent='Ошибка загрузки. Откройте файл в современном браузере. '+e.message})
+</script></html>

@@ -119,7 +119,8 @@ const pageReader = (() => {
     $("pdfPage").selectedIndex = i;
     $("backPage").disabled = !i;
     $("forwardPage").disabled = i === hits.length - 1;
-    $("scan").href = url(r,j);
+    $("biblioPage").href = "bibliography/index.html#reports/dar/" + r.serial;
+      $("scan").href = url(r,j);
     $("sheetLink").href = "#pages/" + r.serial + "/" + j;
     text("sheetType", "Страница " + j + " · " + types[p[0]]);
     text("sheetStatus", [status(p),p[1] >= 0 && fmt(p[1]) + " знаков OCR",
