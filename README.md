@@ -1,5 +1,7 @@
 # Archaeo Doc Pipeline
 
+[Эксперимент по распознаванию](https://egoricb.github.io/archaeo-doc-pipeline/ocr/) · [Протокол и данные](experiments/ocr_pages/README.md) · [Массовый проход по корпусу](docs/batch_ocr.md)
+
 [Каталог 372 отчётов](dar-site/data/reports.csv) · [Аналитика](docs/catalog.md) · [Сайт DAR](#сайт-dar) · [Распознавание и сущности](docs/usage.md)
 
 **Как полевое наблюдение становится признанным археологическим фактом?** Проект изучает,

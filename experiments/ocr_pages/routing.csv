@@ -1,0 +1,5 @@
+strategy,second,arbiter,readings,matches_type,edits,exact,false_text
+single,0,0,100,98,14,46,0
+numeric_or_table,21,4,125,98,13,46,0
+disagree_pp,52,12,164,98,9,44,0
+all,100,13,213,98,9,44,0
