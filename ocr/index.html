@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DAR · Распознавание полевых отчётов</title>
+    <meta
+      name="description"
+      content="Сравнение OCR, визуального ИИ и делегирования на 100 полосах и 9 полных страницах из архива ИА РАН."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #153e39;
+        --paper: #f8f6ef;
+        --rust: #994528;
+        --line: #d6d7cd;
+        --sub: #50645d;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.55 Arial,
+          sans-serif;
+      }
+      main,
+      nav,
+      footer {
+        max-width: 1120px;
+        padding-inline: 24px;
+        margin: auto;
+      }
+      nav,
+      nav div,
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      nav {
+        justify-content: space-between;
+        padding-block: 19px;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: var(--rust);
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .brand {
+        font: bold 30px Georgia;
+        letter-spacing: 1px;
+      }
+      h1,
+      h2,
+      h3 {
+        font:
+          normal 40px/1.13 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+        margin: 10px 0 20px;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 67px);
+        max-width: 910px;
+      }
+      h2 {
+        font-size: clamp(29px, 3vw, 40px);
+      }
+      h3 {
+        font-size: 26px;
+      }
+      p {
+        margin: 0 0 15px;
+        max-width: 850px;
+      }
+      section {
+        margin: 50px 0;
+      }
+      .lead {
+        font-size: 20px;
+        max-width: 825px;
+      }
+      .label {
+        font-size: 12px;
+        letter-spacing: 0.13em;
+        font-weight: 700;
+        color: var(--rust);
+        text-transform: uppercase;
+      }
+      .kpis,
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .kpis {
+        background: var(--ink);
+        padding: 24px 28px;
+        color: white;
+        margin-block: 26px;
+        border-radius: 6px;
+      }
+      .kpis b {
+        display: block;
+        color: #ffdfaa;
+        font: 36px Georgia;
+        margin-bottom: 3px;
+      }
+      .warn {
+        border-left: 4px solid var(--rust);
+        padding: 13px 18px;
+        background: #f3e8da;
+        max-width: none;
+      }
+      .card {
+        background: #fffefa;
+        border: 1px solid var(--line);
+        padding: 24px;
+        border-radius: 6px;
+        min-width: 0;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .hint,
+      footer {
+        font-size: 14px;
+        color: var(--sub);
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 14px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      tr.pick {
+        background: #e8f1e8;
+      }
+      details {
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      details[open] summary {
+        margin-bottom: 12px;
+      }
+      .cols {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cols p {
+        max-width: 50em;
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+      }
+      select {
+        font: inherit;
+        max-width: 100%;
+        color: var(--ink);
+        background: white;
+        padding: 10px;
+        border: 1px solid #798f85;
+        border-radius: 4px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 155px 1fr 145px;
+        gap: 14px;
+        align-items: center;
+        margin-top: 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: #edece5;
+        height: 16px;
+      }
+      .track span {
+        display: block;
+        height: 100%;
+        background: #356e62;
+      }
+      .row:first-child .track span {
+        background: #b35a38;
+      }
+      .row strong {
+        text-align: right;
+      }
+      .links {
+        gap: 16px;
+        margin-block: 20px;
+        font-size: 15px;
+      }
+      #caption {
+        margin-top: 16px;
+      }
+      .num {
+        font-family: Georgia, serif;
+        font-size: 28px;
+      }
+      .sources {
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      footer {
+        padding-bottom: 40px;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 670px) {
+        nav,
+        main,
+        footer {
+          padding-inline: 15px;
+        }
+        nav,
+        nav div {
+          gap: 12px;
+        }
+        nav {
+          font-size: 14px;
+        }
+        .kpis,
+        .cols {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .kpis {
+          padding: 16px;
+        }
+        .kpis b {
+          display: inline-block;
+          font-size: 25px;
+          min-width: 96px;
+        }
+        .lead {
+          font-size: 17px;
+        }
+        .card {
+          padding: 14px;
+        }
+        section {
+          margin: 30px 0;
+        }
+        .row {
+          grid-template-columns: 1fr auto;
+          gap: 5px;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .row strong {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        th,
+        td {
+          font-size: 14px;
+          padding: 8px;
+        }
+        select {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Разделы">
+      <a class="brand" href="../">DAR</a>
+      <div>
+        <a href="../#catalog">Каталог</a><a href="../#analytics">Аналитика</a
+        ><a href="#data">Данные</a>
+      </div>
+    </nav>
+    <main>
+      <section>
+        <div class="label">Эксперимент 01 · 15 декабря 2026</div>
+        <h1>Как читать полевые отчёты со сканов</h1>
+        <p class="lead">
+          На целых страницах меньше всего расхождений дал ИИ, который видел
+          только скан. На трёх страницах машинописи ему помог черновик
+          Tesseract. Особенно заметна разница в записи дат и расположении
+          штампов.
+        </p>
+        <div class="kpis">
+          <div><b>100</b>страниц для классификации</div>
+          <div><b>52</b>читаемые полосы</div>
+          <div><b>9</b>новых страниц целиком</div>
+        </div>
+        <p class="warn">
+          <strong>Что измерено.</strong> Контрольное чтение выполнил отдельный
+          агент ИИ того же семейства. Общая ошибка может остаться незамеченной.
+          Проценты отражают расхождение с этим чтением. Точность распознавания
+          всего архива пока неизвестна.
+        </p>
+      </section>
+      <section>
+        <div class="label">01 / Проверка на новых делах</div>
+        <h2>Что меняется на целом листе</h2>
+        <p>
+          Прочитали все семь страниц дела № 297 о поездке на Кубань и два листа
+          фотоальбома № 231а. Они не входили в первый этап. В контрольном чтении
+          5 725 букв и цифр. Можно посмотреть, как изменится результат, если
+          оставить только машинопись или убрать бланк.
+        </p>
+        <div class="card">
+          <label for="group">Какие страницы сравнить</label>
+          <select id="group">
+            <option>Все девять страниц</option>
+            <option>Только машинопись, три страницы</option>
+            <option>Бланк с печатями, одна страница</option>
+            <option>Все страницы, кроме бланка</option>
+            <option>Дело № 297 целиком</option>
+          </select>
+          <div id="bars" aria-live="polite"></div>
+          <p id="caption" class="hint"></p>
+          <noscript
+            >На девяти страницах Tesseract дал 1 212 расхождений, ИИ по скану
+            90, ИИ с черновиком 112.</noscript
+          >
+          <details>
+            <summary>Посмотреть каждую страницу и оригинал</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дело · страница PDF</th>
+                    <th>Знаков</th>
+                    <th>Tesseract</th>
+                    <th>ИИ по скану</th>
+                    <th>OCR + ИИ</th>
+                  </tr>
+                </thead>
+                <tbody id="leaves"></tbody>
+              </table>
+            </div>
+            <p class="hint">
+              В трёх последних столбцах показано число правок. Порядок блоков
+              влияет на эту оценку.
+            </p>
+          </details>
+        </div>
+      </section>
+      <div class="cols">
+        <article class="card">
+          <div class="label">Дело № 297 · стр. 3</div>
+          <h3>Один бланк решает исход</h3>
+          <p>
+            На бланке открытого листа из-за чтения печатей и порядка блоков
+            возникло 107 из 112 расхождений гибридного метода. Без этого листа у
+            него остаётся 5 расхождений, у чтения по скану — 55. Итог
+            чувствителен к составу выборки.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">Дело № 297 · стр. 4–6</div>
+          <h3>Дата и её написание</h3>
+          <p>
+            Встречаются варианты «3/Х1» и «3/XI». Если в отдельном подсчёте
+            уравнять похожие записи месяцев, расхождения ИИ по скану на
+            машинописи снижаются с 34 до 6. Исходную запись нужно сохранять
+            рядом с интерпретацией.
+          </p>
+        </article>
+      </div>
+      <section>
+        <div class="label">02 / Сопоставление методов</div>
+        <h2>Одна полоса на каждой странице</h2>
+        <p>
+          В семи делах до запуска OCR выбрали по одной полосе на 100 страницах.
+          Контрольный читатель нашёл 52 читаемые полосы с 2 333 буквами и
+          цифрами. Ещё 35 полос оказались без видимого текста, а 13 с
+          неуверенным чтением исключены из сравнения текста.
+        </p>
+        <div class="card">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Метод</th>
+                  <th>По знакам</th>
+                  <th>По словам</th>
+                  <th>Строки целиком<br />из 52</th>
+                  <th>Числа<br />из 14</th>
+                  <th>Лишний текст<br />из 35</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tesseract</td>
+                  <td>10,37 %</td>
+                  <td>43,10 %</td>
+                  <td>7</td>
+                  <td>5</td>
+                  <td>18</td>
+                </tr>
+                <tr>
+                  <td>PP-OCRv5</td>
+                  <td>7,67 %</td>
+                  <td>34,73 %</td>
+                  <td>12</td>
+                  <td>10</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>LightOnOCR 2</td>
+                  <td>6,09 %</td>
+                  <td>17,24 %</td>
+                  <td>17</td>
+                  <td>13</td>
+                  <td>18</td>
+                </tr>
+                <tr>
+                  <td>ИИ по скану</td>
+                  <td>0,60 %</td>
+                  <td>1,97 %</td>
+                  <td>46</td>
+                  <td>14</td>
+                  <td>0</td>
+                </tr>
+                <tr class="pick">
+                  <td>OCR + ИИ</td>
+                  <td>0,26 %</td>
+                  <td>2,71 %</td>
+                  <td>47</td>
+                  <td>14</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Два чтения и арбитр</td>
+                  <td>0,39 %</td>
+                  <td>1,97 %</td>
+                  <td>44</td>
+                  <td>14</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Первые два процента показывают расхождения. Далее указано число
+            совпавших строк и последовательностей чисел. Последний столбец
+            учитывает ответы с буквами или цифрами на полосах без текста.
+          </p>
+          <p>
+            У ИИ с черновиком шесть правок по знакам против четырнадцати без
+            него. Шесть знаков разницы дала одна строка с переносом «ре- /
+            лигиозные». По словам прямое чтение оказалось ближе к контролю.
+          </p>
+        </div>
+        <details class="card">
+          <summary>Время и условия</summary>
+          <p>
+            Медианное время на полосу на CPU составило 0,067 с для PP-OCRv5,
+            0,218 с для Tesseract и 3,798 с для LightOnOCR 2. У Tesseract
+            медиана на целый лист составила 1,32 с. Это замеры первого этапа на
+            одном компьютере с разным числом потоков. Для облачных агентов
+            сопоставимых данных о времени и цене нет.
+          </p>
+          <p>
+            PP-OCRv5 использовался как распознаватель готовых строк без поиска
+            областей. LightOnOCR 2 работал с локальными весами Q8_0. На 12
+            полосах он достиг лимита генерации, все они вне 52 читаемых полос.
+            На полосе 005 рядом с фотографией модель сгенерировала английское
+            введение.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="label">03 / Тип страницы</div>
+        <h2>Что можно пропустить при сортировке</h2>
+        <div class="cols">
+          <article class="card">
+            <h3>Три типа</h3>
+            <p>
+              В контроле 60 текстовых страниц, включая титулы, 8 таблиц и 32
+              изображения. ИИ по скану совпал с контролем на 98 страницах.
+              Прежний скрипт совпал на 55, дал другое решение на 5 и оставил 40
+              без решения.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Подпись за рамкой</h3>
+            <p>
+              На 23 из 32 листов с изображениями алгоритм выбрал полосу без
+              текста. При отдельном просмотре на каждом таком листе нашлась хотя
+              бы одна подпись или номер рисунка. Фотографии и чертежи требуют
+              поиска текста по всему листу.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="label">04 / Делегирование</div>
+        <h2>Когда нужен второй читатель</h2>
+        <p>
+          Из двух независимых чтений на 100 полосах 13 разошлись. Третий агент
+          сверил эти случаи со сканами и изменил 8 первых ответов. На читаемых
+          полосах число правок уменьшилось в двух случаях и выросло ещё в двух.
+        </p>
+        <div class="card">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Кого перепроверять</th>
+                  <th>Второй агент</th>
+                  <th>Арбитр</th>
+                  <th>Чтений ИИ</th>
+                  <th>Правок</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Без перепроверки</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>100</td>
+                  <td>14</td>
+                </tr>
+                <tr>
+                  <td>Числа и таблицы*</td>
+                  <td>21</td>
+                  <td>4</td>
+                  <td>125</td>
+                  <td>13</td>
+                </tr>
+                <tr class="pick">
+                  <td>Расхождение с PP-OCRv5*</td>
+                  <td>52</td>
+                  <td>12</td>
+                  <td>164</td>
+                  <td>9</td>
+                </tr>
+                <tr>
+                  <td>Все страницы</td>
+                  <td>100</td>
+                  <td>13</td>
+                  <td>213</td>
+                  <td>9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">
+            * Оба правила отбора рассчитаны после эксперимента на сохранённых
+            ответах. Для варианта с PP-OCRv5 добавляются 100 локальных чтений.
+            Экономия 49 чтений ИИ требует проверки на новой выборке.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="label">05 / Решение для корпуса</div>
+        <h2>Как будем читать отчёты</h2>
+        <p>
+          Для первого прохода по 372 делам выбран локальный Tesseract. Это
+          черновик с привязкой к страницам. Для основного текста машинописи
+          рекомендуем сверку черновика со сканом с помощью ИИ. Сложные бланки,
+          рисунки и подписи лучше сначала читать прямо со скана с сохранением
+          границ блоков. На новых делах отдельно проверим таблицы.
+        </p>
+        <p>
+          Для гуманитарного анализа вместе с каждым упоминанием нужны исходная
+          формулировка, ссылка на лист и степень уверенности автора. Так, слова
+          «вероятно, ребенку» в деле № 28 обозначают предположение.
+          Автоматическое извлечение возраста без этой оговорки изменило бы смысл
+          источника.
+        </p>
+      </section>
+      <section id="data" class="sources">
+        <h2>Данные и методика</h2>
+        <p>
+          В сравнении знаков использовано расстояние Левенштейна по буквам и
+          цифрам без учёта регистра, с заменой «ё» на «е». Сумма правок делится
+          на суммарную длину контрольного чтения. Разметку вручную не проводили.
+          Новые девять листов не включают таблиц. Перенос результатов на весь
+          корпус требует проверки.
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/EgoricB/archaeo-doc-pipeline/tree/main/experiments/ocr_pages"
+            >Протокол и CSV</a
+          ><a href="https://archaeolog.ru/pub/elektronnye-polevye-otchety"
+            >Архив ИА РАН</a
+          ><a href="../#catalog">К каталогу DAR</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      DAR · Полевые отчёты · Исследование распознавания и делегирования ИИ
+    </footer>
+    <script>
+      const data = [
+        ["297", 1, 68, 60, 11, 1],
+        ["297", 2, 95, 95, 4, 2],
+        ["297", 3, 1274, 539, 35, 107],
+        ["297", 4, 1439, 56, 10, 0],
+        ["297", 5, 1222, 21, 24, 0],
+        ["297", 6, 1231, 98, 0, 0],
+        ["297", 7, 186, 162, 0, 1],
+        ["231а", 2, 49, 46, 5, 1],
+        ["231а", 3, 161, 135, 1, 0],
+      ];
+      const $ = (id) => document.getElementById(id);
+      function tag(name, value, cls) {
+        let t = document.createElement(name);
+        t.textContent = value;
+        if (cls) t.className = cls;
+        return t;
+      }
+      function draw() {
+        const n = $("group").selectedIndex;
+        const group = data.filter(
+          (r, i) => [true, i >= 3 && i <= 5, i === 2, i !== 2, i < 7][n],
+        );
+        const sum = (k) => group.reduce((a, r) => a + r[k], 0),
+          base = sum(2),
+          top = Math.max(sum(3), sum(4), sum(5));
+        $("bars").replaceChildren();
+        $("leaves").replaceChildren();
+        ["Tesseract", "ИИ по скану", "OCR + ИИ"].forEach((name, i) => {
+          const v = sum(i + 3),
+            row = tag("div", "", "row"),
+            track = tag("div", "", "track"),
+            bar = tag("span", "");
+          bar.style.width = (v / top) * 100 + "%";
+          track.append(bar);
+          row.append(
+            tag("div", name),
+            track,
+            tag(
+              "strong",
+              v +
+                " · " +
+                ((v * 100) / base).toFixed(2).replace(".", ",") +
+                " %",
+            ),
+          );
+          $("bars").append(row);
+        });
+        $("caption").textContent =
+          "Число правок и их доля в контрольном чтении. В этой группе " +
+          base.toLocaleString("ru-RU") +
+          " знаков. Самая длинная полоса соответствует наибольшему числу правок в группе.";
+        for (const r of group) {
+          const tr = tag("tr", ""),
+            td = tag("td", ""),
+            a = tag("a", "№ " + r[0] + " · " + r[1] + " ↗");
+          a.href =
+            "https://archaeolog.ru/media/reports/" +
+            encodeURIComponent("Р-1_№ " + r[0] + ".pdf") +
+            "#page=" +
+            r[1];
+          td.append(a);
+          tr.append(td);
+          for (const v of r.slice(2)) tr.append(tag("td", v));
+          $("leaves").append(tr);
+        }
+      }
+      $("group").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>
