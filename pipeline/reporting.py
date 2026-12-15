@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from utils import save_json
+from pipeline.utils import save_json
 
 
 def save_outputs(output_dir, manifest_rows, page_rows, entity_rows, corpus_stats_obj):
@@ -11,7 +11,7 @@ def save_outputs(output_dir, manifest_rows, page_rows, entity_rows, corpus_stats
     pd.DataFrame(manifest_rows).to_csv(output_dir / 'pages_manifest.csv', index=False)
     pd.DataFrame(page_rows).to_csv(output_dir / 'page_analysis.csv', index=False)
     entities = pd.DataFrame(entity_rows) if entity_rows else pd.DataFrame(
-        columns=["page_id", "source_pdf", "type", "text"]
+        columns=["page_id", "source_pdf", "type", "text", "start", "end"]
     )
     entities.to_csv(output_dir / "entities.csv", index=False)
     save_json(corpus_stats_obj, output_dir / 'corpus_stats.json')

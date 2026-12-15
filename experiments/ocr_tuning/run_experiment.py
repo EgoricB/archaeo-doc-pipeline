@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
 from evaluate_ocr_quality import page_metrics  # noqa: E402
-from preprocess_pages import skew_angle  # noqa: E402
+from pipeline.preprocess_pages import skew_angle  # noqa: E402
 
 try:
     import pymorphy3

@@ -3,7 +3,7 @@
 
 Шаги:
   1. Отчёты: стратифицированная случайная выборка по каталогу архива
-     (reports_catalog.csv), слои — год работ; 30 основных и по 2 запасных
+     (data/reports_catalog.csv), группировка по полю year. 30 основных и по 2 запасных
      на слой, seed 2026. Размер слоя пропорционален числу отчётов в нём.
   2. Кандидаты: по 8 случайных страниц из каждого отчёта (seed 7), без страниц,
      уже использованных в experiments/ocr_tuning.
@@ -84,13 +84,14 @@ def pdf_for(filename):
 
 
 def stratum(year):
+    # Historical stratum includes ranges and lists. Keep it to reproduce the original draw.
     if not year.isdigit():
         return "нет года"
     return "1944–1945" if int(year) <= 1945 else year
 
 
 def sample_reports():
-    with open(ROOT / "reports_catalog.csv", encoding="utf-8-sig") as f:
+    with open(ROOT / "data/reports_catalog.csv", encoding="utf-8-sig") as f:
         cat = list(csv.DictReader(f))
     for c in cat:
         c["stratum"] = stratum(c["year"])

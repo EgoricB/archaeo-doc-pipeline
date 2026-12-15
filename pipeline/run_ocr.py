@@ -4,7 +4,7 @@ from pathlib import Path
 
 from config import OCR_LANG, TESSDATA_DIR, TESSERACT_EXE
 from config import OCR_PSM as PSM
-from utils import ensure_dir
+from pipeline.utils import ensure_dir
 
 INPUT_MANIFEST = Path("processed_pages_manifest.csv")
 OCR_TEXT_DIR = Path("ocr_text")

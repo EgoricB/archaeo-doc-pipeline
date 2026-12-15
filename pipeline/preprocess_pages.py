@@ -7,7 +7,7 @@ from skimage.filters import threshold_otsu
 from skimage.transform import rotate
 
 from config import BINARIZE
-from utils import ensure_dir
+from pipeline.utils import ensure_dir
 
 PAGES_DIR = Path("pages")
 PROCESSED_DIR = Path("processed_pages")

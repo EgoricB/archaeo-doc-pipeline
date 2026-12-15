@@ -26,12 +26,12 @@ from config import (
     WORKERS,
 )
 from config import RENDER_DPI as DPI
-from layout import analyze_layout
 from linguistics import corpus_stats, extract_entities
-from preprocess_pages import preprocess_image
-from reporting import save_outputs
-from run_ocr import run_tesseract
-from utils import check_poppler, ensure_dir
+from pipeline.layout import analyze_layout
+from pipeline.preprocess_pages import preprocess_image
+from pipeline.reporting import save_outputs
+from pipeline.run_ocr import run_tesseract
+from pipeline.utils import check_poppler, ensure_dir
 
 # Large drawings are rendered at a reduced resolution in page_dpis.
 Image.MAX_IMAGE_PIXELS = None

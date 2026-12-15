@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from utils import read_text
+from pipeline.utils import read_text
 
 INPUT_MANIFEST = Path("ocr_reports_manifest.csv")
 REPORT_STATS_CSV = Path("report_stats.csv")

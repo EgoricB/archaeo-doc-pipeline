@@ -4,7 +4,7 @@ from pathlib import Path
 from pdf2image import convert_from_path
 
 from config import POPPLER_PATH
-from utils import check_poppler, ensure_dir
+from pipeline.utils import check_poppler, ensure_dir
 
 INPUT_DIR = Path("input_reports")
 PAGES_DIR = Path("pages")

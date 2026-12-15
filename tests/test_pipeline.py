@@ -12,9 +12,9 @@ from unittest.mock import patch
 
 from PIL import Image
 
-import run_ocr
 import run_pipeline as pipeline
-from layout import analyze_layout
+from pipeline import run_ocr
+from pipeline.layout import analyze_layout
 
 
 class PipelineTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class PipelineTests(unittest.TestCase):
     def test_ocr_missing_output_is_an_error(self):
         with (
             patch.object(run_ocr, "TESSERACT_EXE", Path(sys.executable)),
-            patch("run_ocr.subprocess.run") as process,
+            patch("pipeline.run_ocr.subprocess.run") as process,
         ):
             process.return_value.returncode = 0
             result = run_ocr.run_tesseract(self.pdf, self.root / "missing")

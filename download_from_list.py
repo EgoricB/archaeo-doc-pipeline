@@ -5,9 +5,9 @@
 (из него строится таблица на странице https://archaeolog.ru/pub/elektronnye-polevye-otchety).
 
     python download_from_list.py                  # скачать всё, чего нет в input_reports/
-    python download_from_list.py --update-list    # сначала дописать в report_urls.txt новые отчёты из каталога
+    python download_from_list.py --update-list    # сначала дописать в data/report_urls.txt новые отчёты из каталога
 
-Новые ссылки дописываются в конец report_urls.txt, поэтому номера (префиксы имён)
+Новые ссылки дописываются в конец data/report_urls.txt, поэтому номера (префиксы имён)
 уже скачанных файлов не меняются. Файл сначала качается во временный *.part и
 переименовывается только после полной загрузки, так что оборванная загрузка
 не принимается за готовый файл. Неудачные загрузки повторяются.
@@ -23,10 +23,10 @@ from urllib.parse import quote, unquote, urlparse
 
 import requests
 
-URLS_FILE = Path("report_urls.txt")
+URLS_FILE = Path(__file__).resolve().parent / "data/report_urls.txt"
 OUTPUT_DIR = Path("input_reports")
 CATALOG_URL = "https://archaeolog.ru/media/reports/index.xml"
-CATALOG_CSV = Path("reports_catalog.csv")
+CATALOG_CSV = Path(__file__).resolve().parent / "data/reports_catalog.csv"
 REPORT_URL = "http://www.archaeolog.ru/media/reports/{}.pdf"
 RETRIES = 5
 HEADERS = {
@@ -72,7 +72,7 @@ def fetch_catalog():
 
 
 def update_list():
-    """Дописывает в report_urls.txt отчёты из каталога, которых в нём нет, и сохраняет каталог в CSV."""
+    """Дописывает в data/report_urls.txt отчёты из каталога, которых в нём нет, и сохраняет каталог в CSV."""
     catalog = fetch_catalog()
     with open(CATALOG_CSV, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(catalog[0]))

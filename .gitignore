@@ -25,12 +25,14 @@ ocr_reports/
 *.jpg
 *.jpeg
 /corpus_stats.json
+/DAR.html
 /research_report/
 /research_report_*/
 
 # Промежуточные таблицы (пересоздаются скриптами)
 *.csv
-!reports_catalog.csv
+!data/reports_catalog.csv
+!pilot/data/*.csv
 !dar-site/data/*.csv
 !experiments/*/*.csv
 !ground_truth/*.csv
