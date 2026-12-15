@@ -9,7 +9,7 @@
       content="Поиск по каталогу полевых отчётов ИА РАН и анализ метаданных советского корпуса."
     />
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <style>.mast nav{flex-wrap:wrap;gap:4px 21px;margin-left:0}.mast{gap:14px;flex-wrap:wrap}#pageNav{flex-wrap:wrap}#detail .ink{margin:4px}</style></head>
   <body>
     <header>
       <div class="wrap mast">
@@ -29,7 +29,7 @@
           >DAR</a
         >
         <nav aria-label="Разделы">
-          <a href="#catalog">Каталог</a><a href="#pages">Страницы</a><a href="#analytics">Аналитика</a
+          <a href="#catalog">Каталог</a><a href="bibliography/index.html">Библиография</a><a href="#pages">Страницы</a><a href="#analytics">Аналитика</a
           ><a href="ocr/">OCR</a><a href="#about">О проекте</a>
         </nav>
         <a
@@ -188,6 +188,7 @@
                 <button id="backPage" aria-label="Предыдущая страница">←</button>
                 <select id="pdfPage" aria-label="Страница PDF"></select>
                 <button id="forwardPage" aria-label="Следующая страница">→</button>
+                <a class="ink" id="biblioPage" href="bibliography/index.html">Библиография</a>
                 <a class="ink" id="scan" rel="noopener" target="_blank">Открыть скан ↗</a>
               </div>
               <div id="sheetType"></div><p id="sheetStatus"></p>
@@ -264,7 +265,8 @@
       <h3 id="detailTitle"></h3>
       <dl id="fields"></dl>
       <a class="ink" id="toPages" href="#pages">Страницы дела</a>
-      <a class="ink" id="pdf" target="_blank" rel="noopener">Открыть PDF ↗</a>
+      <a class="ink" id="biblioFile" href="bibliography/index.html">В указателе</a>
+        <a class="ink" id="pdf" target="_blank" rel="noopener">Открыть PDF ↗</a>
     </dialog>
     <script src="reader.js"></script>
     <script src="app.js"></script>
