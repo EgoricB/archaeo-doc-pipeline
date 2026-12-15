@@ -222,6 +222,12 @@ def build(offline=None):
         html = (SITE / "index.html").read_text(encoding="utf-8")
         css = (SITE / "style.css").read_text(encoding="utf-8")
         js = (SITE / "app.js").read_text(encoding="utf-8")
+        reader = (SITE / "reader.js").read_text(encoding="utf-8")
+        index = (SITE / "data/page-index.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+        html = html.replace(
+            '<script src="reader.js"></script>',
+            f"<script>window.offlineIndex={index};\n{reader}</script>",
+        ).replace('href="ocr/"', 'href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/"')
         data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
         html = html.replace('<link rel="stylesheet" href="style.css" />', f"<style>{css}</style>")
         html = html.replace(

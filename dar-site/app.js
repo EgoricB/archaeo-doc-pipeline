@@ -116,6 +116,7 @@ function details(r) {
   ];
   if (r.review_pages) values.push(["Страница для проверки OCR", r.review_pages]);
   if (r.pilot_pdf_pages) values.push(["Страниц PDF в пилоте", r.pilot_pdf_pages]);
+  pageReader.card(r, values);
   for (const [key, value] of values) list.append(el("dt", key), el("dd", value || "Нет сведений"));
   $("pdf").href = r.pdf_url;
   $("detail").showModal();
@@ -212,15 +213,17 @@ function analytics() {
 }
 function render() {
   if (!ready) return;
-  const tab = ["about", "analytics"].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "catalog";
+  const route = location.hash.slice(1).split("/")[0];
+  const tab = ["about", "analytics", "pages"].includes(route) ? route : "catalog";
   for (const a of document.querySelectorAll("nav a")) {
     if (a.hash === "#" + tab) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   $("projectInfo").hidden = tab !== "about";
-  $("workspace").hidden = tab === "about";
+  $("workspace").hidden = tab === "about" || tab === "pages";
+  $("reader").hidden = tab !== "pages";
+  document.body.classList.toggle("reading", tab === "pages");
+  if (tab === "pages") return pageReader.show();
   if (tab === "about") return;
   $("heading").textContent = tab === "analytics" ? "Аналитика" : "Каталог";
   const q = norm($("query").value),
@@ -304,6 +307,7 @@ async function init() {
     render();
     window.scrollTo(0, 0);
   };
+  await pageReader.init();
   ready = true;
   render();
   $("loading").hidden = true;

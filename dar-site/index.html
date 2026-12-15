@@ -29,7 +29,7 @@
           >DAR</a
         >
         <nav aria-label="Разделы">
-          <a href="#catalog">Каталог</a><a href="#analytics">Аналитика</a
+          <a href="#catalog">Каталог</a><a href="#pages">Страницы</a><a href="#analytics">Аналитика</a
           ><a href="ocr/">OCR</a><a href="#about">О проекте</a>
         </nav>
         <a
@@ -155,6 +155,58 @@
             </article>
           </section>
         </section>
+        <section id="reader" hidden aria-labelledby="readerHeading">
+          <div class="head">
+            <h2 id="readerHeading">Страницы</h2>
+            <button id="exportPages" class="ink">Скачать CSV ↓</button>
+          </div>
+          <p id="pageStamp"></p>
+          <div id="typeSummary" aria-label="Фильтр по типу страницы"></div>
+          <div class="controls pageFilters">
+            <label class="query"><span id="searchLabel">Поиск по описанию</span>
+              <input type="search" id="pageQuery" placeholder="Например, № 352 или Беседы">
+            </label>
+            <label><span>Год отчёта</span><select id="pageYear"><option value="">Все годы</option></select></label>
+            <label><span>Распознавание</span><select id="stage">
+              <option value="">Все страницы</option><option value="checked">Сверено ИИ</option>
+              <option value="draft">Есть текст OCR</option><option value="empty">Без текста OCR</option>
+              <option value="miss">Пропуск текста или таблицы</option><option value="noise">Возможный шум</option>
+              <option value="conflict">Расхождение типов</option><option value="wait">Ожидает OCR</option>
+              <option value="error">Ошибка OCR</option>
+            </select></label>
+            <button id="clearPages">Сбросить</button>
+          </div>
+          <div class="meta"><span id="pageCount" role="status"></span>
+            <button id="unpin" hidden>Все дела ×</button></div>
+          <div id="spread">
+            <aside id="pageList" aria-label="Дела в выборке"></aside>
+            <article id="sheet">
+              <div class="sheetLine"><button id="openRecord"></button><span id="sheetYear"></span></div>
+              <h3 id="sheetTitle"></h3><p id="sheetAuthor"></p>
+              <p id="sheetBrief"></p>
+              <div class="sheetLine" id="pageNav">
+                <button id="backPage" aria-label="Предыдущая страница">←</button>
+                <select id="pdfPage" aria-label="Страница PDF"></select>
+                <button id="forwardPage" aria-label="Следующая страница">→</button>
+                <a class="ink" id="scan" rel="noopener" target="_blank">Открыть скан ↗</a>
+              </div>
+              <div id="sheetType"></div><p id="sheetStatus"></p>
+              <a id="sheetLink">Ссылка на страницу в DAR</a>
+              <div id="transcript" hidden>
+                <button id="asDraft">Tesseract</button> <button id="asChecked">Codex</button>
+                <pre id="bodyText"></pre><p id="sheetNote"></p>
+              </div>
+              <div id="pageGrid" aria-label="Страницы PDF в выборке"></div>
+            </article>
+          </div>
+          <details id="localPanel">
+            <summary>Поиск по локальным текстам</summary>
+            <p>Выберите файл <b>data.js</b> из папки page-map. Тексты откроются в этой вкладке до её перезагрузки. Файл остаётся на вашем устройстве.</p>
+            <input id="localFile" type="file" accept=".js"><button id="disconnect" hidden>Отключить</button>
+            <p id="localStatus" role="status"></p>
+          </details>
+          <p class="pageHelp">Номер обозначает страницу PDF. Титульные листы относятся к тексту, фотографии и планы — к изображениям. Для смешанных страниц выбран преобладающий тип. Codex определял тип по миниатюрам и увеличенным сканам. Сверка ИИ не измеряет точность OCR. Два дублирующихся PDF учтены по одному разу.</p>
+        </section>
         <section id="projectInfo" hidden>
           <div class="head"><h2>О проекте</h2></div>
           <h3>Как наблюдение становится научным фактом?</h3>
@@ -211,8 +263,10 @@
       <small id="ref"></small>
       <h3 id="detailTitle"></h3>
       <dl id="fields"></dl>
+      <a class="ink" id="toPages" href="#pages">Страницы дела</a>
       <a class="ink" id="pdf" target="_blank" rel="noopener">Открыть PDF ↗</a>
     </dialog>
+    <script src="reader.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
