@@ -69,8 +69,8 @@
 Модули `plans.build_plans_dataset` и `plans.enrich_plans_dataset` собирают набор
 страниц с планами, схемами и разрезами для последующей классификации.
 
-## Рабочие материалы
+## Проверка результатов
 
-- [Анализ раннего корпуса из 44 отчётов](drafts/pilot-analysis.md)
-- [Черновик структуры исследования](drafts/report-outline.md)
-- [Архив аудита модуля отчётности](history/reporting-audit.md), [его исходные тесты](history/TEST_RESULTS.txt) и [параметры запуска](history/RUN_RESULTS.txt)
+- [Сопоставление трёх версий текста и оценка типизации](../experiments/quality/README.md)
+- [Ранний пилот на 44 отчётах](ocr_quality.md)
+- [Аудит модуля отчётности](history/reporting-audit.md)

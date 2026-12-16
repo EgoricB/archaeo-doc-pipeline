@@ -1,0 +1,62 @@
+import csv
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+from experiments.quality import evaluate as q
+
+
+class MetricsTests(unittest.TestCase):
+    def test_normalization(self):
+        self.assertEqual(q.normalized("Ёж. Го-\r\n род № 12Б, 1,02"),
+                         ["еж", "город", "12", "б", "1", "02"])
+
+    @unittest.skipUnless(importlib.util.find_spec("rapidfuzz"), "full OCR evaluation needs RapidFuzz")
+    def test_whole_page_and_abstention(self):
+        out = q.measurements("лист 3", None)
+        self.assertEqual(out["word"]["delete"], 2)
+        self.assertEqual(out["char"]["delete"], 5)
+        self.assertEqual(q.measurements("слово", "слово слово")["word"]["ins"], 1)
+        self.assertEqual(q.measurements("12", "13")["number"]["sub"], 1)
+        self.assertEqual(q.measurements("до-м", "дом")["char"]["delete"], 0)
+        with self.assertRaises(ValueError):
+            q.measurements("...", "abc")
+
+    def test_pooled_denominator(self):
+        a = {"n": 1, "sub": 1, "ins": 1, "delete": 0}
+        b = dict(a, n=9, sub=0, ins=0)
+        self.assertEqual(q.pooled([{"counts": {"word": x}} for x in (a, b)], "word")["rate"], .2)
+
+    def test_missing_is_false_negative_only(self):
+        t, b, i = q.LABELS
+        res = q.labels_summary([(t, t), (b, b), (i, i), (t, None)])
+        self.assertEqual(res["coverage"], .75)
+        self.assertEqual(res["all"]["micro"]["precision"], 1)
+        self.assertEqual(res["all"]["micro"]["recall"], .75)
+        self.assertAlmostEqual(res["all"]["macro_f1"], (2/3 + 2)/3)
+        self.assertEqual(res["kappa_paired"], 1)
+        self.assertEqual(res["answered"]["micro"]["f1"], 1)
+        empty = q.labels_summary([(x, None) for x in q.LABELS])
+        self.assertIsNone(empty["answered"])
+        self.assertEqual(empty["all"]["macro_f1"], 0)
+        with self.assertRaises(ValueError):
+            q.labels_summary([(t, "unknown")])
+
+    def test_agreement(self):
+        self.assertIsNone(q.kappa([("x", "x")]))
+        self.assertIsNone(q.alpha_nominal([("x", "x")]))
+        self.assertEqual(q.kappa([("a", "b"), ("b", "a")]), -1)
+        self.assertEqual(q.alpha_nominal([("a", "b"), ("b", "a")]), -.5)
+        units = [("a", "b", "a"), ("b", "b", None), (None, None, "c")]
+        self.assertAlmostEqual(q.alpha_nominal(units), 1/3)
+
+    def test_published_results(self):
+        home = Path(q.__file__).parent
+        data = json.loads((home / "counts.json").read_bytes())
+        with (home.parent/"ocr_pages"/"strips.csv").open(encoding="utf-8-sig", newline="") as f:
+            result = q.summarize(data, list(csv.DictReader(f)))
+        self.assertEqual(json.loads(q.as_json(result)), json.loads((home/"summary.json").read_bytes()))
+        self.assertEqual(result["types"]["all"]["matrix"], [[16, 0, 1, 3], [1, 2, 0, 0], [2, 0, 8, 7]])
+        self.assertEqual(result["ocr"]["all"]["corpus_text"]["char"]["errors"], 739)
+        self.assertEqual(result["earlier_pilot"]["complete"], 60)

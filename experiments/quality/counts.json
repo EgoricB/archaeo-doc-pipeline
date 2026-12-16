@@ -1,0 +1,1252 @@
+{
+  "seed": "dar-ocr-20261216:",
+  "readings": "Codex visual, no human reference",
+  "pages": [
+    {
+      "page_id": "0037-0021",
+      "year": "1944",
+      "pdf_sha256": "563f006ed3135cefc0ee69f866b46dcd601f8967702bf647f588988988cd380a",
+      "kind": "body",
+      "reference_sha256": "562ea8ecadb219dff8218238e033c4898e1887f74ab3991ca54147e533ef6e66",
+      "method": "tesseract_text",
+      "output_sha256": "922e988802caff26f994d28823a5a5a349273c6874a803f17bba646e0f4f52f6",
+      "counts": {
+        "char": {
+          "n": 1255,
+          "sub": 105,
+          "ins": 127,
+          "delete": 13
+        },
+        "word": {
+          "n": 218,
+          "sub": 81,
+          "ins": 70,
+          "delete": 1
+        },
+        "number": {
+          "n": 5,
+          "sub": 4,
+          "ins": 8,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0037-0021",
+      "year": "1944",
+      "pdf_sha256": "563f006ed3135cefc0ee69f866b46dcd601f8967702bf647f588988988cd380a",
+      "kind": "body",
+      "reference_sha256": "562ea8ecadb219dff8218238e033c4898e1887f74ab3991ca54147e533ef6e66",
+      "method": "pp_text",
+      "output_sha256": "3d1060874c4af58ecd9e535dc993d6d3eb57cf3822da539035f1691c8f6fc131",
+      "counts": {
+        "char": {
+          "n": 1255,
+          "sub": 49,
+          "ins": 22,
+          "delete": 5
+        },
+        "word": {
+          "n": 218,
+          "sub": 47,
+          "ins": 10,
+          "delete": 1
+        },
+        "number": {
+          "n": 5,
+          "sub": 0,
+          "ins": 3,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0037-0021",
+      "year": "1944",
+      "pdf_sha256": "563f006ed3135cefc0ee69f866b46dcd601f8967702bf647f588988988cd380a",
+      "kind": "body",
+      "reference_sha256": "562ea8ecadb219dff8218238e033c4898e1887f74ab3991ca54147e533ef6e66",
+      "method": "corpus_text",
+      "output_sha256": "5ebefbd4bc0b84d8b8d682efa881030fba9a893b137b82c43c02f0d63ece46c8",
+      "counts": {
+        "char": {
+          "n": 1255,
+          "sub": 47,
+          "ins": 22,
+          "delete": 5
+        },
+        "word": {
+          "n": 218,
+          "sub": 45,
+          "ins": 10,
+          "delete": 1
+        },
+        "number": {
+          "n": 5,
+          "sub": 0,
+          "ins": 3,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0004-0032",
+      "year": "1944",
+      "pdf_sha256": "89a41a55c60527d1d7b521303f5b053c99518ffc6c309e2d9c6e5840f4ce9b96",
+      "kind": "body",
+      "reference_sha256": "e53761185eabb3432dd5e652c727041c2d02afb844059d1fca77ee0bcfdb8d80",
+      "method": "tesseract_text",
+      "output_sha256": "47eadf771e09d43813bed258d7d2974aebb426f608f545b4746716c1cf39d2e1",
+      "counts": {
+        "char": {
+          "n": 1164,
+          "sub": 33,
+          "ins": 0,
+          "delete": 1038
+        },
+        "word": {
+          "n": 212,
+          "sub": 67,
+          "ins": 0,
+          "delete": 136
+        },
+        "number": {
+          "n": 19,
+          "sub": 9,
+          "ins": 0,
+          "delete": 8
+        }
+      }
+    },
+    {
+      "page_id": "0004-0032",
+      "year": "1944",
+      "pdf_sha256": "89a41a55c60527d1d7b521303f5b053c99518ffc6c309e2d9c6e5840f4ce9b96",
+      "kind": "body",
+      "reference_sha256": "e53761185eabb3432dd5e652c727041c2d02afb844059d1fca77ee0bcfdb8d80",
+      "method": "pp_text",
+      "output_sha256": "a75e062f1d9239c3357a683b487e8d7729b4637c25d46ec800acf60737da4e84",
+      "counts": {
+        "char": {
+          "n": 1164,
+          "sub": 26,
+          "ins": 2,
+          "delete": 8
+        },
+        "word": {
+          "n": 212,
+          "sub": 29,
+          "ins": 1,
+          "delete": 1
+        },
+        "number": {
+          "n": 19,
+          "sub": 3,
+          "ins": 0,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0004-0032",
+      "year": "1944",
+      "pdf_sha256": "89a41a55c60527d1d7b521303f5b053c99518ffc6c309e2d9c6e5840f4ce9b96",
+      "kind": "body",
+      "reference_sha256": "e53761185eabb3432dd5e652c727041c2d02afb844059d1fca77ee0bcfdb8d80",
+      "method": "corpus_text",
+      "output_sha256": "8313df6db12ec36cb6e598d5fa7f04fac5d0f9d3732587b98c2b14d0fb14ef49",
+      "counts": {
+        "char": {
+          "n": 1164,
+          "sub": 15,
+          "ins": 3,
+          "delete": 4
+        },
+        "word": {
+          "n": 212,
+          "sub": 28,
+          "ins": 10,
+          "delete": 4
+        },
+        "number": {
+          "n": 19,
+          "sub": 1,
+          "ins": 0,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0038-0096",
+      "year": "1945",
+      "pdf_sha256": "7cff1882f1953b30c18b56b988881ffa7219ba51f8572228eb66f6355545d0a0",
+      "kind": "body",
+      "reference_sha256": "224c94072709e851d0c1abf07ebb3d07c317746f71ac5707ecc06d630d88197c",
+      "method": "tesseract_text",
+      "output_sha256": "21b8021e6699a7ab515a2ef660311adf5cbd011a4255a7be62c7228052315ffa",
+      "counts": {
+        "char": {
+          "n": 1326,
+          "sub": 234,
+          "ins": 185,
+          "delete": 181
+        },
+        "word": {
+          "n": 276,
+          "sub": 110,
+          "ins": 49,
+          "delete": 28
+        },
+        "number": {
+          "n": 48,
+          "sub": 12,
+          "ins": 7,
+          "delete": 8
+        }
+      }
+    },
+    {
+      "page_id": "0038-0096",
+      "year": "1945",
+      "pdf_sha256": "7cff1882f1953b30c18b56b988881ffa7219ba51f8572228eb66f6355545d0a0",
+      "kind": "body",
+      "reference_sha256": "224c94072709e851d0c1abf07ebb3d07c317746f71ac5707ecc06d630d88197c",
+      "method": "pp_text",
+      "output_sha256": "3087265d01a42153b7cd0c17c6a84077755cef377dde750b24fcf0a8fe119684",
+      "counts": {
+        "char": {
+          "n": 1326,
+          "sub": 81,
+          "ins": 7,
+          "delete": 23
+        },
+        "word": {
+          "n": 276,
+          "sub": 71,
+          "ins": 6,
+          "delete": 4
+        },
+        "number": {
+          "n": 48,
+          "sub": 4,
+          "ins": 1,
+          "delete": 6
+        }
+      }
+    },
+    {
+      "page_id": "0038-0096",
+      "year": "1945",
+      "pdf_sha256": "7cff1882f1953b30c18b56b988881ffa7219ba51f8572228eb66f6355545d0a0",
+      "kind": "body",
+      "reference_sha256": "224c94072709e851d0c1abf07ebb3d07c317746f71ac5707ecc06d630d88197c",
+      "method": "corpus_text",
+      "output_sha256": "f32d3d07f0fee631ea88479cfd5330e202abeb79ef9ddc71d45fe15da50b47c2",
+      "counts": {
+        "char": {
+          "n": 1326,
+          "sub": 54,
+          "ins": 5,
+          "delete": 30
+        },
+        "word": {
+          "n": 276,
+          "sub": 57,
+          "ins": 6,
+          "delete": 8
+        },
+        "number": {
+          "n": 48,
+          "sub": 3,
+          "ins": 1,
+          "delete": 9
+        }
+      }
+    },
+    {
+      "page_id": "0032-0013",
+      "year": "1945",
+      "pdf_sha256": "c4d34d93a22f905486c01116f56a9fc2217627340f4baf00d2e5c88db2f6b241",
+      "kind": "body",
+      "reference_sha256": "bc26d1f22de952302334c87f9e261f70ada974cff325506df3c6c95f631d172e",
+      "method": "tesseract_text",
+      "output_sha256": "12545449f4c6d6f0c343d9397127e382764a5bced9155113f9fec9065692c445",
+      "counts": {
+        "char": {
+          "n": 1362,
+          "sub": 76,
+          "ins": 75,
+          "delete": 40
+        },
+        "word": {
+          "n": 213,
+          "sub": 77,
+          "ins": 55,
+          "delete": 4
+        },
+        "number": {
+          "n": 5,
+          "sub": 4,
+          "ins": 1,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0032-0013",
+      "year": "1945",
+      "pdf_sha256": "c4d34d93a22f905486c01116f56a9fc2217627340f4baf00d2e5c88db2f6b241",
+      "kind": "body",
+      "reference_sha256": "bc26d1f22de952302334c87f9e261f70ada974cff325506df3c6c95f631d172e",
+      "method": "pp_text",
+      "output_sha256": "8033848e043295a0fee6a9542fd7bad483e940406f6a505fddfa1177d29abccf",
+      "counts": {
+        "char": {
+          "n": 1362,
+          "sub": 42,
+          "ins": 7,
+          "delete": 2
+        },
+        "word": {
+          "n": 213,
+          "sub": 44,
+          "ins": 6,
+          "delete": 1
+        },
+        "number": {
+          "n": 5,
+          "sub": 0,
+          "ins": 2,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0032-0013",
+      "year": "1945",
+      "pdf_sha256": "c4d34d93a22f905486c01116f56a9fc2217627340f4baf00d2e5c88db2f6b241",
+      "kind": "body",
+      "reference_sha256": "bc26d1f22de952302334c87f9e261f70ada974cff325506df3c6c95f631d172e",
+      "method": "corpus_text",
+      "output_sha256": "8033848e043295a0fee6a9542fd7bad483e940406f6a505fddfa1177d29abccf",
+      "counts": {
+        "char": {
+          "n": 1362,
+          "sub": 42,
+          "ins": 7,
+          "delete": 2
+        },
+        "word": {
+          "n": 213,
+          "sub": 44,
+          "ins": 6,
+          "delete": 1
+        },
+        "number": {
+          "n": 5,
+          "sub": 0,
+          "ins": 2,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0076-0001",
+      "year": "1946",
+      "pdf_sha256": "d69032ffe0f5a6db472d2ef1cc543ea1227939d2a931c08253365c0be2b3bb4d",
+      "kind": "cover_form",
+      "reference_sha256": "e5a271c2822d2db5d1403c5a2d7553b11f66bd5fff14a896b69f05ada5957cf2",
+      "method": "tesseract_text",
+      "output_sha256": "a83eff7684a0365da442f23c4b5ec05ef2853c38472a7f44998070d70d7f3e1c",
+      "counts": {
+        "char": {
+          "n": 60,
+          "sub": 9,
+          "ins": 1,
+          "delete": 41
+        },
+        "word": {
+          "n": 18,
+          "sub": 11,
+          "ins": 0,
+          "delete": 5
+        },
+        "number": {
+          "n": 4,
+          "sub": 1,
+          "ins": 0,
+          "delete": 3
+        }
+      }
+    },
+    {
+      "page_id": "0076-0001",
+      "year": "1946",
+      "pdf_sha256": "d69032ffe0f5a6db472d2ef1cc543ea1227939d2a931c08253365c0be2b3bb4d",
+      "kind": "cover_form",
+      "reference_sha256": "e5a271c2822d2db5d1403c5a2d7553b11f66bd5fff14a896b69f05ada5957cf2",
+      "method": "pp_text",
+      "output_sha256": "571821d4b7b46e1aaba9b84f7545c6c11a48b6a1cd9646277c6cbe0d5da94afa",
+      "counts": {
+        "char": {
+          "n": 60,
+          "sub": 38,
+          "ins": 3,
+          "delete": 15
+        },
+        "word": {
+          "n": 18,
+          "sub": 10,
+          "ins": 1,
+          "delete": 5
+        },
+        "number": {
+          "n": 4,
+          "sub": 0,
+          "ins": 0,
+          "delete": 1
+        }
+      }
+    },
+    {
+      "page_id": "0076-0001",
+      "year": "1946",
+      "pdf_sha256": "d69032ffe0f5a6db472d2ef1cc543ea1227939d2a931c08253365c0be2b3bb4d",
+      "kind": "cover_form",
+      "reference_sha256": "e5a271c2822d2db5d1403c5a2d7553b11f66bd5fff14a896b69f05ada5957cf2",
+      "method": "corpus_text",
+      "output_sha256": "a9a9a1d230c315af165702be256425380318545ce7cad0435180ee36f07d202a",
+      "counts": {
+        "char": {
+          "n": 60,
+          "sub": 1,
+          "ins": 0,
+          "delete": 0
+        },
+        "word": {
+          "n": 18,
+          "sub": 1,
+          "ins": 0,
+          "delete": 0
+        },
+        "number": {
+          "n": 4,
+          "sub": 0,
+          "ins": 0,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0071-0024",
+      "year": "1946",
+      "pdf_sha256": "9c1dc494a408c896ab92d45ba6b5dcf2b014c0b436361bff3599b6693335cc96",
+      "kind": "body",
+      "reference_sha256": "7f27dfa8f4b32d855340ae89e235f12cbf2cf8327eae2a5063aecabc25f8a476",
+      "method": "tesseract_text",
+      "output_sha256": "49c911be5526a8da65c4d30847607e9240b5c45bf2217164279645076dd4dc25",
+      "counts": {
+        "char": {
+          "n": 1201,
+          "sub": 16,
+          "ins": 12,
+          "delete": 1
+        },
+        "word": {
+          "n": 243,
+          "sub": 13,
+          "ins": 7,
+          "delete": 0
+        },
+        "number": {
+          "n": 24,
+          "sub": 0,
+          "ins": 3,
+          "delete": 3
+        }
+      }
+    },
+    {
+      "page_id": "0071-0024",
+      "year": "1946",
+      "pdf_sha256": "9c1dc494a408c896ab92d45ba6b5dcf2b014c0b436361bff3599b6693335cc96",
+      "kind": "body",
+      "reference_sha256": "7f27dfa8f4b32d855340ae89e235f12cbf2cf8327eae2a5063aecabc25f8a476",
+      "method": "pp_text",
+      "output_sha256": "49c34897082646ec9b62a1ad13fd3dd66e0a47e40bae9d9de49b2ed506ff87f7",
+      "counts": {
+        "char": {
+          "n": 1201,
+          "sub": 7,
+          "ins": 0,
+          "delete": 26
+        },
+        "word": {
+          "n": 243,
+          "sub": 26,
+          "ins": 2,
+          "delete": 4
+        },
+        "number": {
+          "n": 24,
+          "sub": 1,
+          "ins": 3,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0071-0024",
+      "year": "1946",
+      "pdf_sha256": "9c1dc494a408c896ab92d45ba6b5dcf2b014c0b436361bff3599b6693335cc96",
+      "kind": "body",
+      "reference_sha256": "7f27dfa8f4b32d855340ae89e235f12cbf2cf8327eae2a5063aecabc25f8a476",
+      "method": "corpus_text",
+      "output_sha256": "1d4334e7804de49a197e96c6b952521167c7cec2df65dc06de5bf6a0a262e24c",
+      "counts": {
+        "char": {
+          "n": 1201,
+          "sub": 4,
+          "ins": 0,
+          "delete": 19
+        },
+        "word": {
+          "n": 243,
+          "sub": 17,
+          "ins": 2,
+          "delete": 4
+        },
+        "number": {
+          "n": 24,
+          "sub": 1,
+          "ins": 2,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0167-0004",
+      "year": "1947",
+      "pdf_sha256": "3c2eba1d111d75f3fd485054e2b5819b461f85745e826907268d74414a8e3954",
+      "kind": "body",
+      "reference_sha256": "d64eec33cdc5b3cccf2a4edbe024614ded044c68ab3d9edfbd9731238dd7a054",
+      "method": "tesseract_text",
+      "output_sha256": "3c9bb5aa7ef795ab56ea80bd29201b8a421d6ba2ab8c64ed492211058aa0f90e",
+      "counts": {
+        "char": {
+          "n": 1510,
+          "sub": 24,
+          "ins": 12,
+          "delete": 7
+        },
+        "word": {
+          "n": 284,
+          "sub": 28,
+          "ins": 3,
+          "delete": 2
+        },
+        "number": {
+          "n": 24,
+          "sub": 2,
+          "ins": 1,
+          "delete": 4
+        }
+      }
+    },
+    {
+      "page_id": "0167-0004",
+      "year": "1947",
+      "pdf_sha256": "3c2eba1d111d75f3fd485054e2b5819b461f85745e826907268d74414a8e3954",
+      "kind": "body",
+      "reference_sha256": "d64eec33cdc5b3cccf2a4edbe024614ded044c68ab3d9edfbd9731238dd7a054",
+      "method": "pp_text",
+      "output_sha256": "458d2d8fc4f48a8d0df0432623ce8463b1117381015390b144177d9edfa301b8",
+      "counts": {
+        "char": {
+          "n": 1510,
+          "sub": 25,
+          "ins": 10,
+          "delete": 3
+        },
+        "word": {
+          "n": 284,
+          "sub": 26,
+          "ins": 2,
+          "delete": 2
+        },
+        "number": {
+          "n": 24,
+          "sub": 0,
+          "ins": 0,
+          "delete": 1
+        }
+      }
+    },
+    {
+      "page_id": "0167-0004",
+      "year": "1947",
+      "pdf_sha256": "3c2eba1d111d75f3fd485054e2b5819b461f85745e826907268d74414a8e3954",
+      "kind": "body",
+      "reference_sha256": "d64eec33cdc5b3cccf2a4edbe024614ded044c68ab3d9edfbd9731238dd7a054",
+      "method": "corpus_text",
+      "output_sha256": "458d2d8fc4f48a8d0df0432623ce8463b1117381015390b144177d9edfa301b8",
+      "counts": {
+        "char": {
+          "n": 1510,
+          "sub": 25,
+          "ins": 10,
+          "delete": 3
+        },
+        "word": {
+          "n": 284,
+          "sub": 26,
+          "ins": 2,
+          "delete": 2
+        },
+        "number": {
+          "n": 24,
+          "sub": 0,
+          "ins": 0,
+          "delete": 1
+        }
+      }
+    },
+    {
+      "page_id": "0135-0038",
+      "year": "1947",
+      "pdf_sha256": "ff3a9b8490d0570424c1141848ebd484b11d04afbcb4a510e4d185c97d6d06c8",
+      "kind": "body",
+      "reference_sha256": "71484cb7d0e7d0d3bcff60127f7774e7e294487c8a142b9643d05b5995afc3f4",
+      "method": "tesseract_text",
+      "output_sha256": "2af6d0980a741ce04a546aa6f5b185990ea0529fb3db0e093e0175ee1e74521d",
+      "counts": {
+        "char": {
+          "n": 1080,
+          "sub": 67,
+          "ins": 34,
+          "delete": 38
+        },
+        "word": {
+          "n": 220,
+          "sub": 61,
+          "ins": 27,
+          "delete": 10
+        },
+        "number": {
+          "n": 22,
+          "sub": 7,
+          "ins": 4,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0135-0038",
+      "year": "1947",
+      "pdf_sha256": "ff3a9b8490d0570424c1141848ebd484b11d04afbcb4a510e4d185c97d6d06c8",
+      "kind": "body",
+      "reference_sha256": "71484cb7d0e7d0d3bcff60127f7774e7e294487c8a142b9643d05b5995afc3f4",
+      "method": "pp_text",
+      "output_sha256": "b55db375c5f33a10e0ee269ad1b54d2d431a04ae0567dc61cea2357832e0a509",
+      "counts": {
+        "char": {
+          "n": 1080,
+          "sub": 91,
+          "ins": 5,
+          "delete": 16
+        },
+        "word": {
+          "n": 220,
+          "sub": 74,
+          "ins": 8,
+          "delete": 1
+        },
+        "number": {
+          "n": 22,
+          "sub": 2,
+          "ins": 1,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0135-0038",
+      "year": "1947",
+      "pdf_sha256": "ff3a9b8490d0570424c1141848ebd484b11d04afbcb4a510e4d185c97d6d06c8",
+      "kind": "body",
+      "reference_sha256": "71484cb7d0e7d0d3bcff60127f7774e7e294487c8a142b9643d05b5995afc3f4",
+      "method": "corpus_text",
+      "output_sha256": "7d2fff717d771bf63b25b853d7221ffbbd5f5aa00fe78726e7ef091d1368f1eb",
+      "counts": {
+        "char": {
+          "n": 1080,
+          "sub": 55,
+          "ins": 2,
+          "delete": 21
+        },
+        "word": {
+          "n": 220,
+          "sub": 52,
+          "ins": 8,
+          "delete": 2
+        },
+        "number": {
+          "n": 22,
+          "sub": 1,
+          "ins": 3,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0182-0096",
+      "year": "1948",
+      "pdf_sha256": "d11362c4709089e9bfcae296b36ef0e7e54293db05d11a4ed0bba63090341787",
+      "kind": "body",
+      "reference_sha256": "500cc75e04a1778670b34edb060ab2f47dbfa91e8af5b85de5c1e172a8065583",
+      "method": "tesseract_text",
+      "output_sha256": "5d329f8b434b9abec2b9fb0b17fe071f24faaeec17e70fe7690e724532ca07c8",
+      "counts": {
+        "char": {
+          "n": 959,
+          "sub": 21,
+          "ins": 6,
+          "delete": 16
+        },
+        "word": {
+          "n": 198,
+          "sub": 28,
+          "ins": 8,
+          "delete": 7
+        },
+        "number": {
+          "n": 36,
+          "sub": 4,
+          "ins": 0,
+          "delete": 10
+        }
+      }
+    },
+    {
+      "page_id": "0182-0096",
+      "year": "1948",
+      "pdf_sha256": "d11362c4709089e9bfcae296b36ef0e7e54293db05d11a4ed0bba63090341787",
+      "kind": "body",
+      "reference_sha256": "500cc75e04a1778670b34edb060ab2f47dbfa91e8af5b85de5c1e172a8065583",
+      "method": "pp_text",
+      "output_sha256": "9810adab9525f76e05754747cbbed27ff9b7bc39d5b97346c53e2e70912cd2f1",
+      "counts": {
+        "char": {
+          "n": 959,
+          "sub": 8,
+          "ins": 0,
+          "delete": 22
+        },
+        "word": {
+          "n": 198,
+          "sub": 15,
+          "ins": 0,
+          "delete": 10
+        },
+        "number": {
+          "n": 36,
+          "sub": 3,
+          "ins": 0,
+          "delete": 6
+        }
+      }
+    },
+    {
+      "page_id": "0182-0096",
+      "year": "1948",
+      "pdf_sha256": "d11362c4709089e9bfcae296b36ef0e7e54293db05d11a4ed0bba63090341787",
+      "kind": "body",
+      "reference_sha256": "500cc75e04a1778670b34edb060ab2f47dbfa91e8af5b85de5c1e172a8065583",
+      "method": "corpus_text",
+      "output_sha256": "6e1c88d50e48b902e5071fb4fc0df50a6a608e97f1dbf2d6f67f7ea18853b09f",
+      "counts": {
+        "char": {
+          "n": 959,
+          "sub": 5,
+          "ins": 0,
+          "delete": 19
+        },
+        "word": {
+          "n": 198,
+          "sub": 9,
+          "ins": 0,
+          "delete": 10
+        },
+        "number": {
+          "n": 36,
+          "sub": 1,
+          "ins": 0,
+          "delete": 6
+        }
+      }
+    },
+    {
+      "page_id": "0232-0127",
+      "year": "1948",
+      "pdf_sha256": "037b9915a9e0e1e861a4f4a56ef9209205bec94b9325b00d0ba87db1bbad9cfe",
+      "kind": "cover_form",
+      "reference_sha256": "e01de349281247fb290311b12c08e60f1ce6548b30a30ac40cefd6415c3bda62",
+      "method": "tesseract_text",
+      "output_sha256": "db1d009d289756cfccd0a34afc76d3731c833e2e29fc40c9ad61e3b263de2ead",
+      "counts": {
+        "char": {
+          "n": 609,
+          "sub": 48,
+          "ins": 67,
+          "delete": 121
+        },
+        "word": {
+          "n": 121,
+          "sub": 43,
+          "ins": 32,
+          "delete": 16
+        },
+        "number": {
+          "n": 20,
+          "sub": 5,
+          "ins": 4,
+          "delete": 3
+        }
+      }
+    },
+    {
+      "page_id": "0232-0127",
+      "year": "1948",
+      "pdf_sha256": "037b9915a9e0e1e861a4f4a56ef9209205bec94b9325b00d0ba87db1bbad9cfe",
+      "kind": "cover_form",
+      "reference_sha256": "e01de349281247fb290311b12c08e60f1ce6548b30a30ac40cefd6415c3bda62",
+      "method": "pp_text",
+      "output_sha256": "0b15bb45fe9db3bd08bc80edbd917665d7fecf7b4128f162d083f48dedf841ba",
+      "counts": {
+        "char": {
+          "n": 609,
+          "sub": 32,
+          "ins": 0,
+          "delete": 115
+        },
+        "word": {
+          "n": 121,
+          "sub": 27,
+          "ins": 2,
+          "delete": 20
+        },
+        "number": {
+          "n": 20,
+          "sub": 4,
+          "ins": 2,
+          "delete": 1
+        }
+      }
+    },
+    {
+      "page_id": "0232-0127",
+      "year": "1948",
+      "pdf_sha256": "037b9915a9e0e1e861a4f4a56ef9209205bec94b9325b00d0ba87db1bbad9cfe",
+      "kind": "cover_form",
+      "reference_sha256": "e01de349281247fb290311b12c08e60f1ce6548b30a30ac40cefd6415c3bda62",
+      "method": "corpus_text",
+      "output_sha256": "0b15bb45fe9db3bd08bc80edbd917665d7fecf7b4128f162d083f48dedf841ba",
+      "counts": {
+        "char": {
+          "n": 609,
+          "sub": 32,
+          "ins": 0,
+          "delete": 115
+        },
+        "word": {
+          "n": 121,
+          "sub": 27,
+          "ins": 2,
+          "delete": 20
+        },
+        "number": {
+          "n": 20,
+          "sub": 4,
+          "ins": 2,
+          "delete": 1
+        }
+      }
+    },
+    {
+      "page_id": "0317-0097",
+      "year": "1949",
+      "pdf_sha256": "0adf72254397164c93206b93e7f2d815c7c21beb1ac5f059d5e16462d2ea0abb",
+      "kind": "body",
+      "reference_sha256": "51d6282b6b11c62d4fc47ff10218c13201630e0b27c8603883ea490c39c78d63",
+      "method": "tesseract_text",
+      "output_sha256": "aac3bf7655a0495cf432c153daf9f77b6547e673a8ec0b940494fbf665727e1d",
+      "counts": {
+        "char": {
+          "n": 1261,
+          "sub": 99,
+          "ins": 48,
+          "delete": 17
+        },
+        "word": {
+          "n": 222,
+          "sub": 82,
+          "ins": 28,
+          "delete": 5
+        },
+        "number": {
+          "n": 15,
+          "sub": 2,
+          "ins": 1,
+          "delete": 3
+        }
+      }
+    },
+    {
+      "page_id": "0317-0097",
+      "year": "1949",
+      "pdf_sha256": "0adf72254397164c93206b93e7f2d815c7c21beb1ac5f059d5e16462d2ea0abb",
+      "kind": "body",
+      "reference_sha256": "51d6282b6b11c62d4fc47ff10218c13201630e0b27c8603883ea490c39c78d63",
+      "method": "pp_text",
+      "output_sha256": "e8ceb654e50596545a01d2d03e03f5a4c2851eb6728f056cb1ffdafb38e07852",
+      "counts": {
+        "char": {
+          "n": 1261,
+          "sub": 127,
+          "ins": 25,
+          "delete": 43
+        },
+        "word": {
+          "n": 222,
+          "sub": 101,
+          "ins": 14,
+          "delete": 4
+        },
+        "number": {
+          "n": 15,
+          "sub": 0,
+          "ins": 0,
+          "delete": 2
+        }
+      }
+    },
+    {
+      "page_id": "0317-0097",
+      "year": "1949",
+      "pdf_sha256": "0adf72254397164c93206b93e7f2d815c7c21beb1ac5f059d5e16462d2ea0abb",
+      "kind": "body",
+      "reference_sha256": "51d6282b6b11c62d4fc47ff10218c13201630e0b27c8603883ea490c39c78d63",
+      "method": "corpus_text",
+      "output_sha256": "9c1aa89f6363ae6402745cac7eca6b0d3b2a3dce9ca7ffa4bd9ececec27084c1",
+      "counts": {
+        "char": {
+          "n": 1261,
+          "sub": 111,
+          "ins": 15,
+          "delete": 18
+        },
+        "word": {
+          "n": 222,
+          "sub": 85,
+          "ins": 22,
+          "delete": 5
+        },
+        "number": {
+          "n": 15,
+          "sub": 0,
+          "ins": 0,
+          "delete": 7
+        }
+      }
+    },
+    {
+      "page_id": "0366-0080",
+      "year": "1949",
+      "pdf_sha256": "dbb90118c0a43b33509f18152c145ddf46c1d1d340e980823c32397ab96b2a83",
+      "kind": "cover_form",
+      "reference_sha256": "64bab62104a84648a238294b8e19b6a9cb6a9c47f9ec61872b2c98fbff9a46a4",
+      "method": "tesseract_text",
+      "output_sha256": "811e78096f8c64d92e7947460e49a8f1303f3b2a8f8d5bdc3fb1357cfd7af3d8",
+      "counts": {
+        "char": {
+          "n": 184,
+          "sub": 19,
+          "ins": 6,
+          "delete": 18
+        },
+        "word": {
+          "n": 33,
+          "sub": 11,
+          "ins": 2,
+          "delete": 4
+        },
+        "number": {
+          "n": 4,
+          "sub": 3,
+          "ins": 2,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0366-0080",
+      "year": "1949",
+      "pdf_sha256": "dbb90118c0a43b33509f18152c145ddf46c1d1d340e980823c32397ab96b2a83",
+      "kind": "cover_form",
+      "reference_sha256": "64bab62104a84648a238294b8e19b6a9cb6a9c47f9ec61872b2c98fbff9a46a4",
+      "method": "pp_text",
+      "output_sha256": "18e06c498f445880143495586126518364bf8980624f8b94d6c815859b2e6bb0",
+      "counts": {
+        "char": {
+          "n": 184,
+          "sub": 35,
+          "ins": 3,
+          "delete": 1
+        },
+        "word": {
+          "n": 33,
+          "sub": 8,
+          "ins": 1,
+          "delete": 1
+        },
+        "number": {
+          "n": 4,
+          "sub": 1,
+          "ins": 0,
+          "delete": 0
+        }
+      }
+    },
+    {
+      "page_id": "0366-0080",
+      "year": "1949",
+      "pdf_sha256": "dbb90118c0a43b33509f18152c145ddf46c1d1d340e980823c32397ab96b2a83",
+      "kind": "cover_form",
+      "reference_sha256": "64bab62104a84648a238294b8e19b6a9cb6a9c47f9ec61872b2c98fbff9a46a4",
+      "method": "corpus_text",
+      "output_sha256": "0b79457bce8209099c425ea6167e0b61bfcba27851dd7986d89a45a16f65dbc7",
+      "counts": {
+        "char": {
+          "n": 184,
+          "sub": 15,
+          "ins": 0,
+          "delete": 33
+        },
+        "word": {
+          "n": 33,
+          "sub": 8,
+          "ins": 0,
+          "delete": 4
+        },
+        "number": {
+          "n": 4,
+          "sub": 1,
+          "ins": 0,
+          "delete": 0
+        }
+      }
+    }
+  ],
+  "pilot": [
+    [
+      "0014-0012",
+      "Изображение",
+      null
+    ],
+    [
+      "0030-0002",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0033-0042",
+      "Изображение",
+      null
+    ],
+    [
+      "0046-0036",
+      "Текст",
+      "Изображение"
+    ],
+    [
+      "0052-0008",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0054-0042",
+      "Изображение",
+      null
+    ],
+    [
+      "0061-0003",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0073-0013",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0077-0020",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0092-0071",
+      "Таблица",
+      "Таблица"
+    ],
+    [
+      "0093-0022",
+      "Изображение",
+      null
+    ],
+    [
+      "0114-0013",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0120-0003",
+      "Текст",
+      null
+    ],
+    [
+      "0124-0001",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0135-0069",
+      "Таблица",
+      "Таблица"
+    ],
+    [
+      "0137-0067",
+      "Текст",
+      null
+    ],
+    [
+      "0138-0032",
+      "Изображение",
+      null
+    ],
+    [
+      "0146-0013",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0159-0002",
+      "Текст",
+      null
+    ],
+    [
+      "0176-0035",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0179-0014",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0191-0038",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0192-0012",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0194-0052",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0196-0010",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0201-0012",
+      "Изображение",
+      "Текст"
+    ],
+    [
+      "0241-0003",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0257-0044",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0270-0005",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0273-0026",
+      "Таблица",
+      "Текст"
+    ],
+    [
+      "0281-0003",
+      "Изображение",
+      "Текст"
+    ],
+    [
+      "0292-0029",
+      "Изображение",
+      "Изображение"
+    ],
+    [
+      "0302-0002",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0304-0050",
+      "Изображение",
+      null
+    ],
+    [
+      "0313-0007",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0318-0038",
+      "Изображение",
+      null
+    ],
+    [
+      "0331-0001",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0362-0014",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0365-0015",
+      "Текст",
+      "Текст"
+    ],
+    [
+      "0369-0060",
+      "Текст",
+      "Текст"
+    ]
+  ]
+}
