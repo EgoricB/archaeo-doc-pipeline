@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Связи · DAR</title>
+    <link rel="stylesheet" href="../explore/directory.css" />
+    <link rel="stylesheet" href="../explore/header.css" />
+  </head>
+  <body data-view="relations">
+    <header class="darhead">
+      <div class="wrap mast">
+        <a href="../#catalog" class="brand" aria-label="DAR, каталог">
+          <svg
+            width="37"
+            height="37"
+            viewBox="0 0 42 42"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+          >
+            <path
+              d="M2 14 21 4l19 10-19 10zM2 21l19 10 19-10M2 28l19 10 19-10M12 14l9-5 9 5-9 5z"
+            /></svg
+          >DAR</a
+        >
+        <nav aria-label="Разделы">
+          <a href="../#catalog">Каталог</a
+          ><a href="../bibliography/index.html">Библиография</a
+          ><a href="../#pages">Страницы</a><a href="../map/">Карта</a
+          ><a href="../people/">Персоналии</a
+          ><a aria-current="page" href="../relations/">Связи</a
+          ><a href="../#analytics">Аналитика</a><a href="../ocr/">OCR</a
+          ><a href="../#about">О проекте</a>
+        </nav>
+        <a
+          class="external"
+          href="https://github.com/EgoricB/archaeo-doc-pipeline"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="kicker">Полевые отчёты · 1944–1949</p>
+          <h1>Связи</h1>
+        </div>
+        <div id="totals"></div>
+      </div>
+      <p id="introText"></p>
+      <div id="scope" hidden></div>
+      <section id="filters" aria-label="Фильтры" hidden></section>
+      <p id="status" role="status">Загружаем указатель…</p>
+      <div id="split" hidden>
+        <section aria-label="Результаты">
+          <div id="list"></div>
+          <div id="pager"></div>
+        </section>
+        <article id="card" tabindex="-1" aria-label="Подробности"></article>
+      </div>
+      <details id="method">
+        <summary>Как читать эти данные</summary>
+        <div id="guide"></div>
+      </details>
+    </main>
+    <script src="../explore/directory.js"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+.darhead {
+  background: #f8f6ef;
+  color: #153e39;
+  border-bottom: 1px solid #d6d7cd;
+}
+.darhead .mast {
+  display: flex;
+  align-items: center;
+  width: min(1150px, 91%);
+  margin: auto;
+  min-height: 77px;
+  gap: 14px;
+  flex-wrap: wrap;
+  font:
+    600 15px/1.5 Arial,
+    sans-serif;
+}
+.darhead a {
+  color: inherit;
+  text-decoration: none;
+}
+.darhead nav {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0 auto 0 0;
+}
+.darhead nav a {
+  padding: 10px 0;
+  font: inherit;
+}
+.darhead .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 29px Georgia;
+  letter-spacing: 1px;
+}
+.darhead .brand svg,
+.darhead a:hover,
+.darhead a[aria-current] {
+  color: #994528;
+}
+.darhead a[aria-current] {
+  box-shadow: inset 0 -2px #994528;
+}
+@media (max-width: 1110px) {
+  .darhead .mast {
+    padding: 12px 0;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .darhead nav {
+    width: 100%;
+    order: 3;
+    gap: 4px 16px;
+  }
+  .darhead nav a {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 600px) {
+  .darhead nav {
+    gap: 4px 13px;
+    font-size: 13px;
+  }
+  .darhead .brand {
+    font-size: 25px;
+  }
+}

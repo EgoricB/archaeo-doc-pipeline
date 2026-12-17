@@ -249,5 +249,5 @@ const pageReader = (() => {
     $("exportPages").onclick = exportRows;
     refresh();
   }
-  return {init,card,show};
+  return {init,card,show,duplicateOf: serial => index?.docs[serial]?.duplicate};
 })();
