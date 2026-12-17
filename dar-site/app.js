@@ -118,6 +118,13 @@ function details(r) {
   if (r.pilot_pdf_pages) values.push(["Страниц PDF в пилоте", r.pilot_pdf_pages]);
   pageReader.card(r, values);
   for (const [key, value] of values) list.append(el("dt", key), el("dd", value || "Нет сведений"));
+  const source = rows.find(row => row.serial === pageReader.duplicateOf?.(r.serial)) || r;
+  for (const link of document.querySelectorAll("#exploreReport [data-index]")) {
+    const target = new URL(link.href);
+    target.searchParams.set("report", source.serial);
+    link.href = target;
+    link.title = source === r ? r.code : "По доступному PDF " + source.code;
+  }
   $("pdf").href = r.pdf_url;
   $("biblioFile").href = "bibliography/index.html#reports/dar/" + r.serial;
   $("detail").showModal();
