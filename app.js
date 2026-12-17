@@ -245,6 +245,7 @@ function showPdfStats({sizes, kinds, median, total, withText}) {
     " от " + date + ". Для проверки в CSV суммируйте столбец pdf_pages_counted.";
 }
 function analytics() {
+  entityAnalytics.show([...new Set(matches.map(pdfId))]);
   const pdf = pdfSummary(matches);
   $("pdfAnalysis").hidden = !pdf;
   $("indexWarning").hidden = Boolean(pdf);

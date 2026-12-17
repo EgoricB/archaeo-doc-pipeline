@@ -403,6 +403,60 @@ article p,
 #pageKinds tbody tr:last-child > * { font-weight: bold; border: 0; }
 #reconcile { max-width: 80ch; font-size: 15px; line-height: 1.55; }
 #reconcile summary { cursor: pointer; color: var(--rust); }
+#entitySection > p, #entityContent > p, .entityDetails p {
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 90ch;
+}
+#entitySection h4 {
+  font: normal 24px/1.2 Georgia, serif;
+  margin: 0 0 18px;
+}
+#entitySection h4 a { text-decoration-color: var(--line); }
+#entitySection h4 a:hover { color: var(--rust); }
+.entityNumbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.entityNumbers strong { display: block; font: 28px Georgia, serif; }
+.entityNumbers span { font-size: 14px; color: var(--sub); }
+.shareTrack { background: #e4e6df; height: 10px; border-radius: 2px; }
+.shareTrack i { display: block; height: 100%; background: #287464; }
+#entitySection .bar { grid-template-columns: minmax(0, 47%) 1fr 54px; }
+#sitePositions, #frequentKinds, #auditBars { margin-top: 12px; }
+#sitePositions i, #auditBars i { background: #b6603d; }
+.entityTable {
+  width: 100%;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.entityTable th, .entityTable td {
+  text-align: right;
+  padding: 9px 0 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.entityTable th:first-child { text-align: left; padding-left: 0; }
+.entityTable thead { color: var(--sub); }
+.entityTable tbody th { font-weight: normal; }
+.entityTable td { white-space: nowrap; }
+.entityDetails { background: #fffdf8; padding: 16px 24px; border: 1px solid var(--line); border-radius: 6px; }
+.entityDetails summary { color: var(--rust); cursor: pointer; }
+.entityDetails > div { overflow-x: auto; }
+.entityDetails table { min-width: 560px; }
+@media (max-width: 560px) {
+  #entitySection article, .entityDetails { padding: 14px; }
+  .entityNumbers { gap: 5px; }
+  .entityNumbers strong { font-size: clamp(18px, 5vw, 25px); }
+  .entityNumbers span { font-size: 12px; overflow-wrap: anywhere; }
+  .entityTable { font-size: 12px; }
+  .entityTable th, .entityTable td { padding-left: 4px; }
+  #entitySection .bar { font-size: 12px; gap: 6px; }
+}
 @media (max-width: 500px) {
   #pageKinds { font-size: 12px; }
   #pageKinds th, #pageKinds td { padding-left: 4px; }
