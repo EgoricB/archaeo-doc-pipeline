@@ -250,7 +250,7 @@ def build(offline=None):
         html = html.replace(
             '"bibliography/index.html', '"https://egoricb.github.io/archaeo-doc-pipeline/bibliography/index.html'
         )
-        for section in ("map", "people", "relations"):
+        for section in ("map", "people", "relations", "case-135"):
             html = html.replace(
                 f'href="{section}/"', f'href="https://egoricb.github.io/archaeo-doc-pipeline/{section}/"'
             )

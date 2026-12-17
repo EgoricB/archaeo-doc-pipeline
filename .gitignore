@@ -34,6 +34,7 @@ ocr_reports/
 !data/reports_catalog.csv
 !data/pilot_pages.csv
 !dar-site/data/*.csv
+!dar-site/case-135/*.csv
 !experiments/*/*.csv
 !ground_truth/*.csv
 
