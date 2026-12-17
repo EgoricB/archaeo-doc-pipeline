@@ -6,12 +6,14 @@ const pageReader = (() => {
   const number = r => "№ " + r.code.split("№").pop().trim();
   const url = (r, n) => r.pdf_url + "#page=" + n;
   const all = r => index.docs[r.serial].pages;
-  const status = ([, len, mask]) => mask & 1 ? "Сверено ИИ" : len === -2 ? "Ошибка OCR" :
-    len === -1 ? "Ожидает OCR" : len === 0 ? "Без текста OCR" : "Черновик Tesseract";
+  const status = ([, len, mask]) => {
+    const label = len === 0 ? "Без текста" : "Есть текст";
+    return mask & 1 ? label + " · Есть дополнительное чтение" : label;
+  };
   const stages = {
     checked: p => p[2] & 1, draft: p => p[1] > 0, empty: p => p[1] === 0,
     miss: p => p[1] === 0 && [1,2].includes(p[0]), noise: p => p[2] & 2,
-    conflict: p => p[2] & 4, wait: p => p[1] === -1, error: p => p[1] === -2
+    conflict: p => p[2] & 4
   };
   function card(r, values) {
     const link = $("toPages"), doc = index?.docs[r.serial];
@@ -113,18 +115,18 @@ const pageReader = (() => {
     }));
     select(Math.max(0,hits.indexOf(n)));
   }
-  function select(i, checked) {
+  function select(i, version = "final") {
     const {r,hits} = current, j = hits[i], p = all(r)[j-1];
     selected = i;
     $("pdfPage").selectedIndex = i;
     $("backPage").disabled = !i;
     $("forwardPage").disabled = i === hits.length - 1;
     $("biblioPage").href = "bibliography/index.html#reports/dar/" + r.serial;
-      $("scan").href = url(r,j);
+    $("scan").href = url(r,j);
     $("sheetLink").href = "#pages/" + r.serial + "/" + j;
     text("sheetType", "Страница " + j + " · " + types[p[0]]);
     text("sheetStatus", [status(p),p[1] >= 0 && fmt(p[1]) + " знаков OCR",
-      (p[2]&2) && "Возможный шум",(p[2]&4) && "Расхождение типов"].filter(Boolean).join(" · "));
+      (p[2]&2) && "Возможный шум в черновике",(p[2]&4) && "Расхождение типов"].filter(Boolean).join(" · "));
     const grid = $("pageGrid"), active = grid.children[i];
     grid.querySelector("[aria-current]")?.removeAttribute("aria-current");
     active.setAttribute("aria-current","page");
@@ -132,12 +134,15 @@ const pageReader = (() => {
       grid.scrollTop = active.offsetTop;
     $("transcript").hidden = !local;
     if (local) {
-      const {draft,ai,note} = local[r.serial][j-1];
-      const useAI = checked ?? (ai !== null);
-      $("asChecked").disabled = ai === null;
-      $("asChecked").classList.toggle("ink",useAI);
-      $("asDraft").classList.toggle("ink",!useAI);
-      text("bodyText", (useAI ? ai : draft) || status(p));
+      const entry = local[r.serial][j-1];
+      const {ai,final,note} = entry;
+      $("asChecked").disabled = ai == null;
+      $("asFinal").disabled = final == null;
+      if (version === "final" && final == null) version = ai != null ? "ai" : "draft";
+      $("asFinal").classList.toggle("ink",version === "final");
+      $("asChecked").classList.toggle("ink",version === "ai");
+      $("asDraft").classList.toggle("ink",version === "draft");
+      text("bodyText", entry[version] || "В этом чтении текста нет. Проверьте скан.");
       $("bodyText").scrollTop = 0;
       text("sheetNote",note);
     }
@@ -145,7 +150,7 @@ const pageReader = (() => {
   function refresh() {
     const count = Object.values(index.docs).reduce((s,d) => s+d.count,0);
     const stamp = new Date(index.snapshot).toLocaleString("ru-RU",{dateStyle:"long",timeStyle:"short",timeZone:"Europe/Moscow"});
-    text("pageStamp",(local ? "Локальная база" : "Снимок базы") + " · " + stamp + " МСК · " + fmt(count) + " страниц PDF");
+    text("pageStamp",(local ? "Локальная опись" : "Снимок текста") + " · " + stamp + " МСК · " + fmt(count) + " страниц PDF");
     text("searchLabel",local ? "Поиск по описанию и тексту" : "Поиск по описанию");
     $("disconnect").hidden = !local;
   }
@@ -164,22 +169,33 @@ const pageReader = (() => {
         docs[r.serial] = {...d, pages:[]};
         store[r.serial] = [];
       }
-      for (const [id,j,kind,,note,,flags,chars,draft,ai,key] of pp) {
+      // DAR v3 stores final text inline or as a reference to an earlier reading.
+      const hasFinal = pp.every(page => page.length > 25);
+      if (!hasFinal && pp.some(page => page.length > 25)) throw Error();
+      for (const page of pp) {
+        const [id,j,kind,,note,,flags,,draft,ai,key] = page;
         const d = docs[id];
         if (!d || j !== d.pages.length+1 || j > d.count || (types.indexOf(kind) < 0 && kind != null)) throw Error();
-        d.pages.push([kind ? types.indexOf(kind) : 0,chars ?? (flags.includes("Tesseract") ? -2 : -1),
-          Number(ai !== null) + 2*flags.includes("шум") + 4*flags.includes("расхождение типов")]);
-        store[id].push({draft,ai,note,search:norm([draft,ai,key,note].join(" "))});
+        const ref = page[25];
+        const final = [8,9].includes(ref) ? page[ref] : ref;
+        if (hasFinal && typeof final !== "string") throw Error();
+        const body = hasFinal ? final : (ai ?? draft ?? "");
+        const length = Array.from(body).length;
+        d.pages.push([kind ? types.indexOf(kind) : 0,length,
+          Number(ai != null) + 2*flags.includes("шум") + 4*flags.includes("расхождение типов")]);
+        store[id].push({draft,ai,final,note,search:norm([final,draft,ai,key,note].join(" "))});
       }
       if (rows.some(r => docs[r.serial]?.pages.length !== published.docs[r.serial].count) ||
           !Number.isFinite(Date.parse(snapshot))) throw Error();
       local = store;
       index = {snapshot,docs};
-      text("localStatus","Тексты подключены. Используйте поиск по описанию и тексту.");
+      text("localStatus",hasFinal
+        ? "Открыт итоговый текст. Поиск учитывает и ранние чтения."
+        : "В этом выпуске нет итоговой версии. Показаны доступные ранние чтения.");
       refresh();
       draw(current?.r.serial,current?.hits[selected]);
     } catch {
-      text("localStatus","Не удалось прочитать данные. Выберите совместимый файл data.js из папки page-map.");
+      text("localStatus","Не удалось прочитать данные. Выберите совместимый файл data.js из локального выпуска DAR.");
     }
     $("localFile").value = "";
   }
@@ -221,8 +237,9 @@ const pageReader = (() => {
     $("pdfPage").onchange = () => select($("pdfPage").selectedIndex);
     $("backPage").onclick = () => select(selected-1);
     $("forwardPage").onclick = () => select(selected+1);
-    $("asDraft").onclick = () => select(selected,false);
-    $("asChecked").onclick = () => select(selected,true);
+    $("asFinal").onclick = () => select(selected);
+    $("asDraft").onclick = () => select(selected,"draft");
+    $("asChecked").onclick = () => select(selected,"ai");
     $("localFile").onchange = connect;
     $("disconnect").onclick = () => {
       index = published; local = null;
