@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DAR · География и достоверность координат</title>
+    <link rel="stylesheet" href="map.css" />
+    <link rel="stylesheet" href="../explore/header.css" />
+  </head>
+  <body>
+    <header class="darhead">
+      <div class="wrap mast">
+        <a href="../#catalog" class="brand" aria-label="DAR, каталог">
+          <svg
+            width="37"
+            height="37"
+            viewBox="0 0 42 42"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+          >
+            <path
+              d="M2 14 21 4l19 10-19 10zM2 21l19 10 19-10M2 28l19 10 19-10M12 14l9-5 9 5-9 5z"
+            /></svg
+          >DAR</a
+        >
+        <nav aria-label="Разделы">
+          <a href="../#catalog">Каталог</a
+          ><a href="../bibliography/index.html">Библиография</a
+          ><a href="../#pages">Страницы</a
+          ><a aria-current="page" href="../map/">Карта</a
+          ><a href="../people/">Персоналии</a><a href="../relations/">Связи</a
+          ><a href="../#analytics">Аналитика</a><a href="../ocr/">OCR</a
+          ><a href="../#about">О проекте</a>
+        </nav>
+        <a
+          class="external"
+          href="https://github.com/EgoricB/archaeo-doc-pipeline"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>География отчётов</h1>
+        <div class="counts" id="counts"></div>
+      </div>
+      <div id="scopeNote" hidden></div>
+      <div class="toolbar">
+        <button id="only" aria-pressed="false">Только памятники</button>
+        <select id="scope" aria-label="Состав указателя">
+          <option>Указатель дел</option>
+          <option value="Упоминания">Дополнительно из OCR</option>
+        </select>
+        <input
+          type="search"
+          id="q"
+          placeholder="Название или № дела…"
+          aria-label="Поиск"
+        />
+        <select id="cat" aria-label="Объекты">
+          <option value="">Все категории</option>
+        </select>
+        <select id="kind" aria-label="Тип памятника">
+          <option value="">Все памятники</option>
+        </select>
+        <select id="level" aria-label="Достоверность точки">
+          <option value="">Все оценки</option>
+          <option>Высокая</option>
+          <option>Средняя</option>
+          <option>Низкая</option>
+          <option>Не установлена</option>
+        </select>
+        <select id="mode" aria-label="Вид привязки">
+          <option value="">Все привязки</option>
+          <option value="1">Точка объекта</option>
+          <option value="2">Только ориентир</option>
+          <option value="3">Без точки</option>
+          <option value="4">С контуром</option>
+          <option value="5">Расчётная точка</option>
+        </select>
+        <button id="clear">Сбросить</button>
+      </div>
+      <p class="muted" id="notice" role="status">Загружаем карту…</p>
+      <div class="cols">
+        <div>
+          <div class="map">
+            <div class="frame">
+              <canvas
+                id="map"
+                tabindex="0"
+                aria-label="Вращаемый глобус. Стрелки вращают, плюс и минус меняют масштаб. Все объекты доступны в списке."
+              ></canvas>
+              <div class="tools">
+                <button id="plus" aria-label="Приблизить">＋</button
+                ><button id="minus" aria-label="Отдалить">−</button
+                ><button
+                  id="fit"
+                  title="Вернуть общий вид карты со всеми слоями в пределах рамки"
+                >
+                  Обзор</button
+                ><button
+                  id="full"
+                  aria-pressed="false"
+                  title="Показать всю полусферу или вернуться к общему виду"
+                >
+                  Земля
+                </button>
+              </div>
+              <div id="ll">WGS 84</div>
+              <div hidden id="tip"></div>
+            </div>
+            <div class="keys">
+              <label
+                ><input id="estimate" type="checkbox" checked /> Расчётные
+                точки</label
+              >
+              <label
+                ><input id="anchors" type="checkbox" /> Внешние ориентиры</label
+              >
+              <label id="areaControl"
+                ><input id="areas" type="checkbox" checked /> Площади и
+                реки</label
+              ><span id="visible"></span>
+            </div>
+            <div id="frameInfo"></div>
+            <div class="legend" id="legend"></div>
+            <p class="muted" id="help">
+              Знаки фильтруют памятники.
+              <a href="#sources">Пояснения к обозначениям</a>. Поверните глобус
+              мышью или пальцем. Колесо и кнопки меняют масштаб. Повторный
+              щелчок перебирает соседние объекты.
+            </p>
+          </div>
+        </div>
+        <aside>
+          <section id="detail" aria-live="polite"></section>
+          <div class="bar">
+            <strong id="total"></strong><small>По алфавиту</small>
+          </div>
+          <div id="results"></div>
+        </aside>
+      </div>
+      <footer id="sources">
+        <b>Источники карты</b
+        ><a href="../explore/boundaries.geojson" download
+          >Контуры и реки · GeoJSON</a
+        ><a href="../explore/places.json" download>Указатель · JSON</a
+        ><a href="d3.LICENSE">D3 · лицензия</a>
+      </footer>
+
+      <p class="muted">
+        Ортографическая проекция · WGS 84. Границы
+        <a href="https://www.geoboundaries.org/">geoBoundaries</a>, ©
+        <a href="https://www.openstreetmap.org/copyright"
+          >участники OpenStreetMap</a
+        >, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.
+        Природные контуры
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Точки и
+        ориентиры по отчётам ИА РАН,
+        <a href="https://www.geonames.org/export/">GeoNames</a>,
+        <a href="https://ru.wikivoyage.org/wiki/Культурное_наследие_России"
+          >Викигиду</a
+        >
+        и источникам в карточках. Названия и координаты GeoNames адаптированы
+        для каталога по
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Знаки памятников адаптированы по
+        <a
+          href="https://orioncentr.ru/wp-content/uploads/documents/met/krai%60%20rodnoi%60.pdf#page=47"
+          >археологической легенде Д. А. Авдусина</a
+        >. Справочные границы относятся к разным годам. По ним нельзя
+        восстанавливать границы времени экспедиций.
+      </p>
+    </main>
+    <script src="d3.js"></script>
+    <script src="map.js"></script>
+  </body>
+</html>
