@@ -194,7 +194,7 @@ def build(src, db, parsed, private, public):
         shutil.copyfile(public / name, private / name)
     for name in ("style.css", "case.js"):
         shutil.copyfile(SITE / name, private / name)
-    page = (SITE / "index.html").read_text(encoding="utf-8")
+    page = (SITE / "technical.html").read_text(encoding="utf-8")
     page = page.replace('href="../#pages/135/', 'href="LOCAL#p=')
     page = page.replace('href="../#pages/135"', 'href="LOCAL"')
     page = page.replace('href="../ocr/#case-135"', 'href="QUALITY"')
@@ -203,7 +203,9 @@ def build(src, db, parsed, private, public):
     page = page.replace('<div class="links">', '<div class="links"><a href="experiment.sqlite" download>База опыта</a>'
                         '<a href="person-review.csv" download>Проверка имён CSV</a>'
                         '<a href="evidence.csv" download>Фрагменты CSV</a>')
-    (private / "index.html").write_text(page, encoding="utf-8")
+    (private / "technical.html").write_text(page, encoding="utf-8")
+    import research
+    research.render(db, public, private)
 
 
 if __name__ == "__main__":

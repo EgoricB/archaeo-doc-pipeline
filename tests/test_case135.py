@@ -8,6 +8,29 @@ SITE = Path(__file__).resolve().parents[1] / "dar-site" / "case-135"
 
 
 class Case135Test(unittest.TestCase):
+    def test_scientific_edition(self):
+        js = (SITE / "atlas.js").read_text(encoding="utf-8")
+        atlas = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))
+        with (SITE / "sources.csv").open(encoding="utf-8-sig", newline="") as src:
+            sources = list(csv.DictReader(src, delimiter=";"))
+        ids = {str(n) for n in range(72, 106)} | {"77-а"}
+        self.assertEqual(len(atlas["rows"]), len(ids))
+        self.assertEqual({r["id"] for r in atlas["rows"]}, ids)
+        self.assertEqual({r["ref"] for r in sources if r["role"] == "описание"}, ids)
+        self.assertEqual(len({r[0] for r in atlas["items"]}), 654)
+        for ref in sources:
+            self.assertIn(int(ref["page"]), range(1, 84))
+            self.assertEqual(ref["url"], atlas["pdf"] + "#page=" + ref["page"])
+        for row in atlas["rows"]:
+            self.assertTrue(row["finds"] and row["reading"] and row["limit"])
+        self.assertEqual([r["id"] for r in atlas["rows"] if r["coin"]],
+                         ["72", "78", "80", "84", "86", "93", "100"])
+        places = {item[0]: item[2:4] for item in atlas["items"]}
+        self.assertEqual(places["92"], ["77", "номер"])
+        self.assertEqual(places["519"], ["94", "над ямой"])
+        self.assertEqual(places["72"], ["", "без привязки"])
+        self.assertEqual(places["632"], ["98", "номер"])
+
     @classmethod
     def setUpClass(cls):
         js = (SITE / "register.js").read_text(encoding="utf-8")
