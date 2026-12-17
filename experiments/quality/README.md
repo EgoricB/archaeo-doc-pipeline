@@ -63,6 +63,8 @@ python -m experiments.quality.evaluate
 python -m unittest tests.test_quality
 ```
 
+Команда `python -m experiments.quality.render_chart` обновляет [диаграмму на сайте DAR](https://egoricb.github.io/archaeo-doc-pipeline/ocr/#quality) в файле `dar-site/ocr/index.html` по локальному `summary.json`. Она меняет только блок диаграммы. При смене выборки проверьте дату и выводы в тексте страницы.
+
 Повторное выравнивание требует локальных файлов DAR. Для него использовались Python 3.12 и RapidFuzz 3.14.7. Следующая команда записывает результаты в отдельный каталог. Сравните с опубликованными JSON. Тексты и сканы в публичных файлах отсутствуют.
 
 ```sh

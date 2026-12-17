@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DAR · Распознавание полевых отчётов</title>
+    <title>Качество распознавания полевых отчётов · DAR</title>
     <meta
       name="description"
-      content="Сравнение OCR, визуального ИИ и делегирования на 100 полосах и 9 полных страницах из архива ИА РАН."
+      content="Сверка Tesseract, PP-OCR и итогового текста с контрольным чтением 12 страниц. Расхождения по знакам, токенам и числам, ограничения проверки и первый эксперимент DAR."
     />
+    <link rel="stylesheet" href="../explore/header.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -28,25 +29,16 @@
           sans-serif;
       }
       main,
-      nav,
       footer {
         max-width: 1120px;
         padding-inline: 24px;
         margin: auto;
       }
-      nav,
-      nav div,
       .links {
         display: flex;
         align-items: center;
         gap: 24px;
         flex-wrap: wrap;
-      }
-      nav {
-        justify-content: space-between;
-        padding-block: 19px;
-        border-bottom: 1px solid var(--line);
-        font-size: 15px;
       }
       a {
         color: inherit;
@@ -54,14 +46,6 @@
       }
       a:hover {
         color: var(--rust);
-      }
-      nav a {
-        text-decoration: none;
-        font-weight: bold;
-      }
-      .brand {
-        font: bold 30px Georgia;
-        letter-spacing: 1px;
       }
       h1,
       h2,
@@ -242,18 +226,206 @@
       code {
         overflow-wrap: anywhere;
       }
+      .quality {
+        margin: 34px 0 0;
+      }
+      .quality .lead {
+        max-width: 880px;
+      }
+      .byline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px 20px;
+        font-size: 15px;
+      }
+      .comparison {
+        margin: 28px 0 20px;
+        padding: 22px 26px 18px;
+        min-inline-size: 0;
+        background: #fffefa;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--ink);
+        border-radius: 6px;
+      }
+      .comparison legend,
+      .comparison input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      .comparison label {
+        display: inline-block;
+        border: 1px solid var(--line);
+        padding: 7px 14px;
+        margin: 0 4px 6px 0;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .comparison label:hover {
+        border-color: var(--ink);
+      }
+      .comparison input:focus-visible + label {
+        outline: 2px solid var(--rust);
+        outline-offset: 3px;
+      }
+      .comparison input:checked + label {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      .plot {
+        display: none;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 44px;
+        margin: 18px 0 22px;
+      }
+      #sample-all:checked ~ #plot-all,
+      #sample-body:checked ~ #plot-body,
+      #sample-cover_form:checked ~ #plot-cover_form {
+        display: grid;
+      }
+      .plot article + article {
+        position: relative;
+      }
+      .plot article + article::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 -22px;
+        border-left: 1px solid var(--line);
+      }
+      .plot h3 {
+        margin: 0 0 3px;
+      }
+      .plot small {
+        font: bold 13px Arial, sans-serif;
+        color: var(--sub);
+        letter-spacing: 0.06em;
+      }
+      .plot dl,
+      .plot dd {
+        margin: 0;
+      }
+      .plot dl > div {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 5px;
+        margin-top: 14px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .plot dd {
+        text-align: right;
+        font-weight: bold;
+        font-size: 17px;
+      }
+      .plot dd span {
+        color: var(--sub);
+        margin-right: 8px;
+        font-size: 13px;
+        font-weight: normal;
+      }
+      .plot dl > div::after {
+        content: "";
+        grid-column: 1 / -1;
+        height: 9px;
+        border-radius: 2px;
+        background: linear-gradient(to right, var(--bar) var(--rate), #eeeee7 var(--rate));
+      }
+      .tesseract_text { --bar: #788985; }
+      .pp_text { --bar: #347d74; }
+      .corpus_text {
+        --bar: #b05330;
+        font-weight: bold;
+        color: var(--rust);
+      }
+      .comparison > .hint {
+        border-top: 1px solid var(--line);
+        max-width: none;
+        margin: 0;
+        padding-top: 12px;
+      }
+      .notes {
+        margin: 28px 0;
+        gap: 16px 48px;
+      }
+      .notes h2 {
+        font-size: 29px;
+        margin-bottom: 14px;
+      }
+      .notes a {
+        font-size: 15px;
+      }
+      #pilot {
+        scroll-margin-top: 15px;
+        border-top: 2px solid var(--ink);
+        padding-top: 32px;
+        margin-top: 44px;
+      }
+      #pilot h2 {
+        font-size: clamp(32px, 4.3vw, 52px);
+      }
+      @media (max-width: 1050px) {
+        .plot dl > div {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .plot dd {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+        }
+      }
+      @media (max-width: 760px) {
+        .comparison {
+          padding: 16px;
+        }
+        .comparison label {
+          font-size: 13px;
+          padding: 7px 9px;
+          margin-right: 0;
+        }
+        .plot,
+        .notes {
+          grid-template-columns: 1fr;
+        }
+        .plot article + article::before {
+          display: none;
+        }
+        .plot article + article {
+          border-top: 1px solid var(--line);
+          margin: 20px 0 0;
+          padding: 20px 0 0;
+        }
+        .plot dl > div {
+          grid-template-columns: auto 1fr;
+          margin-top: 10px;
+        }
+        .plot dd {
+          display: block;
+        }
+      }
+      @media (max-width: 360px) {
+        .plot dl > div {
+          font-size: 13px;
+        }
+        .plot dd {
+          font-size: 15px;
+        }
+        .plot dd span {
+          font-size: 12px;
+          margin-right: 3px;
+        }
+      }
       @media (max-width: 670px) {
-        nav,
         main,
         footer {
           padding-inline: 15px;
-        }
-        nav,
-        nav div {
-          gap: 12px;
-        }
-        nav {
-          font-size: 14px;
         }
         .kpis,
         .cols {
@@ -301,17 +473,294 @@
     </style>
   </head>
   <body>
-    <nav aria-label="Разделы">
-      <a class="brand" href="../">DAR</a>
-      <div>
-        <a href="../#catalog">Каталог</a><a href="../bibliography/index.html">Библиография</a><a href="../#pages">Страницы</a><a href="../map/">Карта</a><a href="../people/">Персоналии</a><a href="../relations/">Связи</a><a href="../#analytics">Аналитика</a
-        ><a href="#data">Данные</a>
+    <header class="darhead">
+      <div class="mast">
+        <a class="brand" href="../#catalog" aria-label="DAR, каталог">
+          <svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"
+            fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M2 14 21 4l19 10-19 10zM2 21l19 10 19-10M2 28l19 10 19-10M12 14l9-5 9 5-9 5z"/>
+          </svg>DAR
+        </a>
+        <nav aria-label="Разделы">
+          <a href="../#catalog">Каталог</a>
+          <a href="../bibliography/index.html">Библиография</a>
+          <a href="../#pages">Страницы</a>
+          <a href="../map/">Карта</a>
+          <a href="../people/">Персоналии</a>
+          <a href="../relations/">Связи</a>
+          <a href="../#analytics">Аналитика</a>
+          <a href="#quality" aria-current="page">OCR</a>
+          <a href="../#about">О проекте</a>
+        </nav>
+        <a href="https://github.com/EgoricB/archaeo-doc-pipeline">GitHub ↗</a>
       </div>
-    </nav>
+    </header>
     <main>
-      <section>
-        <div class="label">Эксперимент 01 · 15 декабря 2026</div>
-        <h1>Как читать полевые отчёты со сканов</h1>
+      <section id="quality" class="quality" aria-labelledby="quality-title">
+        <div class="byline">
+          <span class="label">Проверка OCR · <time datetime="2026-12-16">16 декабря 2026</time></span>
+          <a href="#pilot">Первый эксперимент ↓</a>
+        </div>
+        <h1 id="quality-title">Качество распознавания</h1>
+        <p class="lead">
+          На <strong>12 страницах из 12 дел</strong> итоговый текст после вычитки
+          ближе всего к контрольному чтению по знакам и токенам. По числам
+          меньше всего расхождений у PP-OCR.
+        </p>
+        <p>
+          Контрольное чтение выполнил Codex. Независимой ручной расшифровки нет.
+          <strong>По этой выборке нельзя оценить точность всего корпуса.</strong>
+        </p>
+        <fieldset class="comparison">
+          <legend>Сравнение версий текста. Выберите группу страниц</legend>
+          <!-- OCR comparison -->
+          <input type="radio" name="sample" id="sample-all" checked aria-controls="plot-all">
+          <label for="sample-all">Все страницы · 12</label>
+          <input type="radio" name="sample" id="sample-body" aria-controls="plot-body">
+          <label for="sample-body">Основной текст · 9</label>
+          <input type="radio" name="sample" id="sample-cover_form" aria-controls="plot-cover_form">
+          <label for="sample-cover_form">Служебные листы · 3</label>
+          <div class="plot" id="plot-all">
+            <article>
+              <h3>Знаки <small>CER</small></h3>
+              <p class="hint">В контрольном чтении — 11 971</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 23.85%">
+                  <dt>Tesseract</dt>
+                  <dd><span>2 855 правок</span> 23,85 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 7.72%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>924 правки</span> 7,72 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 6.17%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>739 правок</span> 6,17 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Токены <small>WER</small></h3>
+              <p class="hint">В контрольном чтении — 2 258</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 49.20%">
+                  <dt>Tesseract</dt>
+                  <dd><span>1 111 правок</span> 49,20 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 25.91%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>585 правок</span> 25,91 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 23.38%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>528 правок</span> 23,38 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Числа</h3>
+              <p class="hint">В контрольном чтении — 226</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 56.64%">
+                  <dt>Tesseract</dt>
+                  <dd><span>128 правок</span> 56,64 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 21.68%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>49 правок</span> 21,68 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 24.34%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>55 правок</span> 24,34 %</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <div class="plot" id="plot-body">
+            <article>
+              <h3>Знаки <small>CER</small></h3>
+              <p class="hint">В контрольном чтении — 11 118</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 22.71%">
+                  <dt>Tesseract</dt>
+                  <dd><span>2 525 правок</span> 22,71 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 6.13%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>682 правки</span> 6,13 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 4.88%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>543 правки</span> 4,88 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Токены <small>WER</small></h3>
+              <p class="hint">В контрольном чтении — 2 086</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 47.32%">
+                  <dt>Tesseract</dt>
+                  <dd><span>987 правок</span> 47,32 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 24.45%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>510 правок</span> 24,45 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 22.34%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>466 правок</span> 22,34 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Числа</h3>
+              <p class="hint">В контрольном чтении — 198</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 54.04%">
+                  <dt>Tesseract</dt>
+                  <dd><span>107 правок</span> 54,04 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 20.20%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>40 правок</span> 20,20 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 23.74%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>47 правок</span> 23,74 %</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <div class="plot" id="plot-cover_form">
+            <article>
+              <h3>Знаки <small>CER</small></h3>
+              <p class="hint">В контрольном чтении — 853</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 38.69%">
+                  <dt>Tesseract</dt>
+                  <dd><span>330 правок</span> 38,69 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 28.37%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>242 правки</span> 28,37 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 22.98%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>196 правок</span> 22,98 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Токены <small>WER</small></h3>
+              <p class="hint">В контрольном чтении — 172</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 72.09%">
+                  <dt>Tesseract</dt>
+                  <dd><span>124 правки</span> 72,09 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 43.60%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>75 правок</span> 43,60 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 36.05%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>62 правки</span> 36,05 %</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>Числа</h3>
+              <p class="hint">В контрольном чтении — 28</p>
+              <dl>
+                <div class="tesseract_text" style="--rate: 75.00%">
+                  <dt>Tesseract</dt>
+                  <dd><span>21 правка</span> 75,00 %</dd>
+                </div>
+                <div class="pp_text" style="--rate: 32.14%">
+                  <dt>PP-OCR</dt>
+                  <dd><span>9 правок</span> 32,14 %</dd>
+                </div>
+                <div class="corpus_text" style="--rate: 28.57%">
+                  <dt>Итоговый текст</dt>
+                  <dd><span>8 правок</span> 28,57 %</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <!-- End OCR comparison -->
+          <p class="hint">
+            Чем короче полоса, тем меньше расхождений. Шкала для всех групп от 0 до 100 %.
+            Процент равен числу замен, вставок и пропусков, делённому на объём контрольного чтения.
+          </p>
+        </fieldset>
+        <p class="warn">
+          После вычитки расхождения по знакам на девяти страницах основного текста
+          составили <strong>4,88 %</strong>, а на трёх служебных листах —
+          <strong>22,98 %</strong>. В эту группу вошли обложка, регистрационная карточка
+          и заверительный лист. Даты, размеры находок и номера листов стоит сверять со сканом.
+        </p>
+        <div class="cols notes">
+          <article>
+            <h2>Как читать показатели</h2>
+            <p>
+              <strong>CER</strong> учитывает правки отдельных букв и цифр.
+              <strong>WER</strong> учитывает правки целых токенов. Токеном считаем
+              непрерывную последовательность букв или цифр.
+            </p>
+            <p>
+              <strong>Числа</strong> сравниваем по группам цифр, включая номера страниц
+              и сносок. Например, в записи «1,25» две группы. Правильность
+              интерпретации дат и величин отдельно не оценивали.
+            </p>
+            <details>
+              <summary>Как подготовили текст и рассчитали проценты</summary>
+              <p>
+                Привели буквы к нижнему регистру, заменили «ё» на «е» и соединили
+                части слов, перенесённых через дефис. Пунктуацию и вёрстку
+                не оценивали. Для CER убрали и пробелы.
+              </p>
+              <p>
+                Для каждой страницы нашли минимальное число правок по расстоянию
+                Левенштейна. Сумму правок разделили на число единиц в контрольном
+                чтении всей группы. Поэтому длинные страницы влияют на результат
+                сильнее. Например, 739 правок на 11 971 знак дают CER 6,17 %.
+              </p>
+            </details>
+          </article>
+          <article>
+            <h2>Границы проверки</h2>
+            <p>
+              Для каждого года с 1944 по 1949 выбрали два разных дела и взяли
+              по одной странице типа «Текст» из каждого. Таблицы,
+              иллюстрации и листы с пометкой «Рукопись» или «Смешанный» в выборку
+              не вошли. На отдельных листах есть рукописные пометы.
+            </p>
+            <p>
+              Codex прочитал сканы до сравнения версий, но также участвовал
+              в обработке части корпуса. Одна и та же ошибка могла остаться
+              в обоих чтениях.
+            </p>
+            <p>
+              <strong>Охват корпуса.</strong> Обработано 22 118 страниц из 370 PDF.
+              Текст есть на 20 690 страницах. Без текста остались 1 426 страниц
+              с изображениями и два пустых листа.
+            </p>
+          </article>
+        </div>
+        <div class="links">
+          <a href="https://github.com/EgoricB/archaeo-doc-pipeline/tree/main/experiments/quality">Методика проверки ↗</a>
+          <a href="https://github.com/EgoricB/archaeo-doc-pipeline/blob/main/experiments/quality/counts.json">Счётчики по страницам ↗</a>
+          <a href="https://github.com/EgoricB/archaeo-doc-pipeline/blob/main/experiments/quality/summary.json">Сводка метрик ↗</a>
+          <a href="../#pages">Сканы в каталоге DAR</a>
+        </div>
+      </section>
+      <section id="pilot">
+        <div class="byline">
+          <span class="label">Эксперимент 01 · 15 декабря 2026</span>
+          <a href="#data">Данные эксперимента ↓</a>
+        </div>
+        <h2>Как читать полевые отчёты со сканов</h2>
         <p class="lead">
           На целых страницах меньше всего расхождений дал ИИ, который видел
           только скан. На трёх страницах машинописи ему помог черновик
@@ -604,7 +1053,7 @@
         </p>
       </section>
       <section id="data" class="sources">
-        <h2>Данные и методика</h2>
+        <h2>Данные и методика первого эксперимента</h2>
         <p>
           В сравнении знаков использовано расстояние Левенштейна по буквам и
           цифрам без учёта регистра, с заменой «ё» на «е». Сумма правок делится
@@ -618,7 +1067,7 @@
             >Протокол и CSV</a
           ><a href="https://archaeolog.ru/pub/elektronnye-polevye-otchety"
             >Архив ИА РАН</a
-          ><a href="../#catalog">К каталогу DAR</a>
+          ><a href="#quality">К проверке качества ↑</a><a href="../#catalog">К каталогу DAR</a>
         </div>
       </section>
     </main>
