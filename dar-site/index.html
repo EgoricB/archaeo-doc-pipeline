@@ -8,7 +8,7 @@
       name="description"
       content="Поиск по каталогу полевых отчётов ИА РАН и анализ метаданных советского корпуса."
     />
-    <link rel="stylesheet" href="style.css?v=20261217-2" />
+    <link rel="stylesheet" href="style.css?v=20261217-3" />
   <style>.mast nav{flex-wrap:wrap;gap:4px 16px;margin-left:0}.mast{gap:14px;flex-wrap:wrap}#pageNav{flex-wrap:wrap}#detail .ink{margin:4px}</style></head>
   <body>
     <header>
@@ -149,6 +149,76 @@
                 </article>
               </div>
             </div>
+            <section id="entitySection" aria-labelledby="entityTitle">
+              <h3 class="archiveHeading" id="entityTitle">Люди, связи и география</h3>
+              <p id="entityStatus" role="status">Загружаем статистику…</p>
+              <div id="entityContent" hidden>
+                <div class="panels">
+                  <article>
+                    <h4><a href="people/">Персоналии ↗</a></h4>
+                    <div class="entityNumbers" id="personStats"></div>
+                    <div class="shareTrack" aria-hidden="true"><i id="linkedShare"></i></div>
+                    <p id="personCoverage"></p>
+                    <p>Учтены и спорные упоминания. Часть отождествлений вероятна или действует
+                      только внутри дела. Один человек может иметь несколько профилей.</p>
+                  </article>
+                  <article>
+                    <h4><a href="relations/">Связи между людьми ↗</a></h4>
+                    <div class="entityNumbers" id="relationStats"></div>
+                    <div id="relationTable"></div>
+                    <p id="relationBasis"></p>
+                  </article>
+                  <article>
+                    <h4><a href="map/">География ↗</a></h4>
+                    <div class="entityNumbers" id="placeStats"></div>
+                    <p id="placeCoverage"></p>
+                    <div id="sitePositions"></div>
+                    <p>Внешний ориентир указывает район поиска. Приписывать его координаты
+                      самому памятнику нельзя.</p>
+                  </article>
+                  <article>
+                    <h4>Извлечение сущностей</h4>
+                    <div class="entityNumbers" id="mentionStats"></div>
+                    <p id="mentionCoverage"></p>
+                    <div id="frequentKinds"></div>
+                    <p>Показаны самые частые типы по всем совпадениям. Один объект может
+                      упоминаться много раз. Основную выборку составляют записи без пометки о проверке.</p>
+                  </article>
+                </div>
+                <details class="entityDetails">
+                  <summary>Все типы сущностей в выбранных делах</summary>
+                  <div id="kindTable"></div>
+                </details>
+                <h3 class="archiveHeading">Качество извлечения</h3>
+                <p>Контрольные выборки фиксированы для всего корпуса. Фильтры каталога на них
+                  не влияют. Проверку выполнил Codex, независимой ручной разметки нет.</p>
+                <div class="panels">
+                  <article>
+                    <h4>Границы имён в тексте OCR</h4>
+                    <p id="personSample"></p>
+                    <div id="scoreTable"></div>
+                    <p id="scoreNote"></p>
+                    <p>Совпасть должны обе границы имени. Фрагменты отбирали вокруг ранее
+                      найденных кандидатов. Эти оценки не показывают полноту по всем страницам,
+                      правильность профилей, ролей или связей.</p>
+                  </article>
+                  <article>
+                    <h4>Проверка по сканам</h4>
+                    <p id="auditOverview"></p>
+                    <div id="auditBars"></div>
+                    <p>Примеры использовали при настройке правил. По ним нельзя оценить общую
+                      точность и полноту. Для остальных типов сущностей, связей и геокодирования
+                      сопоставимой оценки F1 нет.</p>
+                  </article>
+                </div>
+                <details class="entityDetails">
+                  <summary>Результаты сверки со сканами по типам</summary>
+                  <div id="auditTable"></div>
+                  <p>По пять примеров из основной выборки каждого типа и ещё по три спорных
+                    для людей, учреждений, экспедиций, памятников и географических названий.</p>
+                </details>
+              </div>
+            </section>
             <h3 class="archiveHeading">Архивная опись</h3>
             <p id="archiveBasis"></p>
             <details id="reconcile">
@@ -297,6 +367,7 @@
         <a class="ink" id="pdf" target="_blank" rel="noopener">Открыть PDF ↗</a>
     </dialog>
     <script src="reader.js?v=20261217-2"></script>
-    <script src="app.js?v=20261217-2"></script>
+    <script src="analytics.js?v=20261217-3"></script>
+    <script src="app.js?v=20261217-3"></script>
   </body>
 </html>

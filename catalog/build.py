@@ -226,7 +226,13 @@ def build(offline=None):
     if offline:
         html = (SITE / "index.html").read_text(encoding="utf-8")
         # Versioned asset URLs in Pages are embedded directly in the offline edition.
-        html = re.sub(r'((?:reader\.js|app\.js|style\.css))\?v=[\d-]+"', r'\1"', html)
+        html = re.sub(r'(reader\.js|app\.js|analytics\.js|style\.css)\?v=[\d-]+"', r'\1"', html)
+        entities = (SITE / "data/entities.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+        analytics = (SITE / "analytics.js").read_text(encoding="utf-8")
+        html = html.replace(
+            '<script src="analytics.js"></script>',
+            f"<script>window.offlineEntities={entities};\n{analytics}</script>",
+        )
         css = (SITE / "style.css").read_text(encoding="utf-8")
         js = (SITE / "app.js").read_text(encoding="utf-8")
         reader = (SITE / "reader.js").read_text(encoding="utf-8")

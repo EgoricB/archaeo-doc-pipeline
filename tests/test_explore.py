@@ -91,6 +91,32 @@ class PublicIndexes(unittest.TestCase):
             self.assertIn(feature["id"], ids)
             self.assertTrue(feature["properties"]["source_url"].startswith("https://"))
 
+    def test_filtered_analytics_matches_public_indexes(self):
+        data = load("data/entities.json")
+        docs = data["docs"]
+        self.assertEqual(set(docs), set(self.reports))
+        linked = Counter(str(m[2]) for m in self.people["mentions"] if m[0])
+        evidence = Counter((str(e[0]), p["kind"]) for p in self.relations for e in p["events"])
+        actual = Counter()
+        profiles, pairs, objects = set(), set(), set()
+        for sid, doc in docs.items():
+            self.assertEqual(set(doc), {"counts", "profiles", "linked", "pairs", "places"})
+            self.assertEqual(doc["linked"], linked[sid])
+            profiles.update(doc["profiles"])
+            objects.update(doc["places"])
+            for key, kind, n, named in doc["pairs"]:
+                pairs.add(key)
+                self.assertLessEqual(named, n)
+                actual[sid, kind] += n
+        self.assertEqual(actual, evidence)
+        self.assertEqual(len(pairs), len(self.relations))
+        self.assertEqual(len(profiles), len(self.people["profiles"]))
+        self.assertEqual(len(objects), len(self.places["objects"]))
+        counts = [v for doc in docs.values() for v in doc["counts"].values()]
+        self.assertEqual((sum(n for n, _ in counts), sum(k for _, k in counts)), (174278, 87064))
+        self.assertEqual(sum(sum(row.values()) for row in data["audit"].values()), 100)
+        self.assertEqual(data["evaluation"]["scores"]["auto_v2"], [66, 9, 28])
+
     def test_no_private_layers(self):
         forbidden = {"body", "quote", "previous_body", "tesseract_text", "codex_text", "pp_text",
                      "preceding_text", "following_text", "local_context", "raw_after", "xml_record"}
