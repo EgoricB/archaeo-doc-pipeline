@@ -8,7 +8,8 @@
 
 - [reports_catalog.csv](reports_catalog.csv) хранит поля из [index.xml ИА РАН](https://archaeolog.ru/media/reports/index.xml).
 - [report_urls.txt](report_urls.txt) фиксирует порядок скачивания. Новые адреса добавляются в конец.
-- [report_stats.csv](../pilot/data/report_stats.csv) содержит результаты пилота по файлам.
+- [pilot_pages.csv](pilot_pages.csv) связывает 12 файлов ранней выборки с числом страниц PDF.
+  Идентификатор состоит из номера загрузки и имени файла без расширения.
 - [sample.csv](../ground_truth/sample.csv) задаёт страницы для сверки с оригиналами.
 
 Номер строки в описи не всегда совпадает с номером загрузки. У 19 записей в этом снимке

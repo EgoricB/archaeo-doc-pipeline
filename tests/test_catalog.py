@@ -82,5 +82,7 @@ class CatalogTests(unittest.TestCase):
             html = offline.read_text(encoding="utf-8")
             rows, _ = json.JSONDecoder().raw_decode(html.split("window.offlineRows=", 1)[1])
             self.assertEqual(rows, self.rows)
+            self.assertNotIn('"bibliography/index.html', html)
+            self.assertIn("https://egoricb.github.io/archaeo-doc-pipeline/bibliography/", html)
             self.assertNotIn("<script src=", html)
             self.assertNotIn('<link rel="stylesheet"', html)

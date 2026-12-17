@@ -60,9 +60,12 @@ def records():
         for values in ({clean(r[key]) for r in raw} for key in ("serial", "filename", "code"))
     ):
         raise ValueError("Пустой каталог или повтор номера, имени файла либо шифра")
-    pilot = {
-        r["report_id"]: int(r["page_count"]) for r in read(ROOT / "pilot/data/report_stats.csv")
-    }
+    pilot = {}
+    for entry in read(ROOT / "data/pilot_pages.csv"):
+        key, pages = entry["report_id"], int(entry["page_count"])
+        if key in pilot or pages < 1:
+            raise ValueError(f"Ошибка в таблице страниц пилота для {key}")
+        pilot[key] = pages
     sample = defaultdict(list)
     for r in read(ROOT / "ground_truth/sample.csv"):
         sample[r["file"]].append(r["page"])
@@ -189,7 +192,7 @@ def analysis(rows):
         f"Из них с объёмом от 100 страниц — {sum((r['pagescount'] or 0) >= 100 for r in review)}. "
         "Для оценки качества на длинных отчётах выборку стоит дополнить страницами из начала, середины и конца таких дел.",
         "",
-        f"Для {len(pilot)} дел [пилота](../pilot/data/report_stats.csv) можно сопоставить оба способа подсчёта. "
+        f"Для {len(pilot)} дел [пилота](../data/pilot_pages.csv) можно сопоставить оба способа подсчёта. "
         f"По описи в них {sum(r['pagescount'] or 0 for r in pilot)} стр., "
         f"в PDF — {sum(r['pilot_pdf_pages'] for r in pilot)} стр. "
         "Переносить это соотношение на остальной корпус без проверки рискованно.",
@@ -198,9 +201,10 @@ def analysis(rows):
         "многолетние дела и пропуски метаданных. Частота фамилии отражает представленность в каталоге. "
         "Для выводов о признании утверждения потребуются связанные документы и публикации.",
         "",
-        "В [историческом прогоне v2](corpus.md) зарегистрировано 22 187 страниц PDF. "
-        "Каталожный объём и число изображений в PDF измерены по-разному. "
-        "В таблице фактические страницы указаны только для пилота, где есть построчная сводка.",
+        "В таблице поле `pagescount` передаёт объём по описи, а `pilot_pdf_pages` заполнено "
+        "только для 12 дел. Число страниц каждого доступного PDF можно проверить "
+        "в [постраничном указателе](../dar-site/data/page-index.json). "
+        "[Состав корпуса и правила подсчёта](corpus.md).",
         "",
         "[Описание полей и порядок обновления](../data/README.md)",
         "",
@@ -232,6 +236,10 @@ def build(offline=None):
         html = html.replace('<link rel="stylesheet" href="style.css" />', f"<style>{css}</style>")
         html = html.replace(
             '<script src="app.js"></script>', f"<script>window.offlineRows={data};\n{js}</script>"
+        )
+        # Bibliography files are separate from the single-file export.
+        html = html.replace(
+            '"bibliography/index.html', '"https://egoricb.github.io/archaeo-doc-pipeline/bibliography/index.html'
         )
         offline.write_text(html, encoding="utf-8")
     return len(rows)

@@ -4,5 +4,4 @@ Pillow
 scikit-image
 requests
 pdf2image
-matplotlib
 pymorphy3

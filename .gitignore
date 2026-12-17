@@ -32,7 +32,7 @@ ocr_reports/
 # Промежуточные таблицы (пересоздаются скриптами)
 *.csv
 !data/reports_catalog.csv
-!pilot/data/*.csv
+!data/pilot_pages.csv
 !dar-site/data/*.csv
 !experiments/*/*.csv
 !ground_truth/*.csv
@@ -44,3 +44,16 @@ results_*/
 # Отладка
 page_debug.html
 *.log
+
+# Локальная поставка DAR и контрольные чтения
+/DAR/
+/work/
+/outputs/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.zip
+references.json
+data.js
+.local-notes/
