@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from experiments.quality import evaluate as q
+from experiments.quality import render_chart
 
 
 class MetricsTests(unittest.TestCase):
@@ -60,3 +61,14 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result["types"]["all"]["matrix"], [[16, 0, 1, 3], [1, 2, 0, 0], [2, 0, 8, 7]])
         self.assertEqual(result["ocr"]["all"]["corpus_text"]["char"]["errors"], 739)
         self.assertEqual(result["earlier_pilot"]["complete"], 60)
+
+    def test_site_chart_matches_published_results(self):
+        page = render_chart.PAGE.read_text(encoding="utf-8")
+        self.assertEqual(render_chart.updated_page(page), page)
+        plot = page.split(render_chart.START)[1].split(render_chart.END)[0]
+        self.assertEqual(plot.count('class="plot"'), 3)
+        self.assertEqual(plot.count('--rate:'), 27)
+        self.assertIn('739 правок</span> 6,17 %', plot)
+        self.assertIn('49 правок</span> 21,68 %', plot)
+        self.assertLess(page.index(render_chart.END), page.index('id="pilot"'))
+        self.assertIn('id="group"', page.split('id="pilot"')[1])
