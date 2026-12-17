@@ -264,5 +264,14 @@ const pageReader = (() => {
     $("exportPages").onclick = exportRows;
     refresh();
   }
-  return {init,card,show,duplicateOf: serial => index?.docs[serial]?.duplicate};
+  return {
+    init, card, show,
+    duplicateOf: serial => index?.docs[serial]?.duplicate,
+    pdf: serial => {
+      const doc = index?.docs[serial];
+      return doc?.duplicate ? index.docs[doc.duplicate] : doc;
+    },
+    snapshot: () => index?.snapshot,
+    isLocal: () => Boolean(local)
+  };
 })();
