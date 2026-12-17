@@ -32,7 +32,7 @@ ocr_reports/
 # Промежуточные таблицы (пересоздаются скриптами)
 *.csv
 !data/reports_catalog.csv
-!pilot/data/*.csv
+!data/pilot_pages.csv
 !dar-site/data/*.csv
 !experiments/*/*.csv
 !ground_truth/*.csv

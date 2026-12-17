@@ -62,7 +62,7 @@ MODEL_URLS = {
 
 # name: (dpi, предобработка, psm, модель, описание)
 VARIANTS = {
-    "baseline":      (200, "otsu",    "3", "system",   "Текущий конвейер: 200 dpi, Оцу, psm 3, установленная модель"),
+    "baseline":      (200, "otsu",    "3", "system",   "Исходный вариант, 200 dpi, Оцу, psm 3, установленная модель"),
     "gray200":       (200, "gray",    "3", "system",   "Без бинаризации"),
     "gray300":       (300, "gray",    "3", "system",   "Без бинаризации, 300 dpi"),
     "otsu300":       (300, "otsu",    "3", "system",   "Оцу, 300 dpi"),
@@ -207,7 +207,7 @@ def paired_arrays(rows, variants):
 
 def bootstrap(rows, variants, pairs):
     """Для каждой пары (a, b) — 95 % интервалы разницы долей словарных слов (п.п.)
-    и относительной разницы числа правильных слов (%)."""
+    и относительной разницы числа словарных слов (%)."""
     known, checked = paired_arrays(rows, variants)
     n = len(known)
     idx = {v: i for i, v in enumerate(variants)}
@@ -283,13 +283,13 @@ def fmt(x, digits=1):
 
 def sig_table(tests, title, intro):
     lines = ["", f"### {title}", "", intro, "",
-             "| Сравнение | Δ словарных слов, п.п. [95 % ДИ] | Δ правильных слов, % [95 % ДИ] | Страниц лучше / хуже | Вывод |",
+             "| Сравнение | Δ доли словарных слов, п. п. [95 % ДИ] | Δ числа словарных слов, % [95 % ДИ] | Страниц лучше / хуже | Вывод |",
              "|---|---|---|---|---|"]
     for t in tests:
         if t["known_significant"] and t["rate_significant"]:
             verdict = "значимо лучше" if t["known_diff_pct"] > 0 else "значимо хуже"
         elif t["known_significant"]:
-            verdict = ("больше правильных слов" if t["known_diff_pct"] > 0 else "меньше правильных слов") + ", доля — незначимо"
+            verdict = ("больше словарных слов" if t["known_diff_pct"] > 0 else "меньше словарных слов") + ", доля — незначимо"
         elif t["rate_significant"]:
             verdict = ("доля выше" if t["rate_diff_pp"] > 0 else "доля ниже") + ", число слов — незначимо"
         else:
@@ -305,7 +305,7 @@ def sig_table(tests, title, intro):
 def write_md(summary, path, n_pages, n_docs, tests=None, best_known=None):
     base = next((s for s in summary if s["variant"] == "baseline"), None)
     lines = [
-        "# Эксперимент: настройки OCR",
+        "# Сравнение настроек OCR",
         "",
         f"Выборка: {n_pages} страниц типа `dense_text` из {n_docs} отчётов. "
         "Метрика — доля распознанных слов, которые есть в словаре (pymorphy3), "
@@ -324,17 +324,17 @@ def write_md(summary, path, n_pages, n_docs, tests=None, best_known=None):
     best = max(summary, key=lambda s: s["lexicon_rate"])
     lines += ["", f"Наибольшая доля словарных слов: **`{best['variant']}`** — {best['description']}."]
     if best_known:
-        lines += [f"Наибольшее число правильных слов: **`{best_known}`** — {VARIANTS[best_known][4]}."]
+        lines += [f"Наибольшее число словарных слов: **`{best_known}`** — {VARIANTS[best_known][4]}."]
 
     if tests:
         lines += ["", "## Проверка значимости", "",
                   f"Парный бутстреп по страницам: {N_BOOT} перевыборок, 95 % доверительные интервалы (ДИ). "
                   "Сравниваются две величины: разница доли словарных слов в процентных пунктах "
-                  "и относительная разница числа правильных (словарных) слов. "
+                  "и относительная разница числа словарных слов. "
                   "Разница значима, если интервал не включает ноль. "
-                  "«Страниц лучше / хуже» — на скольких страницах первый вариант дал больше / меньше правильных слов."]
+                  "«Страниц лучше / хуже» — на скольких страницах первый вариант дал больше / меньше словарных слов."]
         groups = [
-            ("Каждый вариант против исходного", "Помогает ли изменение по сравнению с текущим конвейером.",
+            ("Каждый вариант против исходного", "Базовый вариант использует бинаризацию Оцу при 200 dpi.",
              [t for t in tests if t["b"] == "baseline"]),
             ("Вклад отдельных изменений", "Каждое изменение сравнивается с ближайшим вариантом без него.",
              [t for t in tests if t["b"] != "baseline" and t["a"] != best_known]),

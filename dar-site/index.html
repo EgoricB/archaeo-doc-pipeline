@@ -168,11 +168,10 @@
             </label>
             <label><span>Год отчёта</span><select id="pageYear"><option value="">Все годы</option></select></label>
             <label><span>Распознавание</span><select id="stage">
-              <option value="">Все страницы</option><option value="checked">Сверено ИИ</option>
+              <option value="">Все страницы</option><option value="checked">Есть дополнительное чтение</option>
               <option value="draft">Есть текст OCR</option><option value="empty">Без текста OCR</option>
-              <option value="miss">Пропуск текста или таблицы</option><option value="noise">Возможный шум</option>
-              <option value="conflict">Расхождение типов</option><option value="wait">Ожидает OCR</option>
-              <option value="error">Ошибка OCR</option>
+              <option value="miss">Пропуск текста или таблицы</option><option value="noise">Возможный шум в черновике</option>
+              <option value="conflict">Расхождение типов</option>
             </select></label>
             <button id="clearPages">Сбросить</button>
           </div>
@@ -194,7 +193,8 @@
               <div id="sheetType"></div><p id="sheetStatus"></p>
               <a id="sheetLink">Ссылка на страницу в DAR</a>
               <div id="transcript" hidden>
-                <button id="asDraft">Tesseract</button> <button id="asChecked">Codex</button>
+                <button id="asFinal">Итоговый текст</button>
+                <button id="asDraft">Tesseract</button> <button id="asChecked">Другое чтение</button>
                 <pre id="bodyText"></pre><p id="sheetNote"></p>
               </div>
               <div id="pageGrid" aria-label="Страницы PDF в выборке"></div>
@@ -202,11 +202,11 @@
           </div>
           <details id="localPanel">
             <summary>Поиск по локальным текстам</summary>
-            <p>Выберите файл <b>data.js</b> из папки page-map. Тексты откроются в этой вкладке до её перезагрузки. Файл остаётся на вашем устройстве.</p>
+            <p>Выберите файл <b>data.js</b> из локального выпуска DAR. Тексты откроются в этой вкладке до её перезагрузки. Файл остаётся на вашем устройстве.</p>
             <input id="localFile" type="file" accept=".js"><button id="disconnect" hidden>Отключить</button>
             <p id="localStatus" role="status"></p>
           </details>
-          <p class="pageHelp">Номер обозначает страницу PDF. Титульные листы относятся к тексту, фотографии и планы — к изображениям. Для смешанных страниц выбран преобладающий тип. Codex определял тип по миниатюрам и увеличенным сканам. Сверка ИИ не измеряет точность OCR. Два дублирующихся PDF учтены по одному разу.</p>
+          <p class="pageHelp">Номер обозначает страницу PDF. Титульные листы относятся к тексту, фотографии и планы — к изображениям. Для смешанных страниц выбран преобладающий тип. Codex определял тип по миниатюрам и увеличенным сканам. Длина текста указана после вычитки. Дополнительное чтение есть у части страниц. Оно не гарантирует точность распознавания. Два дублирующихся PDF учтены по одному разу.</p>
         </section>
         <section id="projectInfo" hidden>
           <div class="head"><h2>О проекте</h2></div>
@@ -227,8 +227,8 @@
             <article>
               <small>02 / Текст и сущности</small>
               <p>
-                Сравниваем настройки OCR и сверяем со сканами распознанные имена, места и даты. В
-                каталоге отмечены страницы, отобранные для ручной проверки.
+                Из 22 118 страниц текст есть на 20 690. В локальной базе выделено 17 типов
+                упоминаний. Имена, даты и числа требуют сверки со сканом.
               </p>
             </article>
             <article>
