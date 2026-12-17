@@ -89,7 +89,12 @@ const pageReader = (() => {
     text("pageCount", (pin ? "Дело " + number(rows.find(r => r.serial === pin)) + " · " : "") +
       (total ? "Дел — " + fmt(results.length) + " · Страниц — " + fmt(total) : "Совпадений нет. Измените фильтры."));
     list.scrollTop = 0;
-    if (!total) return;
+    if (!total) {
+      current = null;
+      text("bodyText","");
+      text("sheetNote","");
+      return;
+    }
     const item = results.find(h => h.r.serial === target) || results[0];
     choose(item,n);
     list.scrollTop = item.button.offsetTop - list.firstChild.offsetTop;
@@ -124,6 +129,7 @@ const pageReader = (() => {
     $("biblioPage").href = "bibliography/index.html#reports/dar/" + r.serial;
     $("scan").href = url(r,j);
     $("sheetLink").href = "#pages/" + r.serial + "/" + j;
+    $("caseCheck").hidden = r.serial !== 135;
     text("sheetType", "Страница " + j + " · " + types[p[0]]);
     text("sheetStatus", [status(p),p[1] >= 0 && fmt(p[1]) + " знаков OCR",
       (p[2]&2) && "Возможный шум в черновике",(p[2]&4) && "Расхождение типов"].filter(Boolean).join(" · "));
@@ -162,10 +168,11 @@ const pageReader = (() => {
       const raw = (await file.text()).trim();
       if (!raw.startsWith("const DAR=")) throw Error();
       const [snapshot,,reports,pp] = JSON.parse(raw.slice(10).replace(/;$/,""));
+      if (!Array.isArray(reports) || reports.length !== rows.length || !Array.isArray(pp)) throw Error();
       const docs = {}, store = {};
       for (const r of reports) {
         const d = published.docs[r.serial];
-        if (!d || rows.find(x => x.serial === r.serial)?.document !== r.document) throw Error();
+        if (!d || docs[r.serial] || rows.find(x => x.serial === r.serial)?.document !== r.document) throw Error();
         docs[r.serial] = {...d, pages:[]};
         store[r.serial] = [];
       }
@@ -175,15 +182,19 @@ const pageReader = (() => {
       for (const page of pp) {
         const [id,j,kind,,note,,flags,,draft,ai,key] = page;
         const d = docs[id];
-        if (!d || j !== d.pages.length+1 || j > d.count || (types.indexOf(kind) < 0 && kind != null)) throw Error();
+        if (!d || j !== d.pages.length+1 || j > d.count || (types.indexOf(kind) < 0 && kind != null)
+            || typeof flags !== "string" || (draft != null && typeof draft !== "string")
+            || (ai != null && typeof ai !== "string")) throw Error();
         const ref = page[25];
         const final = [8,9].includes(ref) ? page[ref] : ref;
         if (hasFinal && typeof final !== "string") throw Error();
         const body = hasFinal ? final : (ai ?? draft ?? "");
+        const visual = hasFinal && page[26]?.startsWith("Codex · чтение по скану");
         const length = Array.from(body).length;
         d.pages.push([kind ? types.indexOf(kind) : 0,length,
-          Number(ai != null) + 2*flags.includes("шум") + 4*flags.includes("расхождение типов")]);
-        store[id].push({draft,ai,final,note,search:norm([final,draft,ai,key,note].join(" "))});
+          Number(ai != null || !!visual) + 2*flags.includes("шум") + 4*flags.includes("расхождение типов")]);
+        const info = visual ? [page[26],note].filter(Boolean).join(" · ") : note;
+        store[id].push({draft,ai,final,note:info,search:norm([final,draft,ai,key,note].join(" "))});
       }
       if (rows.some(r => docs[r.serial]?.pages.length !== published.docs[r.serial].count) ||
           !Number.isFinite(Date.parse(snapshot))) throw Error();
@@ -195,7 +206,9 @@ const pageReader = (() => {
       refresh();
       draw(current?.r.serial,current?.hits[selected]);
     } catch {
-      text("localStatus","Не удалось прочитать данные. Выберите совместимый файл data.js из локального выпуска DAR.");
+      text("localStatus","Не удалось прочитать файл. " + (local
+        ? "По-прежнему открыт предыдущий локальный выпуск."
+        : "Выберите совместимый файл data.js из локального выпуска DAR."));
     }
     $("localFile").value = "";
   }
@@ -243,6 +256,8 @@ const pageReader = (() => {
     $("localFile").onchange = connect;
     $("disconnect").onclick = () => {
       index = published; local = null;
+      clearTimeout(timer);
+      $("pageQuery").value = "";
       text("bodyText",""); text("sheetNote",""); text("localStatus","");
       refresh(); draw(current?.r.serial,current?.hits[selected]);
     };
