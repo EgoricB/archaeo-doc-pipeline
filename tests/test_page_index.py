@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sqlite3
 import tempfile
@@ -39,7 +40,9 @@ class PublishedPages(unittest.TestCase):
             {(0, False): 2, (1, True): 13030, (2, True): 2341,
              (3, True): 5319, (3, False): 1426},
         )
-        self.assertEqual(sum(length for _, length, _ in pages), 20669972)
+        self.assertEqual(sum(length for _, length, _ in pages), 20673252)
+        self.assertEqual(len(docs["135"]["pages"]), 83)
+        self.assertTrue(all(flags & 1 for _, _, flags in docs["135"]["pages"]))
         self.assertEqual(
             {sid: doc["duplicate"] for sid, doc in docs.items() if doc["duplicate"]},
             {"88": 87, "205": 204},
@@ -85,6 +88,32 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "length mismatch"):
             page_index.export(self.db, self.out)
         self.assertEqual(self.out.read_bytes(), b"previous")
+
+    def test_revision_requires_a_matching_baseline_and_current_text(self):
+        db = self.connection
+        db.executescript("""
+            ALTER TABLE ner_pages ADD COLUMN text_sha256;
+            UPDATE page_index SET codex_text = NULL;
+            UPDATE corpus_ocr SET body = 'Чтение';
+            CREATE TABLE dar_visual_readings(page_id, recorded_at, old_body, old_hash, new_hash, new_body);
+        """)
+        old = hashlib.sha256("Текст".encode()).hexdigest()
+        new = hashlib.sha256("Чтение".encode()).hexdigest()
+        stamp = "2026-12-17T12:43:55+03:00"
+        db.execute("UPDATE ner_pages SET text_sha256 = ?", (old,))
+        db.execute("INSERT INTO dar_visual_readings VALUES (1, ?, 'Текст', ?, ?, 'Чтение')", (stamp, old, new))
+        db.commit()
+        page_index.export(self.db, self.out)
+        index = json.loads(self.out.read_bytes())
+        self.assertEqual(index["snapshot"], stamp)
+        self.assertEqual(index["docs"]["1"]["pages"], [[1, 6, 3]])
+        for query in ("UPDATE ner_pages SET text_sha256='wrong'",
+                      "UPDATE ner_pages SET text_sha256=(SELECT old_hash FROM dar_visual_readings);"
+                      "UPDATE corpus_ocr SET body='Чтениё'"):
+            db.executescript(query)
+            with self.assertRaisesRegex(ValueError, "Unverified"):
+                page_index.export(self.db, self.out)
+            self.assertEqual(json.loads(self.out.read_bytes()), index)
 
     def test_output_cannot_be_database(self):
         with self.assertRaisesRegex(ValueError, "overwrite"):

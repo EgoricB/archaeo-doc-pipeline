@@ -6,7 +6,7 @@
     <title>Качество распознавания полевых отчётов · DAR</title>
     <meta
       name="description"
-      content="Сверка Tesseract, PP-OCR и итогового текста с контрольным чтением 12 страниц. Расхождения по знакам, токенам и числам, ограничения проверки и первый эксперимент DAR."
+      content="Дело № 135 до и после чтения по сканам, сверка OCR на 12 страницах из 12 дел и первый эксперимент DAR. Методика, данные и ограничения."
     />
     <link rel="stylesheet" href="../explore/header.css" />
     <style>
@@ -231,6 +231,27 @@
       }
       .quality .lead {
         max-width: 880px;
+      }
+      .case-study {
+        margin: 28px 0 42px;
+        padding: 22px 0;
+        border-block: 1px solid var(--line);
+        scroll-margin-top: 20px;
+      }
+      .case-study h2, #audit-12 {
+        margin: 12px 0 16px;
+        font-size: clamp(26px, 3.3vw, 40px);
+      }
+      .case-study p { max-width: 850px; }
+      .case-study small { display: block; color: var(--sub); }
+      .case-study th[scope="row"] { white-space: normal; }
+      .case-study td { font-weight: 600; }
+      .case-study td small { font-weight: 400; }
+      .case-study details { margin-top: 18px; }
+      .case-study summary { color: var(--rust); cursor: pointer; }
+      @media (max-width: 540px) {
+        .case-study th, .case-study td { padding: 9px 3px; font-size: 13px; white-space: normal; }
+        .case-study small { font-size: 11px; }
       }
       .byline {
         display: flex;
@@ -498,10 +519,47 @@
     <main>
       <section id="quality" class="quality" aria-labelledby="quality-title">
         <div class="byline">
-          <span class="label">Проверка OCR · <time datetime="2026-12-16">16 декабря 2026</time></span>
+          <span class="label">Проверка OCR · <time datetime="2026-12-17">17 декабря 2026</time></span>
+          <a href="#audit-12">12 дел ↓</a>
           <a href="#pilot">Первый эксперимент ↓</a>
         </div>
         <h1 id="quality-title">Качество распознавания</h1>
+        <section class="case-study" id="case-135" aria-labelledby="case-title">
+          <div class="byline">
+            <span class="label">Дело № 135 · Малышевский могильник · 1947</span>
+            <a href="../#pages/135">Все 83 страницы ↗</a>
+          </div>
+          <h2 id="case-title">Что изменилось после чтения по сканам</h2>
+          <p>Для дела № 135 обновили текст всех 83 страниц. На пяти страницах отчёта
+            и пяти страницах описи сравнили прежний и новый тексты с повторным чтением Codex.
+            Расхождения по знакам сократились с <strong>1 220 до 26</strong>.
+            В таблице приведены доля правок и их количество на объём контрольного чтения.</p>
+          <div class="scroll">
+            <table aria-label="Расхождения с повторным чтением десяти страниц дела № 135">
+              <thead><tr><th scope="col">Единица</th><th scope="col">Прежний текст</th><th scope="col">По сканам</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Знаки (CER)</th><td>11,93 %<small>1 220 / 10 223</small></td><td>0,25 %<small>26 / 10 223</small></td></tr>
+                <tr><th scope="row">Токены (WER)</th><td>34,13 %<small>728 / 2 133</small></td><td>0,56 %<small>12 / 2 133</small></td></tr>
+                <tr><th scope="row">Числа</th><td>47,64 %<small>222 / 466</small></td><td>1,07 %<small>5 / 466</small></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Оба чтения выполнил Codex в одной беседе.</strong> Ошибки могли повториться.
+            Без независимой разметки нельзя определить точность всего дела или корпуса.</p>
+          <details>
+            <summary>Как выбраны страницы и когда внесена поправка</summary>
+            <p>Взяли по одной странице из десяти интервалов. В выборку вошли страницы PDF
+              6, 9, 19, 33, 41, 46, 56, 61, 68 и 79. На пяти листах описи проверяли 92 позиции.
+              Страницу 38 уже использовали при вычитке, поэтому в эту проверку её не включали.</p>
+            <p>Для каждого вида единиц сложили замены, вставки и удаления на всех страницах
+              и разделили на объём контрольного чтения. Четыре из пяти расхождений в числах
+              связаны с редакторскими пометами. Одну цифру на <a href="../#pages/135/68">странице 68</a>
+              исправили после сверки. В таблице сохранён результат до исправления.</p>
+            <a href="../data/case-135.csv" download>Скачать счётчики по страницам и методам (CSV)</a>
+          </details>
+        </section>
+        <span class="label"><time datetime="2026-12-16">16 декабря 2026</time></span>
+        <h2 id="audit-12">Сравнение OCR на 12 страницах из разных дел</h2>
         <p class="lead">
           На <strong>12 страницах из 12 дел</strong> итоговый текст после вычитки
           ближе всего к контрольному чтению по знакам и токенам. По числам

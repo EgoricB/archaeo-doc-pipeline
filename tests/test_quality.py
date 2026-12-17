@@ -1,6 +1,7 @@
 import csv
 import importlib.util
 import json
+import sqlite3
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,41 @@ from experiments.quality import render_chart
 
 
 class MetricsTests(unittest.TestCase):
+    def test_audit_prefers_frozen_text_when_available(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        self.assertEqual(q.audit_source(db), "corpus_index")
+        db.execute("CREATE VIEW corpus_at_audit_v1 AS SELECT 1")
+        self.assertEqual(q.audit_source(db), "corpus_at_audit_v1")
+
+    def test_case_135_public_counts(self):
+        site = Path(__file__).resolve().parents[1] / "dar-site"
+        with (site / "data/case-135.csv").open(encoding="utf-8-sig", newline="") as stream:
+            data = list(csv.DictReader(stream, delimiter=";"))
+        self.assertEqual(len(data), 120)
+        expected = {(str(p), method, kind)
+                    for p in (6, 9, 19, 33, 41, 46, 56, 61, 68, 79)
+                    for method in ("old_body", "new_body", "tesseract_text", "pp_text")
+                    for kind in ("char", "word", "number")}
+        page = (site / "ocr/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../data/case-135.csv"', page)
+        for r in data:
+            self.assertEqual(set(r), {"pdf_page", "version", "unit", "reference_count",
+                                      "substitutions", "insertions", "deletions", "edits"})
+            expected.remove((r["pdf_page"], r["version"], r["unit"]))
+            self.assertGreater(int(r["reference_count"]), 0)
+            self.assertEqual(int(r["edits"]), sum(int(r[k]) for k in
+                             ("substitutions", "insertions", "deletions")))
+        self.assertFalse(expected)
+        for version in ("old_body", "new_body"):
+            for unit in ("char", "word", "number"):
+                subset = [r for r in data if r["version"] == version and r["unit"] == unit]
+                edits = sum(int(r["edits"]) for r in subset)
+                total = sum(int(r["reference_count"]) for r in subset)
+                label = f"{100 * edits / total:.2f}".replace(".", ",")
+                counts = f"{edits:,} / {total:,}".replace(",", " ")
+                self.assertIn(f"{label} %<small>{counts}</small>", page)
+
     def test_normalization(self):
         self.assertEqual(q.normalized("Ёж. Го-\r\n род № 12Б, 1,02"),
                          ["еж", "город", "12", "б", "1", "02"])

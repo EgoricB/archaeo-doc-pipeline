@@ -20,11 +20,20 @@ def sha(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
+def audit_source(db):
+    """Use the text frozen for the December 16 audit when later readings exist."""
+    frozen = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='view' AND name='corpus_at_audit_v1'"
+    ).fetchone()
+    return "corpus_at_audit_v1" if frozen else "corpus_index"
+
+
 def select_pages(db):
     result, used = [], set()
+    source = audit_source(db)
     for year in range(1944, 1950):
-        pool = db.execute("""
-            SELECT page_id, serial, year, pdf_sha256 FROM corpus_index
+        pool = db.execute(f"""
+            SELECT page_id, serial, year, pdf_sha256 FROM {source}
             WHERE year=? AND page_type='Текст'
               AND coalesce(writing_type,'') NOT IN ('Рукопись','Смешанный')
         """, (str(year),))
@@ -140,9 +149,10 @@ def collect(db, refs):
     if [(r["id"], r["year"], r["sha256"]) for r in refs] != pages:
         raise ValueError("Reference IDs, years or source hashes differ")
     rows = []
+    source = audit_source(db)
     for r in refs:
-        results = db.execute("""SELECT tesseract_text, pp_text, corpus_text
-            FROM corpus_index WHERE page_id=?""", (r["id"],)).fetchone()
+        results = db.execute(f"""SELECT tesseract_text, pp_text, corpus_text
+            FROM {source} WHERE page_id=?""", (r["id"],)).fetchone()
         for method, text in zip(METHODS, results, strict=True):
             rows.append(dict(page_id=r["id"], year=r["year"], pdf_sha256=r["sha256"],
                              kind=r["kind"], reference_sha256=sha(r["text"]),

@@ -85,4 +85,6 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn('"bibliography/index.html', html)
             self.assertIn("https://egoricb.github.io/archaeo-doc-pipeline/bibliography/", html)
             self.assertNotIn("<script src=", html)
+            self.assertNotIn('href="ocr/', html)
+            self.assertIn('href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/#case-135"', html)
             self.assertNotIn('<link rel="stylesheet"', html)

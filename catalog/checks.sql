@@ -9,9 +9,14 @@ SELECT r.serial, r.duplicate_of, original.pdf_pages AS repeated_pages
 FROM reports r JOIN reports original ON r.duplicate_of = original.serial
 WHERE r.received_sha256 = original.received_sha256 ORDER BY r.serial;
 
+-- The NER offsets refer to the audit snapshot, before the visual revision.
 SELECT n.page_type, count(*) AS pages, sum(length(c.body) > 0) AS with_text,
-       sum(n.length_chars <> length(c.body)) AS inconsistent_lengths
+       sum(v.page_id IS NOT NULL) AS revised,
+       sum(n.length_chars IS NOT length(coalesce(v.old_body, c.body))) AS inconsistent_lengths,
+       sum(v.page_id IS NOT NULL AND
+           (v.new_body IS NOT c.body OR v.old_hash IS NOT n.text_sha256)) AS inconsistent_revisions
 FROM ner_pages n JOIN corpus_ocr c USING (page_id)
+LEFT JOIN dar_visual_readings v USING (page_id)
 GROUP BY n.page_type;
 
 SELECT count(*) AS reviewed, sum(changed_fragments > 0) AS changed

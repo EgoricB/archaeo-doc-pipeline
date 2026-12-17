@@ -231,7 +231,7 @@ def build(offline=None):
         html = html.replace(
             '<script src="reader.js"></script>',
             f"<script>window.offlineIndex={index};\n{reader}</script>",
-        ).replace('href="ocr/"', 'href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/"')
+        ).replace('href="ocr/', 'href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/')
         data = json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
         html = html.replace('<link rel="stylesheet" href="style.css" />', f"<style>{css}</style>")
         html = html.replace(

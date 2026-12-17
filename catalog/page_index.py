@@ -1,11 +1,32 @@
 """Export DAR page metadata from a read-only local database."""
 
 import argparse
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
 
 from .build import CSV, SITE, read
+
+
+def visual_updates(db):
+    """Validate revised readings against the dated NER layer and the live corpus."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='dar_visual_readings'").fetchone():
+        return {}
+    updates = {}
+    for pid, stamp, original, old_hash, new_hash, body, expected, matches in db.execute(
+        """SELECT v.page_id, v.recorded_at, v.old_body, v.old_hash, v.new_hash,
+                  c.body, n.text_sha256, c.body = v.new_body
+           FROM dar_visual_readings v
+           LEFT JOIN corpus_ocr c USING (page_id)
+           LEFT JOIN ner_pages n USING (page_id)"""
+    ):
+        if (not body or not matches or hashlib.sha256(body.encode()).hexdigest() != new_hash
+                or hashlib.sha256(original.encode()).hexdigest() != old_hash
+                or old_hash != expected):
+            raise ValueError(f"Unverified text revision at {pid}")
+        updates[pid] = (len(original), stamp)
+    return updates
 
 
 def export(database, target):
@@ -20,6 +41,7 @@ def export(database, target):
         if not provenance:
             raise ValueError("Expected a DAR release with the final text and NER page index")
         stamp = json.loads(provenance[0])["created_at"]
+        updates = visual_updates(db)
         docs = {}
         for sid, document, count, duplicate in db.execute(
             "SELECT serial, document, pdf_pages, duplicate_of FROM reports ORDER BY serial"
@@ -30,8 +52,8 @@ def export(database, target):
         if set(rows) != set(docs):
             raise ValueError("Database and reports.csv have different report identifiers")
         # Only numeric metadata goes into the public index. Page positions are 1-based.
-        for sid, number, kind, chars, expected, flags, alternate in db.execute(
-            """SELECT i.serial, i.pdf_page, n.page_type, length(c.body), n.length_chars,
+        for pid, sid, number, kind, chars, expected, flags, alternate in db.execute(
+            """SELECT i.page_id, i.serial, i.pdf_page, n.page_type, length(c.body), n.length_chars,
                       i.flags, i.codex_text IS NOT NULL
                FROM page_index i JOIN corpus_ocr c USING (page_id)
                JOIN ner_pages n USING (page_id)
@@ -41,11 +63,16 @@ def export(database, target):
             if number != len(pages) + 1:
                 raise ValueError(f"Missing PDF page at serial {sid}")
             typ = [None, "Текст", "Таблица", "Изображение"].index(kind)
-            if chars is None or chars != expected:
+            baseline = chars
+            if pid in updates:
+                baseline, revised = updates.pop(pid)
+                stamp = max(stamp, revised)
+                alternate = 1
+            if chars is None or baseline != expected:
                 raise ValueError(f"Text length mismatch at serial {sid}, page {number}")
             mask = alternate | (2 * ("шум" in flags)) | (4 * ("расхождение типов" in flags))
             pages.append([typ, chars, mask])
-        if any(len(d["pages"]) != d["count"] for d in docs.values()):
+        if updates or any(len(d["pages"]) != d["count"] for d in docs.values()):
             raise ValueError("Page counts differ from the PDF inventory")
         payload = {"snapshot": stamp, "docs": docs}
         target.write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
