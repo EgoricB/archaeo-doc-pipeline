@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
@@ -224,6 +225,8 @@ def build(offline=None):
     REPORT.write_text(analysis(rows), encoding="utf-8", newline="\n")
     if offline:
         html = (SITE / "index.html").read_text(encoding="utf-8")
+        # Versioned asset URLs in Pages are embedded directly in the offline edition.
+        html = re.sub(r'((?:reader\.js|app\.js|style\.css))\?v=[\d-]+"', r'\1"', html)
         css = (SITE / "style.css").read_text(encoding="utf-8")
         js = (SITE / "app.js").read_text(encoding="utf-8")
         reader = (SITE / "reader.js").read_text(encoding="utf-8")

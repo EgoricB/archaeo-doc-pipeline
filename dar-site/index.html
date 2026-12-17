@@ -8,7 +8,7 @@
       name="description"
       content="Поиск по каталогу полевых отчётов ИА РАН и анализ метаданных советского корпуса."
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261217-2" />
   <style>.mast nav{flex-wrap:wrap;gap:4px 16px;margin-left:0}.mast{gap:14px;flex-wrap:wrap}#pageNav{flex-wrap:wrap}#detail .ink{margin:4px}</style></head>
   <body>
     <header>
@@ -85,13 +85,12 @@
               </select></label
             >
             <label
-              ><span>Объём</span
+              ><span>Страниц в PDF</span
               ><select id="volume">
                 <option value="">Любой объём</option>
-                <option value="short">До 20 стр.</option>
+                <option value="short">Менее 20 стр.</option>
                 <option value="medium">20–99 стр.</option>
                 <option value="long">От 100 стр.</option>
-                <option value="none">Не указан</option>
               </select></label
             >
             <label
@@ -116,7 +115,7 @@
           <p id="empty" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
           <div id="catalogRows">
             <div class="row cap" aria-hidden="true">
-              <span>Дело</span><span>Название и автор</span><span>Год</span><span>Страниц</span
+              <span>Дело</span><span>Название и автор</span><span>Год</span><span>Стр. PDF</span
               ><span></span>
             </div>
             <div id="list"></div>
@@ -126,33 +125,53 @@
             </div>
           </div>
           <section id="analysisContent" hidden>
-            <div id="stats"></div>
+            <p id="indexWarning" role="status" hidden>Не удалось загрузить постраничный индекс.
+              Объём PDF и состав страниц недоступны. Обновите страницу.</p>
+            <div id="pdfAnalysis">
+              <div id="stats"></div>
+              <p id="countBasis"></p>
+              <div class="panels">
+                <article>
+                  <h3>Состав страниц</h3>
+                  <table id="pageKinds">
+                    <thead><tr><th scope="col">Тип</th><th scope="col">Всего</th>
+                      <th scope="col">С текстом</th><th scope="col">Без текста</th></tr></thead>
+                    <tbody id="kindRows"></tbody>
+                  </table>
+                  <p>Титульные листы входят в «Текст». На изображениях могут быть подписи.
+                    Наличие текста не показывает точность распознавания.</p>
+                </article>
+                <article>
+                  <h3>PDF по числу страниц</h3>
+                  <div id="dist"></div>
+                  <p id="coverage"></p>
+                  <p id="pageSource"></p>
+                </article>
+              </div>
+            </div>
+            <h3 class="archiveHeading">Архивная опись</h3>
+            <p id="archiveBasis"></p>
+            <details id="reconcile">
+              <summary>Как сопоставить объём по описи и по PDF</summary>
+              <p id="comparison"></p>
+            </details>
             <div class="panels">
               <article>
-                <h3>Отчёты по годам</h3>
+                <h3>Записи по году отчёта</h3>
                 <div id="years"></div>
                 <p>
-                  Каждый отчёт учтён один раз. Диапазоны и перечни дат собраны в отдельную группу.
+                  Каждый шифр учтён один раз. Диапазоны и перечни дат собраны в отдельную группу.
                 </p>
               </article>
               <article>
-                <h3>Часто указанные авторы</h3>
+                <h3>Записи по авторам</h3>
                 <div id="authors"></div>
                 <p>
-                  Показаны до восьми имён. Отчёт засчитывается каждому соавтору. Нажмите на имя,
-                  чтобы открыть его отчёты.
+                  Показаны до восьми наиболее частых имён в описи. Запись учитывается у каждого
+                  соавтора. Нажмите на имя, чтобы открыть его дела.
                 </p>
               </article>
             </div>
-            <article>
-              <h3>Как распределены страницы</h3>
-              <p id="coverage"></p>
-              <div id="dist"></div>
-              <p>
-                В расчёте используются поля каталога. Число страниц отсканированного PDF может
-                отличаться. МБ и ГБ указаны в десятичных единицах.
-              </p>
-            </article>
           </section>
         </section>
         <section id="reader" hidden aria-labelledby="readerHeading">
@@ -277,7 +296,7 @@
       <a class="ink" id="biblioFile" href="bibliography/index.html">В указателе</a>
         <a class="ink" id="pdf" target="_blank" rel="noopener">Открыть PDF ↗</a>
     </dialog>
-    <script src="reader.js"></script>
-    <script src="app.js"></script>
+    <script src="reader.js?v=20261217-2"></script>
+    <script src="app.js?v=20261217-2"></script>
   </body>
 </html>

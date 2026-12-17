@@ -374,6 +374,41 @@ article p,
 #analysisContent article p {
   font-size: 14px;
 }
+#countBasis, #archiveBasis, #indexWarning {
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 90ch;
+}
+.archiveHeading {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin: 32px 0 0;
+}
+#pageKinds {
+  width: 100%;
+  margin: 12px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+#pageKinds th, #pageKinds td {
+  text-align: right;
+  padding: 8px 0 8px 8px;
+  border-bottom: 1px solid var(--line);
+}
+#pageKinds th:first-child { text-align: left; padding-left: 0; }
+#pageKinds thead { color: var(--sub); }
+#pageKinds tbody th { font-weight: normal; }
+#pageKinds tbody tr:last-child > * { font-weight: bold; border: 0; }
+#reconcile { max-width: 80ch; font-size: 15px; line-height: 1.55; }
+#reconcile summary { cursor: pointer; color: var(--rust); }
+@media (max-width: 500px) {
+  #pageKinds { font-size: 12px; }
+  #pageKinds th, #pageKinds td { padding-left: 4px; }
+  #pageKinds td { white-space: nowrap; }
+  #pdfAnalysis article { padding: 14px; }
+}
 .bar {
   display: grid;
   grid-template-columns: 118px 1fr 43px;

@@ -87,10 +87,24 @@ function parseCSV(data) {
     return result;
   });
 }
+// Several catalogue entries can resolve to one downloaded PDF.
+const pdfId = (r) => pageReader.duplicateOf(r.serial) || r.serial;
+const pdfLength = (r) => pageReader.pdf(r.serial)?.count;
+function exportRows() {
+  const seen = new Set();
+  return matches.map((r) => {
+    const serial = pdfId(r), size = pdfLength(r);
+    const first = !seen.has(serial);
+    seen.add(serial);
+    return {...r, pdf_source_serial: size == null ? null : serial,
+      pdf_pages: size, pdf_pages_counted: size == null ? null : first ? size : 0};
+  });
+}
 function download() {
-  const keys = Object.keys(rows[0]);
+  const records = exportRows();
+  const keys = Object.keys(records[0]);
   const escape = (v) => '"' + String(v ?? "").replaceAll('"', '""') + '"';
-  const lines = matches.map((r) => keys.map((k) => escape(r[k])).join(","));
+  const lines = records.map((r) => keys.map((k) => escape(r[k])).join(","));
   const file = new Blob(["\uFEFF" + [keys.join(","), ...lines].join("\r\n")], {
     type: "text/csv;charset=utf-8",
   });
@@ -110,7 +124,7 @@ function details(r) {
     ["Год отчёта", r.year],
     ["Экспедиция", r.expedition],
     ["Страниц по каталогу", r.pagescount],
-    ["Размер PDF", fmt(r.filesizebytes / 1e6) + " МБ"],
+    ["Размер по описи", fmt(r.filesizebytes / 1e6) + " МБ"],
     ["Файл", r.filename + ".pdf"],
     ["Код документа", r.document],
   ];
@@ -141,7 +155,7 @@ function showPage() {
       el("span", "№ " + r.code.split("№").pop().trim(), "id"),
       title,
       el("span", r.year || "Без года"),
-      el("span", r.pagescount ?? "—", "pg"),
+      el("span", pdfLength(r) ?? "—", "pg"),
       el("b", "→"),
     );
     row.onclick = () => details(r);
@@ -168,27 +182,105 @@ function selectFilter(field, v) {
   location.hash = "catalog";
   render();
 }
+function pdfSummary(records) {
+  const docs = new Map();
+  for (const r of records) {
+    const doc = pageReader.pdf(r.serial);
+    if (!doc?.count || doc.count !== doc.pages.length) return null;
+    docs.set(pdfId(r), doc);
+  }
+  const sizes = [], kinds = Array.from({length: 4}, () => [0, 0]);
+  for (const doc of docs.values()) {
+    sizes.push(doc.count);
+    for (const [type, length] of doc.pages) {
+      kinds[type][0]++;
+      if (length > 0) kinds[type][1]++;
+    }
+  }
+  sizes.sort((a, b) => a - b);
+  const n = sizes.length;
+  const median = (sizes[Math.floor((n - 1) / 2)] + sizes[Math.floor(n / 2)]) / 2;
+  return {sizes, kinds, median, total: sum(sizes), withText: sum(kinds.map(k => k[1]))};
+}
+function showPdfStats({sizes, kinds, median, total, withText}) {
+  $("stats").replaceChildren();
+  for (const [label, value] of [
+    ["Уникальных PDF", sizes.length],
+    ["Страниц в PDF", total],
+    ["Страниц с текстом", withText],
+    ["Страниц без текста", total - withText],
+  ]) {
+    const box = el("span", label);
+    box.append(el("strong", fmt(value)));
+    $("stats").append(box);
+  }
+  const duplicates = matches.filter(r => pageReader.duplicateOf(r.serial));
+  const pairs = duplicates.map(r => [r, rows.find(x => x.serial === pdfId(r))]
+    .map(x => "№ " + x.code.split("№").pop().trim()).join(" и ")).join(", ");
+  $("countBasis").textContent = "Каждый файл учтён один раз по контрольной сумме SHA-256." +
+    (pairs ? " Один и тот же файл получен для каждой пары шифров " + pairs + "." : "");
+  const body = $("kindRows");
+  body.replaceChildren();
+  function addRow(label, [count, text]) {
+    const tr = el("tr", ""), th = el("th", label);
+    th.scope = "row";
+    tr.append(th, el("td", fmt(count)), el("td", fmt(text)), el("td", fmt(count - text)));
+    body.append(tr);
+  }
+  addRow("Текст", kinds[1]);
+  addRow("Таблица", kinds[2]);
+  addRow("Изображение", kinds[3]);
+  addRow("Без содержания", kinds[0]);
+  addRow("Итого", [total, withText]);
+  const long = sizes.filter(p => p >= 100);
+  bars("dist", [
+    ["Менее 20 стр.", sizes.filter(p => p < 20).length],
+    ["20–99 стр.", sizes.filter(p => p >= 20 && p < 100).length],
+    ["От 100 стр.", long.length],
+  ]);
+  $("coverage").textContent = "Медиана — " + fmt(median) + " стр. В файлах от 100 страниц — " +
+    fmt(sum(long)) + " стр. (" + fmt(100 * sum(long) / total) + " % выборки).";
+  const date = new Date(pageReader.snapshot()).toLocaleDateString("ru-RU", {timeZone:"Europe/Moscow"});
+  $("pageSource").textContent = (pageReader.isLocal() ? "Локальный файл" : "Постраничный индекс DAR") +
+    " от " + date + ". Для проверки в CSV суммируйте столбец pdf_pages_counted.";
+}
 function analytics() {
-  const pages = matches
-    .map((r) => r.pagescount)
-    .filter((n) => n !== null)
-    .sort((a, b) => a - b);
-  const n = pages.length;
-  const median = n ? (pages[Math.floor((n - 1) / 2)] + pages[Math.floor(n / 2)]) / 2 : null;
+  const pdf = pdfSummary(matches);
+  $("pdfAnalysis").hidden = !pdf;
+  $("indexWarning").hidden = Boolean(pdf);
+  if (pdf) showPdfStats(pdf);
   const people = new Map();
   for (const r of matches)
     for (const name of names(r)) people.set(name, 1 + (people.get(name) || 0));
-  $("stats").replaceChildren();
-  for (const [label, value] of [
-    ["Страниц по каталогу", n ? fmt(sum(pages)) : "—"],
-    ["Медиана, стр.", n ? fmt(median) : "—"],
-    ["Имён в каталоге", fmt(people.size)],
-    ["Объём PDF, МБ", fmt(sum(matches.map((r) => r.filesizebytes)) / 1e6)],
-  ]) {
-    const box = el("span", label);
-    box.append(el("strong", value));
-    $("stats").append(box);
+  const listed = matches.filter(r => r.pagescount != null);
+  const missing = matches.filter(r => r.pagescount == null);
+  const missingIds = missing.map(r => "№ " + r.code.split("№").pop().trim());
+  $("reconcile").hidden = !pdf;
+  if (pdf) {
+    const comparable = listed.filter(r => !pageReader.duplicateOf(r.serial));
+    const same = comparable.filter(r => r.pagescount === pdfLength(r)).length;
+    const duplicatePages = sum(listed.filter(r => pageReader.duplicateOf(r.serial)).map(r => r.pagescount));
+    const unique = new Set(matches.filter(r => !pageReader.duplicateOf(r.serial)).map(r => r.serial));
+    const linked = new Set(matches.map(pdfId).filter(id => !unique.has(id)));
+    const parts = [];
+    if (comparable.length) parts.push("Записей с отдельным PDF и указанным объёмом — " +
+      fmt(comparable.length) + ". По описи у них " + fmt(sum(comparable.map(r => r.pagescount))) +
+      " стр., в PDF — " + fmt(sum(comparable.map(pdfLength))) +
+      " стр. Совпадений по объёму — " + fmt(same) + ".");
+    if (missing.length) parts.push("В файлах без указания объёма в описи — " +
+      fmt(sum(missing.filter(r => !pageReader.duplicateOf(r.serial)).map(pdfLength))) + " стр.");
+    if (duplicatePages) parts.push("На шифры с повторными ссылками в описи приходится " +
+      fmt(duplicatePages) + " стр. Отдельных PDF по этим ссылкам нет.");
+    if (linked.size) parts.push("Для выбранных повторных ссылок учтены доступные PDF — " +
+      fmt(sum([...linked].map(id => pageReader.pdf(id).count))) + " стр.");
+    $("comparison").textContent = parts.join(" ");
   }
+  $("archiveBasis").textContent = (listed.length
+    ? "По описи — " + fmt(sum(listed.map(r => r.pagescount))) + " стр. Объём указан у " +
+      fmt(listed.length) + " из " + fmt(matches.length) + " записей."
+    : "В описи нет сведений об объёме выбранных дел.") +
+    (missing.length ? " Без объёма в описи — " + missingIds.join(", ") + "." : "") +
+    " Вариантов написания имён авторов — " + fmt(people.size) + ".";
   bars(
     "years",
     years.map((y) => [y, matches.filter((r) => r.year_group === y).length]).filter((x) => x[1]),
@@ -200,24 +292,6 @@ function analytics() {
     (v) => selectFilter("author", v),
   );
   if (!people.size) $("authors").textContent = "Автор не указан.";
-  const long = pages.filter((p) => p >= 100);
-  $("coverage").textContent =
-    "Отчётов с указанным числом страниц — " +
-    n +
-    " из " +
-    matches.length +
-    ". " +
-    (n
-      ? "Доля страниц в делах объёмом от 100 страниц — " +
-        fmt((sum(long) / sum(pages)) * 100) +
-        "%."
-      : "");
-  bars("dist", [
-    ["До 20 стр.", pages.filter((p) => p < 20).length],
-    ["20–99 стр.", pages.filter((p) => p >= 20 && p < 100).length],
-    ["От 100 стр.", long.length],
-    ["Без объёма", matches.length - n],
-  ]);
 }
 function render() {
   if (!ready) return;
@@ -243,12 +317,13 @@ function render() {
   matches = rows.filter((r) => {
     if (subset === "review" && !r.review_pages) return false;
     if (subset === "pilot" && !r.pilot_pdf_pages) return false;
+    const pages = pdfLength(r);
     const size =
-      r.pagescount == null
+      pages == null
         ? "none"
-        : r.pagescount < 20
+        : pages < 20
           ? "short"
-          : r.pagescount < 100
+          : pages < 100
             ? "medium"
             : "long";
     const text = norm(
@@ -264,13 +339,13 @@ function render() {
     );
   });
   const sort = $("sort").value;
-  if (sort === "pages") matches.sort((a, b) => (b.pagescount ?? -1) - (a.pagescount ?? -1));
+  if (sort === "pages") matches.sort((a, b) => (pdfLength(b) ?? -1) - (pdfLength(a) ?? -1));
   if (sort === "year")
     matches.sort((a, b) => years.indexOf(a.year_group) - years.indexOf(b.year_group));
   if (sort === "author")
     matches.sort((a, b) => (a.author || "яя").localeCompare(b.author || "яя", "ru"));
   $("sort").hidden = tab === "analytics";
-  $("found").textContent = "Отчётов " + matches.length + " из " + rows.length;
+  $("found").textContent = "Записей описи " + matches.length + " из " + rows.length;
   $("download").disabled = !matches.length;
   $("empty").hidden = !!matches.length;
   $("catalogRows").hidden = tab !== "catalog" || !matches.length;
@@ -317,6 +392,8 @@ async function init() {
     window.scrollTo(0, 0);
   };
   await pageReader.init();
+  $("volume").disabled = !pageReader.snapshot();
+  $("sort").querySelector('[value="pages"]').disabled = !pageReader.snapshot();
   ready = true;
   render();
   $("loading").hidden = true;
