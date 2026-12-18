@@ -40,7 +40,7 @@ class PublishedPages(unittest.TestCase):
             {(0, False): 2, (1, True): 13030, (2, True): 2341,
              (3, True): 5319, (3, False): 1426},
         )
-        self.assertEqual(sum(length for _, length, _ in pages), 20673366)
+        self.assertEqual(sum(length for _, length, _ in pages), 20673433)
         self.assertEqual(len(docs["135"]["pages"]), 83)
         self.assertTrue(all(flags & 1 for _, _, flags in docs["135"]["pages"]))
         self.assertEqual(

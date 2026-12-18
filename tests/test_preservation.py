@@ -34,6 +34,23 @@ class Preservation(unittest.TestCase):
             self.assertRegex(r["pdf_sha256"], "^[a-f0-9]{64}$")
             self.assertFalse({"old_body", "new_body", "corpus_text"} & r.keys())
 
+    def test_science_decisions(self):
+        rows = read("science")
+        self.assertEqual(len({r['id'] for r in rows}), 171)
+        self.assertEqual(len({r['page_id'] for r in rows}), 166)
+        self.assertEqual(len({r['pdf_sha256'] for r in rows}), 92)
+        self.assertEqual(Counter(r['kind'] for r in rows),
+                         dict(S=19, D=23, N=23, F=29, R=5, U=9, K=63))
+        self.assertEqual(Counter(r['tier'] for r in rows), dict(rule=135, extra=36))
+        data = (SITE / "science-data.js").read_text(encoding="utf-8")
+        rendered = json.loads(data.split(" = ", 1)[1].strip().removesuffix(";"))
+        self.assertEqual(len(rendered), len(rows))
+        for r, item in zip(rows, rendered):
+            self.assertEqual(r["old"] == r["new"], r["kind"] in ("U", "K"))
+            self.assertTrue(r["url"].endswith("#page=" + r["pdf_page"]))
+            self.assertEqual(item, [int(r["id"]),r["page_id"],r["code"],int(r["pdf_page"]),
+                                    r["kind"],r["old"],r["new"],r["reason"],r["tier"],r["url"]])
+
     def test_counts(self):
         rows = read("pages")
         self.assertEqual(len(rows),930)

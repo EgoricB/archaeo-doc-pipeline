@@ -2,6 +2,34 @@
 
 [Интерактивный отчёт](https://egoricb.github.io/archaeo-doc-pipeline/ocr/preservation.html) · 18 декабря 2026 года · dar-preservation-1
 
+## Сверка научных данных
+
+[Интерактивный журнал](https://egoricb.github.io/archaeo-doc-pipeline/ocr/science.html) · [Решения CSV](../../dar-site/ocr/preservation-science.csv)
+
+Состояние до этой проверки хранится в `corpus_at_science_v1`. По всем 22 118 страницам `science.py` сопоставляет окончательное чтение с непустыми версиями `pp_text`, `tesseract_text` и `alt_text`. Буквы приводятся к нижнему регистру, десятичные запятые к точкам, разные тире к дефисам. Для анализа используется выравнивание Левенштейна по токенам. Сохраняются различия длиной до четырёх токенов, связанные хотя бы с одним из трёх классов признаков. С обеих сторон должны совпасть хотя бы по одному токену и суммарно не менее четырёх. На позиции с одинаковой альтернативой объединяются голоса нескольких версий. Они могут зависеть друг от друга.
+
+В `science_pages` сохранены хеши и счётчики, в `science_diffs` исходные локальные различия и смещения, в `science_decisions` визуальные решения, в `dar_science_review` история правок. Смещения относятся к тексту до исправлений. Внешние ключи для сопоставления с журналом — идентификатор различия и страницы. Публичный CSV содержит короткие выдержки. Хеш PDF взят из архивной описи. Для просмотра фрагменты PDF считывались по диапазонам байтов по указанным URL, полные контрольные суммы повторно не вычислялись.
+
+135 приоритетных расхождений выбираются из `science_diffs` условием ниже. Поле `flank` — наибольшая из длин более короткой совпадающей стороны по версиям OCR, с ограничением в 10 токенов.
+
+```sql
+(engines like 'p,t%' and original glob '*[0-9]*' and alternate glob '*[0-9]*' and length(original)<=10 and length(alternate)<=10)
+ OR (types like '%period%' and flank>=2 and original<>'' and alternate<>'' and lower(original) not glob '*[^ivxХхІі]*' and lower(alternate) not glob '*[^ivxХхІі]*' and lower(replace(replace(replace(replace(original,'Х','x'),'х','x'),'і','i'),'І','i'))<>lower(replace(replace(replace(replace(alternate,'Х','x'),'х','x'),'і','i'),'І','i')))
+ OR (types like '%relation%' and (original in ('не','нет','но','на','над','под','выше','ниже','') and alternate in ('не','нет','но','на','над','под','выше','ниже','')) and flank>=2)
+ OR (types like '%depth%' and flank>=3 and length(original)<=3 and original glob '[0-9]*' and (alternate glob '[0-9],[0-9]*' or alternate glob '[0-9].[0-9]*') and instr(original,'.')=0 and instr(original,',')=0)
+```
+
+Ещё 36 фрагментов добавлены при просмотре контекстов. При анализе подсчитывается один исход на фрагмент. S — глубина или стратиграфия, D — датировка, N — число или идентификатор, F — техническая правка, R — ссылка или реквизит, K — без замены, U — спорное чтение. В первую группу из 65 содержательных изменений входят S, D и N. При совпадении нескольких тем выбрана основная. Два чтения одной даты или разные OCR на одной странице не являются независимыми наблюдениями.
+
+```sh
+python -m experiments.preservation.science DAR/dar.sqlite PRIVATE/new-scan.sqlite
+python -m experiments.preservation.install_science DAR/dar.sqlite PRIVATE/new-scan.sqlite PRIVATE/decisions.json
+python -m experiments.preservation.publish_science DAR/dar.sqlite
+python -m catalog.page_index DAR/dar.sqlite
+```
+
+Для первого шага нужен новый выходной файл и RapidFuzz. Второй шаг применяется однократно к исходной копии базы после сверки. Приватный JSON — массив полей id, page_id, start, old, new, kind, reason, tier из журнала. Установка проверяет исходный текст, сохраняет историю, меняет рабочий текст и полнотекстовый индекс в одной транзакции. Для актуальной базы достаточно последних двух команд. Предыдущая разметка сущностей не пересчитывается.
+
 ## Сверка 17 сигналов с оригиналами
 
 [Решения со ссылками на сканы](https://egoricb.github.io/archaeo-doc-pipeline/ocr/review17.html) · [CSV](../../dar-site/ocr/preservation-review.csv)

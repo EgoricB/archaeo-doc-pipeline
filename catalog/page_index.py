@@ -10,28 +10,28 @@ from .build import CSV, SITE, read
 
 
 def visual_updates(db):
-    """Validate revised readings against the dated NER layer and the live corpus."""
+    """Check every revision against the previous body and the original NER layer."""
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    layers = []
-    for name in ("dar_visual_readings", "dar_anchor_review"):
-        if name in tables:
-            layers.append(f"SELECT page_id, recorded_at, old_body, old_hash, new_hash, new_body FROM {name}"
-                          + (" WHERE old_hash<>new_hash" if name == "dar_anchor_review" else ""))
-    if not layers:
-        return {}
-    updates = {}
-    for pid, stamp, original, old_hash, new_hash, body, expected, matches in db.execute(
-        f"""SELECT v.page_id, v.recorded_at, v.old_body, v.old_hash, v.new_hash,
-                  c.body, n.text_sha256, c.body = v.new_body
-           FROM ({" UNION ALL ".join(layers)}) v
-           LEFT JOIN corpus_ocr c USING (page_id)
-           LEFT JOIN ner_pages n USING (page_id)"""
-    ):
-        if (pid in updates or not body or not matches or hashlib.sha256(body.encode()).hexdigest() != new_hash
-                or hashlib.sha256(original.encode()).hexdigest() != old_hash
-                or old_hash != expected):
+    updates, latest = {}, {}
+    for name in ("dar_visual_readings", "dar_anchor_review", "dar_science_review"):
+        if name not in tables:
+            continue
+        condition = "WHERE v.old_hash<>v.new_hash" if name == "dar_anchor_review" else ""
+        for pid, stamp, original, old_hash, new_hash, body, baseline in db.execute(
+            f"""SELECT v.page_id, v.recorded_at, v.old_body, v.old_hash, v.new_hash,
+                       v.new_body, n.text_sha256
+                FROM {name} v LEFT JOIN ner_pages n USING (page_id) {condition}"""
+        ):
+            if (not body or hashlib.sha256(body.encode()).hexdigest() != new_hash
+                    or hashlib.sha256(original.encode()).hexdigest() != old_hash
+                    or old_hash != latest.get(pid, baseline)):
+                raise ValueError(f"Unverified text revision at {pid}")
+            updates[pid] = (updates.get(pid, (len(original),))[0], stamp)
+            latest[pid] = new_hash
+    for pid, expected in latest.items():
+        row = db.execute("SELECT body FROM corpus_ocr WHERE page_id=?", (pid,)).fetchone()
+        if not row or not row[0] or hashlib.sha256(row[0].encode()).hexdigest() != expected:
             raise ValueError(f"Unverified text revision at {pid}")
-        updates[pid] = (len(original), stamp)
     return updates
 
 
