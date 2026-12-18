@@ -13,7 +13,7 @@ def visual_updates(db):
     """Check every revision against the previous body and the original NER layer."""
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     updates, latest = {}, {}
-    for name in ("dar_visual_readings", "dar_anchor_review", "dar_science_review"):
+    for name in ("dar_visual_readings", "dar_anchor_review", "dar_science_review", "dar_queue_review"):
         if name not in tables:
             continue
         condition = "WHERE v.old_hash<>v.new_hash" if name == "dar_anchor_review" else ""

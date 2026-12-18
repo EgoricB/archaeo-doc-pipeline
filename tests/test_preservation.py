@@ -34,6 +34,31 @@ class Preservation(unittest.TestCase):
             self.assertRegex(r["pdf_sha256"], "^[a-f0-9]{64}$")
             self.assertFalse({"old_body", "new_body", "corpus_text"} & r.keys())
 
+    def test_queue(self):
+        source = (SITE / "queue-data.js").read_text(encoding="utf-8")
+        data = json.loads(source.split(" = ", 1)[1].strip().removesuffix(";"))
+        info, rows = data["info"], data["rows"]
+        counts = info["counts"]
+        self.assertEqual(sum(counts.values()), info["total"])
+        self.assertEqual((info["total"], info["pages"], info["sources"]), (56085, 11893, 349))
+        self.assertEqual(Counter(row[4] for row in rows), info["types"])
+        self.assertEqual(len({row[0] for row in rows}), len(rows))
+        changed = [r for r in rows if r[5] != r[6]]
+        self.assertEqual(len(changed), counts["fixed"])
+        self.assertEqual(len({r[1] for r in changed}), info["changed"])
+        public = read("queue")
+        self.assertEqual(len(rows), len(public))
+        for row, item in zip(rows, public):
+            self.assertEqual(row[0], int(item["id"]))
+            expected = [("'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v)
+                        for v in row[4:8]]
+            self.assertEqual(expected, [item[k].replace("\r\n", "\n") for k in ("kind","old","new","reason")])
+            self.assertLessEqual(max(map(len, row[5:7])), 140)
+            self.assertEqual(row[5] == row[6], row[4] in ("U", "K", "L"))
+            self.assertTrue(row[8].endswith("#page=" + item["pdf_page"]))
+            self.assertRegex(item["pdf_sha256"], "^[a-f0-9]{64}$")
+            self.assertFalse({"old_body", "new_body", "corpus_text"} & item.keys())
+
     def test_science_decisions(self):
         rows = read("science")
         self.assertEqual(len({r['id'] for r in rows}), 171)
