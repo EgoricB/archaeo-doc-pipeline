@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверка очереди OCR · DAR</title>
+<link rel="stylesheet" href="preservation.css">
+<style>
+.review{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.review a{display:block;color:inherit;text-decoration:none;background:var(--card);border-top:3px solid var(--ink);padding:18px}
+.review a:hover{background:#e5ebe2}
+.review b{display:block;margin:10px 0;font:normal 26px/1.2 Georgia,serif;overflow-wrap:anywhere}
+.review em{color:var(--accent);font-style:normal;text-decoration:underline;font-size:15px}
+input{font:inherit;padding:9px;border:1px solid #99aea4;border-radius:4px;background:var(--card);max-width:100%}
+.tools label{display:grid;gap:4px}
+#results article{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line);padding:20px 0;gap:14px;scroll-margin:20px}
+#results article:target,#results article.current{outline:4px solid #e5ebe2;background:#e5ebe2}
+article p{margin:8px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{padding:10px 13px;background:#efece4;font:21px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.pair div+div{background:#deebe2}
+.pair .uncertain{background:#fbe7d4}
+.pair small{font:600 13px/1.4 Arial,sans-serif;margin:0 0 4px}
+article a{font-weight:bold}article small{margin:3px 0}
+@media(max-width:750px){.review,#results article{grid-template-columns:1fr}.pair div{font-size:18px;padding:10px}.tools label{width:100%}}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+#summary>div{border-top:3px solid var(--ink);padding:14px;background:#e5ebe2}
+#summary b{display:block;font:normal 37px Georgia,serif}
+#breakdown{max-width:870px;margin:24px 0}
+#breakdown div{display:grid;grid-template-columns:1fr 88px;border-bottom:1px solid var(--line);padding:10px 0;gap:6px}
+#breakdown strong{font-variant-numeric:tabular-nums;text-align:right}
+#breakdown span{display:block;height:6px;background:#e4e6df;grid-column:1/-1}
+#breakdown i{display:block;height:6px;background:#326e5f}
+#breakdown .warn i{background:var(--accent)}
+#more{font-size:16px;background:var(--ink);color:white;padding:13px;border:0;border-radius:4px;cursor:pointer;margin:8px 18px 22px 0}
+</style>
+<script defer src="queue-data.js"></script><script defer src="queue.js"></script>
+</head><body id="top">
+<header><nav><a class="brand" href="../">DAR</a><a href="./">Качество OCR</a>
+<a href="#screen">Результаты отбора</a><a href="#journal">Решения по сканам</a>
+<a href="#method">Методика</a><a href="preservation-queue.csv" download>CSV ↓</a></nav></header>
+<main><section><div class="label">Контроль распознавания · 18 декабря 2026</div>
+<h1>Что изменилось после сверки со сканами</h1>
+<p class="lead">В одном отчёте автор насчитал 118 исследованных захоронений. В распознанном тексте их было 116. В другом отчёте глубина могильной ямы выросла при распознавании с 3,53 до 8,53 м. Эти ошибки обнаружились при разборе 56 085 расхождений OCR.</p>
+<div id="summary"></div>
+<p class="note" id="limits"></p>
+<div id="examples" class="review"></div>
+</section>
+<section id="screen"><div class="label">Автоматическое сравнение и визуальная проверка</div>
+<h2>Судьба каждого расхождения</h2>
+<p id="source"></p><div id="breakdown"></div>
+<p class="note">Каждому сигналу присвоен один итог. Несколько вариантов одного места могут относиться к разным строкам. Число сигналов нельзя использовать как число ошибок или долю ошибок во всём корпусе.</p>
+</section>
+<section id="journal"><div class="label">Выборка для визуальной проверки</div>
+<h2>Что прочитано на оригиналах</h2>
+<p id="totals"></p>
+<div class="tools">
+<label>Результат<select id="kind"></select></label>
+<label>Номер дела или слово<input type="search" id="search" placeholder="Например, слой"></label>
+<a href="#journal" id="reset">Сбросить</a></div>
+<p id="count" role="status"></p><div id="results"></div>
+<noscript><a href="preservation-queue.csv">Открыть решения в CSV</a></noscript>
+<button type="button" id="more" hidden>Ещё 30 решений</button><a href="#journal">К фильтрам ↑</a>
+</section>
+<section id="method"><div class="label">Как читать результаты</div><h2>От скана до правки</h2>
+<p>После <a href="science.html">первой сверки 171 фрагмента</a> для каждого дела заново получили PDF из архива ИА РАН. Сверили контрольные суммы файлов с описью и повторно прочитали страницы локальным Tesseract. По совпадающим словам и символам определили примерное положение спорных мест.</p>
+<p id="localization"></p>
+<p>Для дополнительного просмотра Codex отбирал, в частности, несовпадающие измерения, числа, даты, номера, отрицания и связи слоёв, если повторное распознавание поддержало альтернативу. Проверка проводилась по изображению фрагмента с соседними словами. На сайт вынесены короткие чтения. Ссылки открывают страницы по счёту PDF. Пробелы, переносы, единицы измерения и римские цифры местами нормализованы.</p>
+<p class="limit">Согласие автоматических чтений может отражать общую ошибку. Особенно сложны таблицы со смещёнными колонками, рукописные вставки и утраченные строки. Неразрешённые места сохранены в локальной очереди. Без независимой разметки нельзя оценить абсолютную точность или полноту исправлений. Правки передают чтение источника. Проверка археологических выводов автора требует отдельного исследования.</p>
+<p>В базе сохранены версии до и после изменений. Извлечение сущностей относится к предыдущему слою текстов.</p>
+<nav><a href="preservation-queue.csv">Журнал CSV ↓</a><a href="science.html">Первый отбор</a>
+<a href="https://github.com/EgoricB/archaeo-doc-pipeline/tree/main/experiments/preservation">Код и условия отбора</a>
+<a href="#top">Наверх ↑</a></nav></section></main></body></html>
