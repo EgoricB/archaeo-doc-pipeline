@@ -8,6 +8,7 @@ import re
 import shutil
 import sqlite3
 import burial95
+import zelentsova
 from contextlib import closing
 
 HERE = Path(__file__).resolve().parent
@@ -170,6 +171,7 @@ def render(db, public, private):
     html = html.replace('<!--private-->', '<a download href="experiment.sqlite">SQLite</a>')
     (private / 'index.html').write_text(html, encoding='utf-8')
     burial95.export(db, public, private)
+    zelentsova.export(db, public, private)
     print({name: len(v) for name, v in data.items()})
 
 
@@ -190,6 +192,7 @@ def install(archive, experiment):
             assert hashlib.sha256(texts[ref['page']].encode()).hexdigest() == ref['reading_sha256']
         save(db, data)
         burial95.save(db, detail, archive=True)
+        zelentsova.save(db)
 
 
 if __name__ == '__main__':

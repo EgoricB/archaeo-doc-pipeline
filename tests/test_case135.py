@@ -43,6 +43,20 @@ class Case135Test(unittest.TestCase):
         self.assertNotIn("mal95", {contexts[k] for k in outcomes["date"]["parallels"].split(",")})
         self.assertEqual(contexts["early"], contexts["p57"])
 
+    def test_zelentsova(self):
+        js = (SITE / "z21-data.js").read_text(encoding="utf-8")
+        data = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))
+        with (SITE / "z21-matrix.csv").open(encoding="utf-8-sig", newline="") as src:
+            header, *rows = csv.reader(src, delimiter=";")
+        self.assertEqual(data["rows"], rows)
+        self.assertEqual(header[1:], [c["column_no"] for c in data["columns"]])
+        values = [v for row in rows for v in row[1:]]
+        self.assertEqual((len(values), values.count(""), values.count("х"), values.count("ж")),
+                         (638, 419, 6, 1))
+        trio = [r[0] for r in rows if all(r[i].isdecimal() for i in [2,3,18])]
+        self.assertEqual(len(trio), 11)
+        self.assertTrue({"Мал95","Гор 95"} <= set(trio))
+
     def test_scientific_edition(self):
         js = (SITE / "atlas.js").read_text(encoding="utf-8")
         atlas = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблица Зеленцовой · Эксперимент с данными · DAR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="z21.css">
+  <script defer src="z21-data.js"></script>
+  <script defer src="z21.js"></script>
+</head>
+<body id="top">
+<header><nav class="wrap"><a class="brand" href="index.html">DAR</a><a href="index.html">Дело № 135</a>
+<a href="burial-95.html#typology">Типология лунниц</a><a href="burial-95.html#review">Погребение № 95</a><a href="#method">Метод и данные</a></nav></header>
+<main class="wrap">
+<section>
+  <div class="label">Эксперимент с данными &nbsp; / &nbsp; О. В. Зеленцова, 2021</div>
+  <h1>Сочетания украшений</h1>
+  <p class="lead">В 11 из 29 строк одновременно указаны головные жгуты, боковой ремень и височные кольца муромского типа. Среди них — «Мал95».</p>
+  <div class="links"><a href="https://archaeolog.ru/media/books_2021/zelencova_sb_2021.pdf#page=61">Оригинал · с. 61 ↗</a><a href="z21-matrix.csv" download>Матрица CSV ↓</a><a href="z21-columns.csv" download>Словарь граф CSV ↓</a></div>
+  <noscript>Для сравнения строк включите JavaScript или скачайте матрицу.</noscript>
+  <div class="tools">
+    <button id="all" aria-pressed="true">Все строки</button>
+    <button id="trio" aria-pressed="false">Сочетание из «Мал95»</button>
+    <button id="marks" aria-pressed="false">Со знаками «х» или «ж»</button>
+    <select id="column" aria-label="Подсветить графу"></select>
+  </div>
+  <div class="key"><b id="count" aria-live="polite"></b><span>Число в таблице</span><span>Буквенная отметка</span>Пусто — нет записи</div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Матрица с прокруткой">
+    <table aria-label="Таблица 1. Строки в порядке публикации"><thead id="head"></thead><tbody id="grid"></tbody></table>
+  </div>
+  <p class="note">Выберите номер строки, чтобы прочитать её целиком. Нажмите номер графы для подсветки и расшифровки.</p>
+  <div id="reading" class="panel" aria-live="polite"></div>
+</section>
+<section id="method">
+  <div class="label">Проверка данных</div>
+  <h2>Границы сравнения</h2>
+  <p>В исходной таблице 29 строк и 22 графы. В 212 ячейках стоят числа, в шести — «х», в одной — «ж». Ещё 419 ячеек пусты. При отборе сочетания учитываются только строки с числами в графах 2, 3 и 18. Пустая ячейка не доказывает отсутствия находки.</p>
+  <p class="limit">В легенде напечатано «201 – монеты». Какой графе соответствует эта подпись, не установлено. У граф 21 и 22 нет надёжной расшифровки. Названия остальных граф приведены в сокращённой форме.</p>
+  <div class="two">
+    <article><h3>Мал95 · восемь колец</h3><p>Графа 18 даёт восемь. В полевой описи указаны обломки двух височных групп без общего числа. Строку «Гор 95» учитываем отдельно.</p><a href="burial-95.html#compare-mal95">Сверить с описью →</a></article>
+    <article><h3>№ 57 · сколько жгутов?</h3><p>В графе 2 стоит единица. В описании Подболотьевского погребения № 57 указаны два жгута. Принцип счёта в таблице требует уточнения. Исходное значение сохранено.</p><a href="https://archaeologie.pro/download/23/11.pdf#page=10">Зеленцова, Сапрыкина, 2018, с. 222 ↗</a></article>
+  </div>
+  <p>Выборка собрана для изучения лунничных височных колец. Частота сочетания в ней не показывает его распространённость среди всех погребений. Для 51 лунницы опубликована отдельная <a href="burial-95.html#typology">типология по промерам</a>. Строкам этой таблицы группы автоматически не присваивались.</p>
+  <p class="note">Источник — О. В. Зеленцова. <a href="https://archaeolog.ru/media/books_2021/zelencova_sb_2021.pdf#page=57">Лунничные височные кольца в уборе поволжских финнов</a>. М., ИА РАН, 2021. С. 57–67, табл. 1. DAR перенёс значения по координатам символов в PDF и сверил их с изображением таблицы. Сравнение граф выполнил DAR.</p>
+</section></main>
+<footer><div class="wrap"><a href="#top">Наверх ↑</a><a href="burial-95.html">К реконструкции № 95</a></div></footer>
+</body></html>
