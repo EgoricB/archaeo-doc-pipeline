@@ -252,7 +252,7 @@ def build(offline=None):
         )
         for section in ("map", "people", "relations", "case-135"):
             html = html.replace(
-                f'href="{section}/"', f'href="https://egoricb.github.io/archaeo-doc-pipeline/{section}/"'
+                f'href="{section}/', f'href="https://egoricb.github.io/archaeo-doc-pipeline/{section}/'
             )
         offline.write_text(html, encoding="utf-8")
     return len(rows)

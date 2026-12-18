@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import burial95
 from contextlib import closing
 
 HERE = Path(__file__).resolve().parent
@@ -168,12 +169,14 @@ def render(db, public, private):
     html = html.replace('href="LOCAL"', 'href="../index.html"')
     html = html.replace('<!--private-->', '<a download href="experiment.sqlite">SQLite</a>')
     (private / 'index.html').write_text(html, encoding='utf-8')
+    burial95.export(db, public, private)
     print({name: len(v) for name, v in data.items()})
 
 
 def install(archive, experiment):
     with closing(sqlite3.connect(experiment.resolve().as_uri() + '?mode=ro', uri=True)) as src:
         data = assemble(src)
+        detail = burial95.assemble(src)
     with closing(sqlite3.connect(archive.resolve().as_uri() + '?mode=rw', uri=True)) as db, db:
         db.execute('BEGIN IMMEDIATE')
         assert db.execute('SELECT received_sha256 FROM reports WHERE serial=135').fetchone()[0] == SHA
@@ -186,6 +189,7 @@ def install(archive, experiment):
         for ref in data['sources']:
             assert hashlib.sha256(texts[ref['page']].encode()).hexdigest() == ref['reading_sha256']
         save(db, data)
+        burial95.save(db, detail, archive=True)
 
 
 if __name__ == '__main__':

@@ -9,6 +9,8 @@
 [Малышевский могильник · Дело № 135](https://egoricb.github.io/archaeo-doc-pipeline/case-135/)
 сопоставляет 35 описаний погребений, 654 строки описи и выводы отчёта 1947 года.
 Карточки различают наблюдения, трактовки в источнике и комментарий DAR.
+[Погребение № 95](https://egoricb.github.io/archaeo-doc-pipeline/case-135/burial-95.html)
+связывает полевое описание и 26 строк описи с планом и фотографией из дела № 147.
 [Код и условия эксперимента](experiments/case135/README.md).
 
 Отправная точка — полевые отчёты из [архива ИА РАН](https://archaeolog.ru/pub/elektronnye-polevye-otchety).

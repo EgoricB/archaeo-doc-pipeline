@@ -1,0 +1,62 @@
+h1{font-size:clamp(42px,6vw,74px)}
+.intro{padding-bottom:30px}
+.facts,.columns,.toolbar,.workspace,.dossier dl{display:grid;gap:14px}
+.facts{grid-template-columns:repeat(4,1fr);margin:26px 0}
+.facts div{font-size:15px;background:#e6ebe2;border-top:2px solid currentColor;padding:15px 18px}
+.facts b{display:block;font:normal clamp(20px,2.1vw,27px) Georgia,serif;margin-top:6px;overflow-wrap:anywhere}
+.source{display:inline-block;font-size:14px;white-space:nowrap;margin-right:8px;line-height:1.75}
+.workspace{grid-template-columns:0.87fr 1.13fr;gap:24px;align-items:start}
+.workspace>*{min-width:0}
+figure{margin:0;position:sticky;top:10px}
+svg{display:block;width:100%;max-height:76vh;border:1px solid var(--line);border-radius:8px;background:var(--page)}
+svg text{font:600 14px Arial,sans-serif;fill:currentColor;stroke:none}
+svg tspan{font-size:13px;font-weight:400}
+svg g{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+svg .guide{stroke-dasharray:3 3;stroke-width:1.2}
+svg [data-zone]{cursor:pointer;pointer-events:bounding-box}
+svg [data-zone]:hover,svg [aria-pressed=true],svg [data-zone]:focus{color:var(--rust);stroke-width:2.6}
+svg [aria-pressed=true] text{text-decoration:underline;text-underline-offset:3px}
+svg [aria-pressed=true] .guide{stroke-dasharray:none;stroke-width:2}
+.compass,figcaption,dt,.toolbar label,#found{color:var(--soft)}
+figcaption{font-size:14px;margin:12px 0;line-height:1.45}
+.dossier{border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:7px;background:var(--page);padding:24px}
+.dossier h3{margin:10px 0;font-size:32px}
+.dossier .choices{margin:13px 0;display:flex;flex-wrap:wrap}
+.dossier button{padding:9px 11px}
+.dossier p{font-size:16px;line-height:1.5}
+.status{background:var(--paper);padding:4px 10px;border-radius:4px;font-size:14px;display:inline-block}
+.level0{color:#145944}.level1{color:#80501a}.level2{color:#374d79}.level3{color:#923e23}
+.dossier dl{grid-template-columns:1fr 1fr;border-block:1px solid var(--line);padding:14px 0;margin:16px 0}
+dd{font-size:15px;line-height:1.45;margin:2px 0 0}
+dt,.toolbar label,#found{font-size:14px}
+.paging{display:flex;justify-content:space-between}
+.toolbar{grid-template-columns:1.6fr 1fr 1fr auto;align-items:end}
+.toolbar select,.toolbar input{display:block;width:100%;margin-top:5px;height:42px}
+.scroll{max-height:610px}
+th,td{text-align:left;line-height:1.45}
+td:first-child,th:first-child{min-width:80px}
+td:first-child a{white-space:nowrap}
+.columns{grid-template-columns:repeat(3,1fr);margin:20px 0 0;gap:22px}
+details summary{font:23px Georgia,serif}
+details .links{margin-bottom:10px}
+#privateAlbum img{width:100%;height:auto}
+#map95,#zoneTitle,details{scroll-margin:20px}
+@media(max-width:940px){
+  .facts,.toolbar{grid-template-columns:repeat(2,1fr)}
+  .workspace{gap:12px}
+}
+@media(max-width:780px){
+  .workspace,.columns{grid-template-columns:1fr}
+  figure{position:static}
+  svg{max-height:none;max-width:480px;margin:auto}
+  .dossier{padding:16px}
+  .columns{gap:6px}
+}
+@media(max-width:540px){
+  .toolbar,.dossier dl{grid-template-columns:1fr}
+  .facts{gap:6px}
+  .facts div{padding:10px;font-size:13px}
+  .facts b{font-size:18px}
+  .dossier h3{font-size:27px}
+  .dossier button{font-size:14px}
+}

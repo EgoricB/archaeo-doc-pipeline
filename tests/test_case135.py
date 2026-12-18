@@ -8,6 +8,29 @@ SITE = Path(__file__).resolve().parents[1] / "dar-site" / "case-135"
 
 
 class Case135Test(unittest.TestCase):
+    def test_burial95(self):
+        js = (SITE / "b95-data.js").read_text(encoding="utf-8")
+        data = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))
+        self.assertEqual([(r["album"], r["album_serial"]) for r in data["links"]],
+                         [(147, 145), (136, 136)])
+        rows = data["finds"]
+        keys = {r["key"] for r in rows}
+        self.assertEqual([r["item"] for r in rows], [""] + [str(k) for k in range(320, 346)])
+        self.assertEqual({p for r in rows for p in r["paragraph"].split(",")},
+                         {str(n) for n in range(1, 15)})
+        self.assertEqual({r["key"] for r in rows if r["match"] == "Открыто"}, {"pot","337","338"})
+        with (SITE / "b95-evidence.csv").open(encoding="utf-8-sig", newline="") as src:
+            evidence = list(csv.DictReader(src, delimiter=";"))
+        pages = {s["ref"]:s for s in data["sources"]}
+        for r in evidence:
+            self.assertEqual(pages[r["ref"]]["url"], r["url"])
+        for ref in ("147-27", "147-38"):
+            self.assertEqual({r["entry"] for r in evidence if r["scope"] == "find"
+                              and r["ref"] == ref}, keys)
+        with (SITE / "burials.csv").open(encoding="utf-8-sig", newline="") as src:
+            burial = next(r for r in csv.DictReader(src, delimiter=";") if r["id"] == "95")
+        self.assertEqual(set(burial["items"].split(",")), keys - {"pot"})
+
     def test_scientific_edition(self):
         js = (SITE / "atlas.js").read_text(encoding="utf-8")
         atlas = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))

@@ -49,8 +49,9 @@
     const refs = cross ? '<details open><summary>Сверка с описью · выбранные строки</summary><div class="scroll"><table><thead><tr><th>Опись</th><th>Ключевое слово</th><th>Под №</th><th>Основание</th><th>PDF</th></tr></thead><tbody>' + cross +
       '</tbody></table></div><small>Показаны опорные записи, включая спорные сопоставления. Номера в графе «Под №» следуют описи. Прочерк означает отсутствие надёжной привязки.</small></details>' :
       '<p class="limit">В описи не найдена явная ссылка на этот номер.</p>';
-    $("record").innerHTML = '<div class="panel dossier">' + heading + geo + '<div class="parts">' + detail +
-      '</div>' + refs + other + '<div class="links">' + outside + '</div></div>';
+    const extra = r.id === "95" ? '<p class="limit"><a href="burial-95.html"><b>План погребения № 95 и все 26 строк описи ↗</b></a><br>Описание в деле № 135, чертёж и фотография в альбоме № 147</p>' : '';
+    $("record").innerHTML = '<div class="panel dossier">' + heading + extra + geo + '<div class="parts">' + detail +
+      '</div>' + (extra ? refs.replace("details open", "details").replace("выбранные строки","26 строк") : refs) + other + '<div class="links">' + outside + '</div></div>';
   }
 
   function draw() {

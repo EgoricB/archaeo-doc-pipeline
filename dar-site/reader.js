@@ -17,6 +17,9 @@ const pageReader = (() => {
   };
   function card(r, values) {
     const link = $("toPages"), doc = index?.docs[r.serial];
+    const relevant = [135,145].includes(r.serial);
+    if ($("toBurial95")) $("toBurial95").hidden = !relevant;
+    if (relevant) values.push(["Сопоставление DAR", "По содержанию альбом № 147 относится к отчёту № 135. Каталожные ссылки сохранены."]);
     link.hidden = !doc;
     if (!doc) return;
     const dup = rows.find(v => v.serial === doc.duplicate);
@@ -129,7 +132,7 @@ const pageReader = (() => {
     $("biblioPage").href = "bibliography/index.html#reports/dar/" + r.serial;
     $("scan").href = url(r,j);
     $("sheetLink").href = "#pages/" + r.serial + "/" + j;
-    $("caseCheck").hidden = r.serial !== 135;
+    $("caseCheck").hidden = ![135,145].includes(r.serial);
     text("sheetType", "Страница " + j + " · " + types[p[0]]);
     text("sheetStatus", [status(p),p[1] >= 0 && fmt(p[1]) + " знаков OCR",
       (p[2]&2) && "Возможный шум в черновике",(p[2]&4) && "Расхождение типов"].filter(Boolean).join(" · "));
