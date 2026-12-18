@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 страниц по оригиналам · DAR</title>
+<link rel="stylesheet" href="preservation.css">
+<style>
+article{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns: minmax(175px,1fr) 3.2fr;gap:12px 28px}
+article:target{background:#e5ebe2;outline:6px solid #e5ebe2}
+article h3{margin:0 0 7px;font-size:26px}
+article a{font-size:15px}article p{margin:7px 0 0;max-width:76ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{padding:10px 15px;background:#efece4;font:21px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.pair div+div{background:#deebe2}
+.pair small{font:600 13px/1.4 Arial,sans-serif;margin:0 0 4px}
+section{padding:35px 0 18px}.cards a{font-weight:bold}.cards small{font-weight:400}
+#critical .cards{margin-bottom:20px}
+@media(max-width:700px){article{display:block}.pair{margin-top:12px}.pair div{font-size:18px;padding:10px}article small{margin:5px 0}}
+</style></head>
+<body id="top"><header><nav><a class="brand" href="../">DAR</a><a href="./">Качество OCR</a>
+<a href="preservation.html#archive">Как отбирали страницы</a><a href="#context">Пропуски рядом</a><a href="preservation-review.csv" download>Скачать CSV ↓</a></nav></header>
+<main><section>
+<div class="label">Сверка по сканам ИА РАН · 18 декабря 2026</div>
+<h1>Когда ошибка OCR меняет научный смысл</h1>
+<p class="lead">Был ли вал разделён на слои? В деле № 199 одна буква изменила ответ. Ещё в двух делах пропало явное указание на отсутствие слоя или датирующих находок.</p>
+<div class="cards">
+<a href="#critical"><b>3</b>Изменения смысла<small>Одна инверсия и два утраченных отрицания</small></a>
+<a href="#damage"><b>6</b>Искажения слов<small>Признаки предметов и оговорки автора</small></a>
+<a href="#split"><b>3</b>Границы слов<small>Склейки и переносы</small></a>
+<a href="#false"><b>5</b>Ложные сигналы<small>Отрицание в оригинале отсутствует</small></a>
+</div>
+<p>Codex сверил с изображениями 17 отмеченных мест в 16 делах и прочитал соседние строки. На 16 страницах исправлен текст, включая правки рядом с ложными сигналами. В деле № 94 проверенная фраза уже была верна.</p>
+<p class="note">Выборка целевая. По ней нельзя судить о частоте ошибок во всём корпусе. Полная построчная вычитка этих листов и независимая проверка человеком не проводились. Номера страниц соответствуют PDF. Знак ↵ обозначает перенос, многоточие сокращает цитату, скобки ⟦ ⟧ отмечают редакторскую помету.</p>
+</section>
+<section id="critical"><div class="label">3 из 17</div><h2>Где изменилось содержание</h2>
+<article id="p0185-0017"><div>
+<h3>Дело № 199 · с. 17</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20199.pdf#page=17" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не разделенную на»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>но разделенную</div><div><small>По скану</small>не разделенную</div></div>
+<p><strong>Смысл противоположен.</strong> Массив вала однороден и не разделён на отдельные слои. Чтение «но» утверждало обратное. У второй буквы видна перекладина, как у «е» в соседнем слове «разделенную».</p></div></article>
+<article id="p0122-0032"><div>
+<h3>Дело № 123 · с. 32</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20123.pdf#page=32" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «нет он нарупен»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>слоя нот</div><div><small>По скану</small>слоя нет</div></div>
+<p><strong>Отрицание утрачено.</strong> На перечисленных участках третьего слоя нет. Автор связывает нарушение слоя с ямами второго слоя. Речь идёт только об этих участках.</p></div></article>
+<article id="p0190-0045"><div>
+<h3>Дело № 205 · с. 45</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20205.pdf#page=45" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не имее непосредственно»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>мы но имее</div><div><small>По скану</small>мы не имее</div></div>
+<p><strong>Отрицание утрачено.</strong> В собранных материалах нет непосредственно датирующих предметов. Это ограничение датировки. Окончание «имее» на скане сохранено без добавления буквы.</p></div></article>
+<a href="#top">К сводке ↑</a></section>
+<section id="damage"><div class="label">6 из 17</div><h2>Какие слова исказил OCR</h2>
+<p>Точный поиск по словам здесь ненадёжен. Контекст позволяет понять авторскую мысль. Оснований утверждать, что вывод стал противоположным, нет.</p><article id="p0024-0016"><div>
+<h3>Дело № 25 · с. 16</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2025.pdf#page=16" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «судяпо уцелевшим следам»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>суда по уцелевшим следам</div><div><small>По скану</small>судя по уцелевшим следам</div></div>
+<p>Автор выводит способ изготовления орудий из сохранившихся следов. Из-за одной буквы потерялось указание на основание вывода.</p></div></article>
+<article id="p0024-0048"><div>
+<h3>Дело № 25 · с. 48</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2025.pdf#page=48" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «возможно что пощечик»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>Зозможно</div><div><small>По скану</small>Возможно</div></div>
+<p>Автор высказывает предположение о дощечках над мехом. На этом листе фраза обрывается. Продолжение не достраивали.</p></div></article>
+<article id="p0040-0025"><div>
+<h3>Дело № 44 · с. 25</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2044.pdf#page=25" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «без орнамента 8»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>17 бөз орнамента</div><div><small>По скану</small>17 без орнамента</div></div>
+<p>Отдельная группа из 17 фрагментов без орнамента. Исправлена буква. Цифры перечня сохранены без арифметической реконструкции.</p></div></article>
+<article id="p0064-0012"><div>
+<h3>Дело № 67 · с. 12</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2067.pdf#page=12" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «без орнамента 33»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>30 … бөз орнамента</div><div><small>По скану</small>30 … без орнамента</div></div>
+<p>Отсутствие орнамента относится к 30 обломкам. Следующая группа с сетчатым орнаментом описана отдельно.</p></div></article>
+<article id="p0152-0034"><div>
+<h3>Дело № 155 · с. 34</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20155.pdf#page=34" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «свидетельствуето том что»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>могила . 5 овидетельствует</div><div><small>По скану</small>могила № 5 свидетельствует</div></div>
+<p>Автор связывает могилу № 5 на XI площади с распространением средневекового некрополя. Восстановлены номерной знак, связка и чтение слова «некрополь».</p></div></article>
+<article id="p0237-0047"><div>
+<h3>Дело № 251 · с. 47</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20251.pdf#page=47" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «вероятно чтобы число»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>Еще менее зероятно</div><div><small>По скану</small>Еще менее вероятно</div></div>
+<p>Число колонн свыше пяти автор считает ещё менее вероятным. Это сравнительная оценка, точное число из неё не следует. В соседней фразе исправлено «не фасаде» на «на фасаде».</p></div></article>
+<a href="#top">К сводке ↑</a></section>
+<section id="split"><div class="label">3 из 17</div><h2>Где подвели пробелы и переносы</h2>
+<article id="p0151-0051"><div>
+<h3>Дело № 154 · с. 51</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20154.pdf#page=51" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «несомненно для круглой»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>ройнесомненно</div><div><small>По скану</small>рой несомненно</div></div>
+<p>Конец слова «которой» слился с наречием. Автор различает оговорку «быть может» и уверенное суждение. Зачёркнутое слово опущено.</p></div></article>
+<article id="p0161-0080"><div>
+<h3>Дело № 163 · с. 80</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20163.pdf#page=80" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «судяпо крупным размерам»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>су– ↵ дя по крупным размерам</div><div><small>По скану</small>су- ↵ дя по крупным размерам</div></div>
+<p>Перенос прервал автоматический поиск. Размеры служат автору основанием для определения пола. Само определение здесь не проверялось.</p></div></article>
+<article id="p0206-0124"><div>
+<h3>Дело № 219 · с. 124</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20219.pdf#page=124" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «свидетельствуето захоронении в»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>чво свидетельствуето</div><div><small>По скану</small>что свидетельствует о</div></div>
+<p>Положение нижней челюсти служит автору основанием для вывода о захоронении в гробовище. Пробел отделяет предлог от глагола.</p></div></article>
+<a href="#top">К сводке ↑</a></section>
+<section id="false"><div class="label">5 из 17</div><h2>Где отрицания не было</h2>
+<article id="p0011-0013"><div>
+<h3>Дело № 12 · с. 13</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2012.pdf#page=13" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не основную массу»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>на основную массу</div><div><small>По скану</small>на основную массу</div></div>
+<p>Оба движка предложили «не». Предлог «на» в DAR верен. Исправлены соседние слова об основной массе керамики.</p></div></article>
+<article id="p0096-0030"><div>
+<h3>Дело № 94 · с. 30</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%2094.pdf#page=30" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не восток от»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>На восток от городища</div><div><small>По скану</small>На восток от городища</div></div>
+<p>Оба движка предложили «не». Направление в DAR совпало со сканом. Страница оставлена без изменений.</p></div></article>
+<article id="p0260-0028"><div>
+<h3>Дело № 279 · с. 28</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20279.pdf#page=28" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не на одном»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>здесь же</div><div><small>По скану</small>здесь же</div></div>
+<p>Оба движка предложили «не». В DAR частица уже была верна. Ниже пропущена отдельная строка с количеством находок.</p></div></article>
+<article id="p0325-0019"><div>
+<h3>Дело № 342 · с. 19</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20342.pdf#page=19" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «ни сло толщиною»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>ни сло</div><div><small>По скану</small>верх- ↵ ний слой</div></div>
+<p>«Ни» появилось при потере начала слова на предыдущей строке. Здесь назван верхний слой. Отрицания нет. В том же описании пострадали измерения.</p></div></article>
+<article id="p0370-0026"><div>
+<h3>Дело № 390 · с. 26</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20390.pdf#page=26" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+<small>Сигнал OCR · «не сношения античных»</small></div><div>
+<div class="pair"><div><small>Было в DAR</small>Торгоне сношения</div><div><small>По скану</small>Торговые сношения</div></div>
+<p>Движки выделили ложное «не» внутри названия работы Т. Н. Книпович. Восстановлена ссылка в форме отчёта. Это библиографическая запись.</p></div></article>
+<a href="#top">К сводке ↑</a></section>
+<section id="context"><div class="label">Отдельно от 17 сигналов</div><h2>Что пропало в соседних строках</h2><p>Две дополнительные правки меняют количественные данные. Ещё одно значение остаётся спорным. В обоих делах сам сигнал об отрицании был ложным.</p><article id="p0260-0028-ctx1"><div>
+<h3>Дело № 279 · с. 28</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20279.pdf#page=28" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+</div><div>
+<div class="pair"><div><small>Было в DAR</small>еще → 25-2 квадрат</div><div><small>По скану</small>еще 3. /33/. → 25-й квадрат</div></div>
+<p><strong>Исправлено по скану.</strong> В квадрате 24 после трёх гвоздей под № 25 указаны ещё три с обозначением /33/. Направление читается неуверенно и отмечено в тексте.</p></div></article>
+<article id="p0325-0019-ctx1"><div>
+<h3>Дело № 342 · с. 19</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20342.pdf#page=19" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+</div><div>
+<div class="pair"><div><small>Было в DAR</small>1,00 нетро</div><div><small>По скану</small>1,60 метра</div></div>
+<p><strong>Исправлено по скану.</strong> Глубина слоёв селищ указана с учётом рукописной правки. Это максимальная глубина всех слоёв.</p></div></article>
+<article id="p0325-0019-ctx2"><div>
+<h3>Дело № 342 · с. 19</h3><a href="https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20342.pdf#page=19" target="_blank" rel="noopener">Оригинал ИА РАН ↗</a>
+</div><div>
+<div class="pair"><div><small>Было в DAR</small>толщиною до ,</div><div><small>По скану</small>до ⟦0,35 см.?⟧</div></div>
+<p><strong>Чтение спорное.</strong> Вписанное от руки значение для верхнего слоя выпало. Чтение предварительное. Для расчётов его использовать нельзя.</p></div></article>
+<p class="note">Сверены контрольные суммы всех 16 PDF с описью корпуса. В CSV для каждого сигнала приведены адрес оригинала, SHA-256, исходное сочетание двух OCR, решение и дополнительные наблюдения. В локальной базе сохранены версии до и после правки. Исходные оценки CER и WER относятся к отдельной контрольной выборке.</p>
+<nav><a href="#top">К сводке ↑</a><a href="preservation-review.csv">17 решений в CSV ↓</a><a href="preservation.html">Исходный эксперимент</a></nav>
+</section></main></body></html>
