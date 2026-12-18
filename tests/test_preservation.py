@@ -1,0 +1,57 @@
+import csv
+import json
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1] / "dar-site" / "ocr"
+
+
+def read(part):
+    with (SITE / ("preservation-" + part + ".csv")).open(encoding="utf-8-sig", newline="") as src:
+        return list(csv.DictReader(src, delimiter=";"))
+
+
+class Preservation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        raw = (SITE / "preservation-data.js").read_text(encoding="utf-8")
+        cls.d = json.loads(raw.split(" = ", 1)[1].strip().removesuffix(";"))
+
+    def test_counts(self):
+        rows = read("pages")
+        self.assertEqual(len(rows),930)
+        self.assertEqual(len({r["page_id"] for r in rows if not r["page_id"].startswith("S")}),534)
+        for k,agg in self.d["totals"].items():
+            data = [r for r in rows if r["sample"]+"_"+r["method"] == k]
+            if not data:
+                continue
+            self.assertEqual(len(data),self.d["counts"][k])
+            for what in ("char","word","strict","sentence","digit","measure","neg","neg_ctx","modal_ctx"):
+                for field,value in agg[what].items():
+                    self.assertEqual(sum(int(r[what+"_"+field]) for r in data),value)
+        a,b = self.d["totals"]["audit12_current"], self.d["totals"]["audit12_dar16"]
+        self.assertEqual((a["measure"]["hit"],a["measure"]["n"]),(30,37))
+        self.assertEqual(sum(b["char"][v] for v in ("ins","delete","sub")),739)
+        self.assertEqual(self.d["totals"]["without135_dar16"],self.d["totals"]["without135_current"])
+
+    def test_archive(self):
+        coverage = self.d["coverage"]
+        self.assertEqual(sum(c["pages"] for c in coverage),22118)
+        self.assertEqual(sum(c["paired"] for c in coverage),14605)
+        for r in read("pairs"):
+            self.assertLessEqual(int(r["retained"]),int(r["overlap"]))
+            self.assertLessEqual(int(r["overlap"]),min(int(r["left_n"]),int(r["right_n"])))
+        signals=read("signals")
+        self.assertEqual(len({r["page_id"] for r in signals}),898)
+        self.assertEqual(len({r["page_id"] for r in signals if r["anchor"]=="1"}),17)
+        self.assertEqual(set(signals[0]),{"page_id","code","kind","feature","delta","anchor"})
+
+    def test_controlled(self):
+        for style,groups in self.d["by_mode"].items():
+            overall = self.d["totals"][style+"_tesseract"]["claim"]
+            for field,value in overall.items():
+                self.assertEqual(sum(r[field] for r in groups.values()),value)
+            self.assertEqual(overall["fact"]+overall["wrong"]+overall["abstain"],120)
+        self.assertEqual(self.d["totals"]["degraded_tesseract"]["claim"]["loose_false"],8)
+        m=self.d["totals"]["medium_tesseract"]["claim"]
+        self.assertEqual((m["complete"],m["flexible"]),(114,120))
