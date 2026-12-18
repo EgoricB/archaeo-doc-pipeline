@@ -9,6 +9,16 @@
 
 ## Погребение № 95 и связь с альбомом
 
+[Проверка датировки и интерпретации](https://egoricb.github.io/archaeo-doc-pipeline/case-135/burial-95.html#review)
+отделена от утверждений полевого отчёта. Таблицы `dar95_literature`, `dar95_parallels`
+и `dar95_assessment` собираются из одноимённых по смыслу файлов
+`literature95.psv`, `parallels95.psv`, `assessment95.psv`. Поле `work` указывает на публикацию,
+`locator` на печатную страницу или раздел, `pdf_page` на страницу файла от обложки.
+`records` и `refs` связывают наблюдения с описью и страницами архивных дел.
+Для подсчёта разных погребений используется `context`. Исключаем `mal95` (сам объект),
+`malseries` (обзор) и `method` (типология). Внешние комплексы связаны общей
+историографией. Их число не измеряет вероятность датировки.
+
 [Интерактивная сверка](https://egoricb.github.io/archaeo-doc-pipeline/case-135/burial-95.html)
 опирается на [описание](https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20135.pdf#page=35)
 и [опись](https://archaeolog.ru/media/reports/%D0%A0-1_%E2%84%96%20135.pdf#page=62).

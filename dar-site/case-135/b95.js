@@ -95,20 +95,43 @@
     '</summary><div class="columns"><div><b>Свидетельства</b><p>' + a.evidence + '</p></div><div><b>Интерпретация</b><p>' +
     a.interpretation + '</p></div><div><b>Ограничения</b><p>' + a.limits + '</p></div></div><div class="links">' +
     list(a.records).map(k => attr(byKey.get(k))).join(" ") + '</div><div>' + citations(list(a.pages)) + '</div></details>').join("");
+  const books = new Map(case95.literature.map((b,i) => [b.id, {...b, n:i+1}]));
+  const short = {p57:"№ 57", early:"Даты № 57", ch7:"Чулковское № 7", p154:"Монеты № 154",
+    oka8:"Правобережье № 8", oka11:"Правобережье № 11", status:"Парадный убор",
+    tradition:"Жгуты", type:"Типология", mal95:"Строка Мал95", synthesis:"Сводка 1987 года"};
+  const studies = new Map(case95.parallels.map((v,i) => [v.id, {...v, n:i+1}]));
+  const paper = (url, name) => '<a target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(name) + ' ↗</a>';
+  $("assessment95").innerHTML = case95.assessment.map(v =>
+    '<article><div class="label">' + esc(v.question) + '</div><h3>' + esc(v.verdict) + '</h3><p>' + esc(v.reason) +
+    '</p><div class="links">' + list(v.parallels).map(k => '<a href="#compare-' + k + '" title="' +
+      esc(studies.get(k).title) + '">' + short[k] + '</a>').join("") +
+    '</div><div>' + citations(list(v.refs)) + '</div></article>').join("");
+  $("parallels95").innerHTML = [...studies.values()].map(v => {
+    const b = books.get(v.work);
+    return '<details id="compare-' + v.id + '"' + (v.id === "p57" ? " open" : "") + '><summary>' +
+      v.n + '. ' + esc(v.title) + ' · ' + esc(v.role) + '</summary><div class="columns"><div><b>В публикации</b><p>' +
+      esc(v.observation) + '</p></div><div><b>В погребении № 95</b><p>' + esc(v.comparison) +
+      '</p></div><div><b>Ограничения</b><p>' + esc(v.limits) + '</p></div></div><p>' +
+      paper(v.url, '[' + b.n + '] ' + b.author + ', ' + b.year + '. ' + v.locator) + '</p><div class="links">' +
+      list(v.records).map(k => attr(byKey.get(k))).join("") + '</div>' + citations(list(v.refs)) + '</details>';
+  }).join("");
+  $("literature95").innerHTML = case95.literature.map(b =>
+    '<li>' + esc(b.author) + ' (' + b.year + '). ' + paper(b.url, b.title) + '. ' + esc(b.edition) +
+    (b.doi ? ' · DOI ' + esc(b.doi) : '') + '</li>').join("");
   function route() {
     const hash = location.hash.slice(1);
     if (hash.startsWith("find-") && byKey.has(hash.slice(5))) {
       show(hash.slice(5));
       $(innerWidth <= 780 ? "zoneTitle" : "map95").scrollIntoView({block:"start"});
     }
-    if (hash.startsWith("claim-") && $(hash)) {
+    if ((hash.startsWith("claim-") || hash.startsWith("compare-") || hash === "typology") && $(hash)) {
       $(hash).open = true;
       $(hash).scrollIntoView({block:"start"});
     }
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a");
-    if (a && location.hash.startsWith("#find-") && a.getAttribute("href") === location.hash) {
+    if (a && /^#(find|compare)-/.test(location.hash) && a.getAttribute("href") === location.hash) {
       e.preventDefault(); route();
     }
   });

@@ -31,6 +31,18 @@ class Case135Test(unittest.TestCase):
             burial = next(r for r in csv.DictReader(src, delimiter=";") if r["id"] == "95")
         self.assertEqual(set(burial["items"].split(",")), keys - {"pot"})
 
+    def test_burial95_review(self):
+        js = (SITE / "b95-data.js").read_text(encoding="utf-8")
+        data = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))
+        for key in ("literature", "parallels", "assessment"):
+            with (SITE / f"b95-{key}.csv").open(encoding="utf-8-sig", newline="") as src:
+                self.assertEqual(list(csv.DictReader(src, delimiter=";")), data[key])
+        contexts = {v["id"]:v["context"] for v in data["parallels"]}
+        self.assertEqual(len(set(contexts.values()) - {"mal95", "malseries", "method"}), 5)
+        outcomes = {v["id"]:v for v in data["assessment"]}
+        self.assertNotIn("mal95", {contexts[k] for k in outcomes["date"]["parallels"].split(",")})
+        self.assertEqual(contexts["early"], contexts["p57"])
+
     def test_scientific_edition(self):
         js = (SITE / "atlas.js").read_text(encoding="utf-8")
         atlas = json.loads(js.split("=", 1)[1].strip().removesuffix(";"))

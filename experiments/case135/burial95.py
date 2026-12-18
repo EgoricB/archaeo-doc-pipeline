@@ -103,7 +103,27 @@ def assemble(db):
     for link in links:
         for ref in link["refs"].split(","):
             cite("link", str(link["album"]), "сопоставление", ref)
-    return dict(sources=list(pages.values()), links=links, finds=rows, claims=claims, evidence=refs)
+    literature, parallels, assessment = (read(n) for n in ("literature", "parallels", "assessment"))
+    works = {r["id"]: r for r in literature}
+    comparisons = {r["id"]: r for r in parallels}
+    assert len(works) == len(literature) and len(comparisons) == len(parallels)
+    for r in literature + parallels + assessment:
+        assert None not in r and None not in r.values()
+        if "refs" in r:
+            assert set(r["refs"].split(",")) <= pages.keys()
+    for r in parallels:
+        assert set(r["records"].split(",")) <= set(keys)
+        r["url"] = works[r["work"]]["url"]
+        if r["pdf_page"]:
+            assert int(r["pdf_page"]) > 0
+            r["url"] += "#page=" + r["pdf_page"]
+    for r in assessment:
+        contexts = {comparisons[k]["context"] for k in r["parallels"].split(",")}
+        assert contexts - {"mal95", "malseries", "method"}
+        if r["id"] == "date":
+            assert "mal95" not in contexts
+    return dict(sources=list(pages.values()), links=links, finds=rows, claims=claims, evidence=refs,
+                literature=literature, parallels=parallels, assessment=assessment)
 
 
 def save(db, data, archive=False):
@@ -115,7 +135,8 @@ def save(db, data, archive=False):
             assert src[0].endswith("№ " + str(p["archive"]))
             assert tuple(src[1:]) == (p["url"].split("#")[0],p["pdf_sha256"],p["page_id"])
     pk = {"sources":"ref", "links":"report,album", "finds":"key",
-          "claims":"id", "evidence":"scope,entry,role,ref,locator"}
+          "claims":"id", "evidence":"scope,entry,role,ref,locator",
+          "literature":"id", "parallels":"id", "assessment":"id"}
     numbers = {"page","serial","archive","report","album","report_serial","album_serial",
                "inv_page","inv_line","start","stop"}
     for kind, rows in data.items():
