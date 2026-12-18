@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Числа, датировки и стратиграфия · DAR</title>
+<link rel="stylesheet" href="preservation.css">
+<style>
+.review{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.review a{display:block;color:inherit;text-decoration:none;background:var(--card);border-top:3px solid var(--ink);padding:18px}
+.review a:hover{background:#e5ebe2}
+.review b{display:block;margin:10px 0;font:normal 26px/1.2 Georgia,serif}
+.review em{color:var(--accent);font-style:normal;text-decoration:underline;font-size:15px}
+input{font:inherit;padding:9px;border:1px solid #99aea4;border-radius:4px;background:var(--card);max-width:100%}
+.tools label{display:grid;gap:4px}
+#results article{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line);padding:20px 0;gap:14px;scroll-margin:20px}
+#results article:target{outline:4px solid #e5ebe2;background:#e5ebe2}
+article p{margin:8px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{padding:10px 13px;background:#efece4;font:21px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.pair div+div{background:#deebe2}
+.pair .uncertain{background:#fbe7d4}
+.pair small{font:600 13px/1.4 Arial,sans-serif;margin:0 0 4px}
+article a{font-weight:bold}article small{margin:3px 0}
+@media(max-width:750px){.review,#results article{grid-template-columns:1fr}.pair div{font-size:18px;padding:10px}.tools label{width:100%}}
+</style>
+<script defer src="science-data.js"></script><script defer src="science.js"></script>
+</head><body id="top">
+<header><nav><a class="brand" href="../">DAR</a><a href="./">Качество OCR</a>
+<a href="#journal">Журнал сверки</a><a href="#method">Методика</a><a href="preservation-science.csv" download>Скачать CSV ↓</a></nav></header>
+<main><section>
+<div class="label">Корпус отчётов · 18 декабря 2026</div>
+<h1>Числа, датировки и стратиграфия</h1>
+<p class="lead">Одна пропущенная запятая изменила глубину в сто раз. Две пропущенные черты в римской цифре сдвинули датировку на два века. При сверке 171 фрагмента со сканами ИА РАН удалось исправить 65 содержательных ошибок в 39 делах.</p>
+<div class="review">
+<a href="#s47355"><span class="label">Дело № 343 · с. 10</span><b>35 м → 0,35 м</b>Глубина от вершины кургана. Начало числа потерялось после переноса строки.<small><em>Посмотреть исправление ↓</em></small></a>
+<a href="#s52446"><span class="label">Дело № 368 · с. 51</span><b>XI → XIII век</b>Автор пишет, что в XIII веке храм уже не действовал. Точную дату прекращения службы фраза не даёт.<small><em>Посмотреть исправление ↓</em></small></a>
+<a href="#s36995"><span class="label">Дело № 270 · с. 199</span><b>Стены лежали не прямо друг на друге</b>Скан подтверждает отрицание. Автор указывает, что между стенами была земляная насыпь.<small><em>Посмотреть исправление ↓</em></small></a>
+</div>
+<p class="note">Проверены выбранные отрывки 166 страниц в 92 делах. Доли ошибок в этой целевой выборке нельзя распространять на весь корпус.</p>
+</section>
+<section id="journal"><div class="label">171 решение · 99 страниц исправлено</div><h2>Что изменилось в DAR</h2>
+<p>Из 65 содержательных исправлений 23 касаются чисел и обозначений объектов, 23 — датировок и 19 — стратиграфии и глубин. Ещё 29 правок уточняют запись, 5 относятся к ссылкам и реквизитам. В 63 случаях чтение оставлено, в 9 оно остаётся спорным.</p>
+<div class="tools">
+<label>Результат<select id="kind">
+<option value="main">Содержательные правки · 65</option><option value="all">Все решения · 171</option>
+<option value="S">Стратиграфия и глубины · 19</option><option value="N">Числа и объекты · 23</option>
+<option value="D">Датировки · 23</option><option value="F">Технические правки · 29</option>
+<option value="R">Ссылки и реквизиты · 5</option><option value="K">Без замены · 63</option>
+<option value="U">Спорные чтения · 9</option></select></label>
+<label>Отбор<select id="tier"><option value="">Оба способа</option><option value="rule">По правилам · 135</option><option value="extra">По контексту · 36</option></select></label>
+<label>Номер дела или слово<input type="search" id="search" placeholder="Например, 270 или слой"></label>
+<a href="#journal" id="reset">Сбросить</a></div>
+<p id="count" role="status"></p><div id="results"></div>
+<noscript><a href="preservation-science.csv">Открыть решения в CSV</a></noscript>
+<a href="#journal">К фильтрам ↑</a></section>
+<section id="method"><div class="label">Границы проверки</div><h2>Откуда взялись 171 и 65</h2>
+<p>В указателе 22 118 страниц. На 20 690 есть текст DAR. На 20 684 из них доступна хотя бы одна версия OCR для сравнения, на 19 718 — и Tesseract, и PP-OCR. Для 1 428 страниц без текста и 6 страниц без второго чтения такое сравнение невозможно.</p>
+<p>Программа сопоставляла токены с сохранёнными чтениями PP-OCR, Tesseract и дополнительным OCR. Она искала числа, единицы, века, годы, слои, глубины и слова, указывающие на порядок залегания. Для локализации различия нужны совпадающие слова или знаки с обеих сторон.</p>
+<p>На 11 900 страницах найдено 56 256 расхождений. В их числе ошибки сравниваемых движков, номера страниц, фрагменты таблиц и повторные варианты одного места. Одно расхождение может относиться к нескольким темам.</p>
+<div class="cards">
+<a href="#journal"><b>11 600</b>страниц с числами<small>в расходящихся фрагментах</small></a>
+<a href="#journal"><b>2 844</b>с признаками дат<small>включая годы работ и ссылки</small></a>
+<a href="#journal"><b>3 501</b>с признаками слоёв<small>включая глубины</small></a>
+<a href="#journal"><b>56 085</b>расхождений<small>пока без сверки со сканом</small></a>
+</div>
+<p>В первую очередь проверили 135 мест по правилам отбора. Они охватывают совпадающие альтернативные чтения чисел двух движков, различия римских цифр, возможные подмены отрицания и предлогов возле слоёв, пропущенные десятичные знаки глубины. Ещё 36 мест выбраны при просмотре контекста.</p>
+<p>Codex сверил изображения фрагментов оригинальных PDF. Ссылки открывают страницы по счёту PDF. При чтении учитывались рукописные исправления. Обозначения веков, пробелы, переносы и знаки местами нормализованы. Для каждого случая выбрана одна основная категория. Спорные чтения оставлены в тексте без замены.</p>
+<p class="limit">Сверка устанавливает, что написано в отчёте. Датировки автора и сами измерения требуют отдельной научной проверки. У движков бывают общие ошибки. Пропущенные строки, таблицы со смещёнными колонками и подписи к рисункам могут не попасть в отбор. Независимой разметки человеком нет.</p>
+<p>Прежний текст и результаты экспериментов сохранены. Слой извлечённых сущностей относится к предыдущей версии корпуса.</p>
+<nav><a href="preservation-science.csv">Журнал CSV ↓</a><a href="preservation.html">Четыре уровня проверки</a><a href="review17.html">Предыдущая сверка</a><a href="https://github.com/EgoricB/archaeo-doc-pipeline/tree/main/experiments/preservation">Код и условия отбора</a><a href="#top">Наверх ↑</a></nav>
+</section></main></body></html>
