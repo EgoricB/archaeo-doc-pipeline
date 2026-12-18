@@ -1,6 +1,7 @@
 import csv
 import json
 import unittest
+from collections import Counter
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "dar-site" / "ocr"
@@ -16,6 +17,22 @@ class Preservation(unittest.TestCase):
     def setUpClass(cls):
         raw = (SITE / "preservation-data.js").read_text(encoding="utf-8")
         cls.d = json.loads(raw.split(" = ", 1)[1].strip().removesuffix(";"))
+
+    def test_scan_review(self):
+        anchors = {r["page_id"] for r in read("signals") if r["anchor"] == "1"}
+        rows = read("review")
+        self.assertEqual({r["page_id"] for r in rows}, anchors)
+        self.assertEqual(len({r["pdf_sha256"] for r in rows}), 16)
+        self.assertEqual(Counter(r["verdict"] for r in rows),
+                         dict(reverse=1, loss=2, damage=6, split=3, false=5))
+        self.assertEqual(sum(int(r["revised"]) for r in rows), 16)
+        html = (SITE / "review17.html").read_text(encoding="utf-8")
+        for r in rows:
+            self.assertIn(f'id="p{r["page_id"]}"', html)
+            self.assertTrue(r["url"].endswith("#page=" + r["pdf_page"]))
+            self.assertIn(r["url"], html)
+            self.assertRegex(r["pdf_sha256"], "^[a-f0-9]{64}$")
+            self.assertFalse({"old_body", "new_body", "corpus_text"} & r.keys())
 
     def test_counts(self):
         rows = read("pages")

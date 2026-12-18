@@ -58,6 +58,8 @@ def record(out,cohort,pid,method,ref,test,lines=False,card=None):
 
 def run(db,out,ref_file,card_file):
     schema(out)
+    reviewed = db.execute("SELECT 1 FROM sqlite_master WHERE name='dar_anchor_review'").fetchone()
+    corpus = "corpus_at_preservation_v1" if reviewed else "corpus_index"
     refs = json.loads(ref_file.read_text(encoding="utf-8-sig"))
     for ref in refs:
         pid = ref["id"]
@@ -69,7 +71,7 @@ def run(db,out,ref_file,card_file):
                 FROM ocr_audit_v1 WHERE page_id=? AND method=?""",(pid,tag)).fetchone()
             assert old == (sha(ref["text"]),sha(src or ""),*(sum(vals[k][v] for v in ("sub","delete","ins"))
                          for k in ("char","word","digit"))),pid
-        current = db.execute("select corpus_text from corpus_index where page_id=?",(pid,)).fetchone()[0]
+        current = db.execute(f"select corpus_text from {corpus} where page_id=?",(pid,)).fetchone()[0]
         record(out,"audit12",pid,"current",ref["text"],current)
     cards = json.loads(card_file.read_text(encoding="utf-8"))
     expected = {key: (mode, body, author, obj) for key,mode,body,author,obj in generate()}
@@ -81,8 +83,8 @@ def run(db,out,ref_file,card_file):
     print("Controls and cards ready", flush=True)
     by = defaultdict(Counter)
     started = time.monotonic()
-    rows = db.execute("""SELECT i.page_id,i.code,i.page_type,i.url,i.pdf_sha256,i.tesseract_text,
-        i.pp_text,i.corpus_text,i.line_text,l.method FROM corpus_index i LEFT JOIN line_pages l USING(page_id)
+    rows = db.execute(f"""SELECT i.page_id,i.code,i.page_type,i.url,i.pdf_sha256,i.tesseract_text,
+        i.pp_text,i.corpus_text,i.line_text,l.method FROM {corpus} i LEFT JOIN line_pages l USING(page_id)
         ORDER BY i.page_id""")
     for pos,(pid,code,kind,url,digest,t,p,d,line,method) in enumerate(rows,1):
         t,p,d = t or "",p or "",d or ""
