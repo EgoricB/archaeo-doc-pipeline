@@ -1,4 +1,10 @@
 h1{font-size:clamp(42px,6vw,74px)}
+#assessment95{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin:26px 0 36px}
+#assessment95 article{border-top:3px solid var(--ink)}
+#assessment95 h3{margin:12px 0;font:normal 26px/1.2 Georgia,serif}
+#assessment95 .links{gap:4px 12px;margin:12px 0}
+#literature95 li{margin-bottom:12px;overflow-wrap:anywhere}
+#parallels95 details:target{border-color:var(--rust)}
 .intro{padding-bottom:30px}
 .facts,.columns,.toolbar,.workspace,.dossier dl{display:grid;gap:14px}
 .facts{grid-template-columns:repeat(4,1fr);margin:26px 0}
