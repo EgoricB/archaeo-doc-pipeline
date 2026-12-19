@@ -35,18 +35,34 @@ class Preservation(unittest.TestCase):
             self.assertFalse({"old_body", "new_body", "corpus_text"} & r.keys())
 
     def test_queue(self):
-        source = (SITE / "queue-data.js").read_text(encoding="utf-8")
+        self.check_review("queue", (56085, 11893, 349))
+
+    def test_followup(self):
+        data = self.check_review("finish", (44673, 11206, 346))
+        info, rows = data["info"], data["rows"]
+        self.assertEqual((len(rows), info["changed"]), (5891, 1507))
+        self.assertEqual(sum(info["counts"][key] for key in
+                             ("unresolved", "unread", "unplaced", "single", "uncertain")), 35814)
+        self.assertEqual({r[0] for r in rows if r[5] != r[6]} & {36460,43073,25055},
+                         {36460,43073,25055})
+        previous = json.loads((SITE / "queue-data.js").read_text(
+            encoding="utf-8").split(" = ", 1)[1].strip().removesuffix(";"))
+        changes = [r for r in previous["rows"] + rows if r[5] != r[6]]
+        self.assertEqual((len(changes), len({r[1] for r in changes})), (4107, 2827))
+
+    def check_review(self, name, totals):
+        source = (SITE / (name + "-data.js")).read_text(encoding="utf-8")
         data = json.loads(source.split(" = ", 1)[1].strip().removesuffix(";"))
         info, rows = data["info"], data["rows"]
         counts = info["counts"]
         self.assertEqual(sum(counts.values()), info["total"])
-        self.assertEqual((info["total"], info["pages"], info["sources"]), (56085, 11893, 349))
+        self.assertEqual((info["total"], info["pages"], info["sources"]), totals)
         self.assertEqual(Counter(row[4] for row in rows), info["types"])
         self.assertEqual(len({row[0] for row in rows}), len(rows))
         changed = [r for r in rows if r[5] != r[6]]
         self.assertEqual(len(changed), counts["fixed"])
         self.assertEqual(len({r[1] for r in changed}), info["changed"])
-        public = read("queue")
+        public = read(name)
         self.assertEqual(len(rows), len(public))
         for row, item in zip(rows, public):
             self.assertEqual(row[0], int(item["id"]))
@@ -58,6 +74,8 @@ class Preservation(unittest.TestCase):
             self.assertTrue(row[8].endswith("#page=" + item["pdf_page"]))
             self.assertRegex(item["pdf_sha256"], "^[a-f0-9]{64}$")
             self.assertFalse({"old_body", "new_body", "corpus_text"} & item.keys())
+
+        return data
 
     def test_science_decisions(self):
         rows = read("science")
