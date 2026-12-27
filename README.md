@@ -1,6 +1,25 @@
 # DAR · Археологические отчёты 1944–1949 годов
 
-[Открыть каталог DAR](https://egoricb.github.io/archaeo-doc-pipeline/) · [Таблица по делам](dar-site/data/reports.csv) · [Состав корпуса](docs/corpus.md) · [Проверка качества](experiments/quality/README.md)
+[Explore the map](https://egoricb.github.io/archaeo-doc-pipeline/map/) · [Search the catalog](https://egoricb.github.io/archaeo-doc-pipeline/) · [Check OCR quality](https://egoricb.github.io/archaeo-doc-pipeline/ocr/)
+
+A Python and SQLite project that turns **370 unique PDFs covering 22,118 pages** into a searchable catalog and map. The map links places to field reports and distinguishes documented locations, estimates and nearby landmarks. The interface and source material are in Russian.
+
+## Как читать карту
+
+В указателе дел **330 географических объектов**. Выберите [«Только памятники»](https://egoricb.github.io/archaeo-doc-pipeline/map/#sites), чтобы увидеть 70 памятников и комплексов.
+
+| Что известно о месте | Памятников |
+|---|---:|
+| Указано положение самого объекта | 37 |
+| Положение рассчитано | 8 |
+| Известен только внешний ориентир | 24 |
+| Координат нет | 1 |
+
+Откройте карточку, чтобы проверить тип привязки и источник. Для объекта с внешним ориентиром координаты хранятся отдельно. Это позволяет показать ближайший населённый пункт, не приписывая его координаты памятнику.
+
+[Экспорт из SQLite](catalog/explore.py) · [Проверки геоданных](tests/test_explore.py) · [Таблица по делам](dar-site/data/reports.csv) · [Состав корпуса](docs/corpus.md) · [Проверка качества](experiments/quality/README.md)
+
+## Исследовательский вопрос
 
 **Как полевое наблюдение становится признанным археологическим фактом?** Мы изучаем,
 кто записал наблюдение, как менялась его формулировка и какие сведения переходили
@@ -120,7 +139,15 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dar-site
 ```sh
 python -m catalog.build --offline DAR.html
 python -m experiments.quality.evaluate
-python -m unittest tests.test_catalog tests.test_page_index tests.test_quality
+```
+
+### Проверка каталога, индекса страниц и метрик OCR
+
+Запустите команды из корня проекта в виртуальном окружении. Для проверки выравнивания текста нужен RapidFuzz. Без него один тест будет пропущен. Для этих проверок не нужны исходные PDF, рабочая база или Tesseract.
+
+```sh
+python -m pip install -r requirements-test.txt
+python -m unittest -v tests.test_catalog tests.test_page_index tests.test_quality
 ```
 
 `DAR.html` открывается локально. Для перехода к архиву, карте, персоналиям, связям и библиографии нужен интернет.

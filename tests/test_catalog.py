@@ -86,5 +86,8 @@ class CatalogTests(unittest.TestCase):
             self.assertIn("https://egoricb.github.io/archaeo-doc-pipeline/bibliography/", html)
             self.assertNotIn("<script src=", html)
             self.assertNotIn('href="ocr/', html)
-            self.assertIn('href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/#case-135"', html)
+            self.assertIn('href="https://egoricb.github.io/archaeo-doc-pipeline/ocr/"', html)
+            self.assertNotIn('href="case-135/', html)
+            for path in ("case-135/", "case-135/burial-95.html"):
+                self.assertIn(f'href="https://egoricb.github.io/archaeo-doc-pipeline/{path}"', html)
             self.assertNotIn('<link rel="stylesheet"', html)

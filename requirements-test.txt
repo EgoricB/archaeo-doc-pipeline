@@ -1,0 +1,2 @@
+# Keep the OCR alignment implementation consistent with experiments/quality.
+RapidFuzz==3.14.7
